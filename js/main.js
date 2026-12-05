@@ -555,13 +555,142 @@
     updateFabVisibility();
   }
 
+  function initFaqAccordion() {
+    document.querySelectorAll(".faq-list").forEach((list) => {
+      const items = Array.from(list.querySelectorAll(".faq-item"));
+      items.forEach((item) => {
+        const btn = item.querySelector(".faq-question");
+        btn?.addEventListener("click", () => {
+          const willOpen = !item.classList.contains("is-open");
+          items.forEach((other) => {
+            other.classList.remove("is-open");
+            other.querySelector(".faq-question")?.setAttribute("aria-expanded", "false");
+          });
+          if (willOpen) {
+            item.classList.add("is-open");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+    });
+  }
+
+  function initExpandables() {
+    document.querySelectorAll("[data-expand-btn]").forEach((btn) => {
+      const targetId = btn.getAttribute("data-expand-btn");
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (!target) return;
+      btn.addEventListener("click", () => {
+        const isHidden = target.hidden;
+        target.hidden = !isHidden;
+        btn.setAttribute("aria-expanded", String(isHidden));
+        btn.textContent = isHidden
+          ? btn.dataset.closeLabel || "Show Less"
+          : btn.dataset.openLabel || "Read More";
+      });
+    });
+  }
+
+  function initFullGalleryPage() {
+    const grid = document.getElementById("fullGalleryPageGrid");
+    const filterBtns = Array.from(document.querySelectorAll(".gallery-filter-btn"));
+    const lightbox = document.getElementById("galleryLightbox");
+    const lbImg = document.getElementById("lightboxImage");
+    const lbTitle = document.getElementById("lightboxTitle");
+    const lbCaption = document.getElementById("lightboxCaption");
+    const lbClose = document.getElementById("lightboxCloseBtn");
+    const lbPrev = document.getElementById("lightboxPrevBtn");
+    const lbNext = document.getElementById("lightboxNextBtn");
+    if (!grid) return;
+
+    const allItems = cfg.gallery || [];
+    let filtered = [...allItems];
+    let currentIdx = 0;
+
+    function render(category) {
+      filtered =
+        category === "All"
+          ? [...allItems]
+          : allItems.filter((item) => item.category === category);
+
+      grid.innerHTML = filtered
+        .map(
+          (item, idx) => `
+          <article class="service-detail-card">
+            <div class="service-detail-card__media">
+              <img src="${item.src}" alt="${item.alt}" loading="lazy" width="800" height="500" />
+            </div>
+            <div class="service-detail-card__body" style="padding-top:1.1rem;">
+              <span style="font-size:0.74rem; font-weight:700; color:var(--color-orange); text-transform:uppercase; letter-spacing:0.05em;">${item.category}</span>
+              <h3>${item.title}</h3>
+              <p>${item.caption}</p>
+              <button type="button" class="btn btn--green" data-full-gallery-idx="${idx}" style="align-self:flex-start; padding:0.5rem 1rem; font-size:0.82rem;">View Photo</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-full-gallery-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!lightbox || !filtered.length) return;
+          currentIdx = Number(btn.dataset.fullGalleryIdx);
+          updateLb();
+          lightbox.hidden = false;
+          document.body.style.overflow = "hidden";
+          lbClose?.focus();
+        });
+      });
+    }
+
+    function updateLb() {
+      const item = filtered[currentIdx];
+      if (!item || !lbImg) return;
+      lbImg.src = item.src;
+      lbImg.alt = item.alt;
+      if (lbTitle) lbTitle.textContent = `${item.title} (${currentIdx + 1} / ${filtered.length})`;
+      if (lbCaption) lbCaption.textContent = `${item.category} — ${item.caption}`;
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        render(btn.dataset.filter || "All");
+      });
+    });
+
+    lbClose?.addEventListener("click", () => {
+      if (lightbox) lightbox.hidden = true;
+      document.body.style.overflow = "";
+    });
+    lbPrev?.addEventListener("click", () => {
+      if (!filtered.length) return;
+      currentIdx = (currentIdx - 1 + filtered.length) % filtered.length;
+      updateLb();
+    });
+    lbNext?.addEventListener("click", () => {
+      if (!filtered.length) return;
+      currentIdx = (currentIdx + 1) % filtered.length;
+      updateLb();
+    });
+    lightbox?.addEventListener("click", (e) => {
+      if (e.target === lightbox) lbClose?.click();
+    });
+
+    render("All");
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     window.hydrateSatokiaIcons?.();
     initHeaderAndDrawer();
     initOptionalBrandLinks();
     initRecurringQuotePopup();
     initGalleryCarouselAndLightbox();
+    initFullGalleryPage();
     initTestimonialsCarousel();
+    initFaqAccordion();
+    initExpandables();
     initScrollReveal();
     window.SatokiaQuote?.initAll();
     initFloatingActions();
