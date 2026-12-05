@@ -1,0 +1,374 @@
+/**
+ * Satokia Cargo Packers & Movers — Centralized Quotation Validation,
+ * Location Autocomplete, Geolocation & Universal WhatsApp Integration
+ */
+(function () {
+  "use strict";
+
+  const cfg = window.SATOKIA_CONFIG;
+
+  function normalizeIndianMobile(raw) {
+    let digits = String(raw || "").replace(/\D/g, "");
+    if (digits.length === 12 && digits.startsWith("91")) {
+      digits = digits.slice(2);
+    } else if (digits.length === 11 && digits.startsWith("0")) {
+      digits = digits.slice(1);
+    }
+    return digits;
+  }
+
+  function isValidIndianMobile(raw) {
+    return /^[6-9]\d{9}$/.test(normalizeIndianMobile(raw));
+  }
+
+  function buildWhatsAppMessage(data) {
+    return [
+      "*NEW WEBSITE ENQUIRY*",
+      "*SATOKIA CARGO PACKERS & MOVERS*",
+      "",
+      "Hello Sir, I would like to request a moving quotation.",
+      "",
+      "*CUSTOMER DETAILS*",
+      `Name: ${data.name || "-"}`,
+      `Mobile: ${data.mobile || "-"}`,
+      `Customer Category: ${data.customerCategory || "General Customer"}`,
+      `Shifting Service: ${data.serviceType || "-"}`,
+      `Pickup Location: ${data.pickup || "-"}`,
+      `Drop Location: ${data.drop || "-"}`,
+      `Shifting Date: ${data.shiftingDate || "Flexible / To be discussed"}`,
+      `Additional Requirements: ${data.requirements || "None"}`,
+      `Enquiry Source: ${data.source || document.title || "Website Enquiry"}`,
+      "",
+      "Please contact me with quotation and further details.",
+      "",
+      "Thank you.",
+    ].join("\n");
+  }
+
+  function buildWhatsAppUrl(message) {
+    const phone = cfg.business.whatsappNumber || "919573799672";
+    return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  }
+
+  async function fetchLocationSuggestions(query) {
+    const clean = query.trim();
+    if (clean.length < 2) return [];
+
+    const localMatches = (cfg.locationProvider.localSuggestions || []).filter((item) =>
+      item.toLowerCase().includes(clean.toLowerCase())
+    );
+
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3000);
+      const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=${encodeURIComponent(
+        cfg.locationProvider.countryCode || "in"
+      )}&limit=5&addressdetails=1&q=${encodeURIComponent(clean)}`;
+
+      const res = await fetch(url, {
+        signal: controller.signal,
+        headers: { Accept: "application/json" },
+      });
+      clearTimeout(timer);
+
+      if (!res.ok) return localMatches.slice(0, 6);
+      const results = await res.json();
+      const apiNames = Array.isArray(results)
+        ? results.map((r) => r.display_name).filter(Boolean)
+        : [];
+
+      return [...localMatches, ...apiNames]
+        .filter((val, idx, arr) => arr.indexOf(val) === idx)
+        .slice(0, 6);
+    } catch {
+      return localMatches.slice(0, 6);
+    }
+  }
+
+  function attachLocationAutocomplete(inputEl, listEl) {
+    if (!inputEl || !listEl) return;
+    let debounceTimer = null;
+
+    function closeList() {
+      listEl.innerHTML = "";
+      listEl.hidden = true;
+      inputEl.setAttribute("aria-expanded", "false");
+    }
+
+    function renderList(items) {
+      if (!items.length) {
+        closeList();
+        return;
+      }
+      listEl.innerHTML = "";
+      items.forEach((place) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "autocomplete-item";
+        btn.setAttribute("role", "option");
+        btn.textContent = place;
+        btn.addEventListener("click", () => {
+          inputEl.value = place;
+          inputEl.closest(".icon-input-wrap")?.classList.remove("has-error");
+          closeList();
+          inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+        listEl.appendChild(btn);
+      });
+      listEl.hidden = false;
+      inputEl.setAttribute("aria-expanded", "true");
+    }
+
+    inputEl.addEventListener("input", () => {
+      clearTimeout(debounceTimer);
+      const q = inputEl.value.trim();
+      if (q.length < 2) {
+        closeList();
+        return;
+      }
+      debounceTimer = setTimeout(async () => {
+        const suggestions = await fetchLocationSuggestions(q);
+        if (document.activeElement === inputEl) renderList(suggestions);
+      }, 240);
+    });
+
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeList();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!inputEl.contains(e.target) && !listEl.contains(e.target)) closeList();
+    });
+  }
+
+  function attachCurrentLocationButton(btnEl, inputEl, statusEl) {
+    if (!btnEl || !inputEl) return;
+
+    btnEl.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        if (statusEl) {
+          statusEl.textContent = "Location unavailable. Please enter pickup location manually.";
+        }
+        return;
+      }
+
+      btnEl.classList.add("is-loading");
+      btnEl.disabled = true;
+      if (statusEl) statusEl.textContent = "Detecting current location...";
+
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const { latitude, longitude } = pos.coords;
+          try {
+            const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&zoom=16&addressdetails=1`;
+            const res = await fetch(url, { headers: { Accept: "application/json" } });
+            if (res.ok) {
+              const json = await res.json();
+              const addr = json.address || {};
+              const parts = [
+                addr.suburb || addr.neighbourhood || addr.road,
+                addr.city || addr.town || addr.village || addr.state_district,
+                addr.state,
+              ].filter(Boolean);
+              inputEl.value = parts.length ? parts.join(", ") : json.display_name || "";
+              inputEl.closest(".icon-input-wrap")?.classList.remove("has-error");
+              if (statusEl) statusEl.textContent = "Pickup location updated.";
+            } else {
+              throw new Error("Reverse geocode error");
+            }
+          } catch {
+            inputEl.value = `Visakhapatnam / ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+            if (statusEl) statusEl.textContent = "Coordinates filled — refine locality if needed.";
+          } finally {
+            btnEl.classList.remove("is-loading");
+            btnEl.disabled = false;
+          }
+        },
+        () => {
+          btnEl.classList.remove("is-loading");
+          btnEl.disabled = false;
+          if (statusEl) {
+            statusEl.textContent = "Location access denied. Please type pickup location manually.";
+          }
+        },
+        { enableHighAccuracy: true, timeout: 9000, maximumAge: 60000 }
+      );
+    });
+  }
+
+  function setMinDateToday(dateInput) {
+    if (!dateInput) return;
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    dateInput.min = `${yyyy}-${mm}-${dd}`;
+  }
+
+  function initQuoteForm(form) {
+    if (!form) return;
+
+    let isSubmitting = false;
+    const defaultService = form.dataset.defaultService || "";
+    const defaultCategory = form.dataset.defaultCategory || "";
+    const requireDate = form.dataset.requireDate === "true";
+
+    const serviceSelect = form.querySelector('select[name="serviceType"]');
+    const categorySelect = form.querySelector('select[name="customerCategory"]');
+    const dateInput = form.querySelector('input[name="shiftingDate"]');
+
+    if (defaultService && serviceSelect && !serviceSelect.value) {
+      serviceSelect.value = defaultService;
+    }
+    if (defaultCategory && categorySelect && !categorySelect.value) {
+      categorySelect.value = defaultCategory;
+    }
+    setMinDateToday(dateInput);
+
+    form.querySelectorAll("[data-autocomplete-field]").forEach((wrapper) => {
+      attachLocationAutocomplete(
+        wrapper.querySelector("input"),
+        wrapper.querySelector(".autocomplete-list")
+      );
+    });
+
+    attachCurrentLocationButton(
+      form.querySelector("[data-gps-btn]"),
+      form.querySelector('input[name="pickup"]'),
+      form.querySelector("[data-gps-hint]")
+    );
+
+    function clearErrors() {
+      form.querySelectorAll(".has-error").forEach((el) => el.classList.remove("has-error"));
+      form.querySelectorAll(".field-error").forEach((el) => (el.textContent = ""));
+      const fb = form.querySelector("[data-form-feedback]");
+      if (fb) {
+        fb.hidden = true;
+        fb.innerHTML = "";
+      }
+    }
+
+    function showFieldError(fieldName, message) {
+      const input = form.querySelector(`[name="${fieldName}"]`);
+      const errEl = form.querySelector(`[data-error-for="${fieldName}"]`);
+      if (input) {
+        const wrap = input.closest(".icon-input-wrap");
+        if (wrap) wrap.classList.add("has-error");
+        else input.classList.add("has-error");
+      }
+      if (errEl) errEl.textContent = message;
+    }
+
+    form.addEventListener("input", (e) => {
+      const target = e.target;
+      if (!target || !target.name) return;
+      target.closest(".icon-input-wrap")?.classList.remove("has-error");
+      target.classList.remove("has-error");
+      const errEl = form.querySelector(`[data-error-for="${target.name}"]`);
+      if (errEl) errEl.textContent = "";
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (isSubmitting) return;
+      clearErrors();
+
+      const data = {
+        name: (form.elements.name?.value || "").trim(),
+        mobile: (form.elements.mobile?.value || "").trim(),
+        customerCategory: (form.elements.customerCategory?.value || "General Customer").trim(),
+        serviceType: (form.elements.serviceType?.value || "").trim(),
+        pickup: (form.elements.pickup?.value || "").trim(),
+        drop: (form.elements.drop?.value || "").trim(),
+        shiftingDate: (form.elements.shiftingDate?.value || "").trim(),
+        requirements: (form.elements.requirements?.value || "").trim(),
+        source: form.dataset.formSource || document.title,
+      };
+
+      let hasErrors = false;
+      if (data.name.length < 2) {
+        showFieldError("name", "Please enter your full name.");
+        hasErrors = true;
+      }
+      if (!isValidIndianMobile(data.mobile)) {
+        showFieldError("mobile", "Enter a valid 10-digit Indian mobile number.");
+        hasErrors = true;
+      }
+      if (form.elements.customerCategory && !data.customerCategory) {
+        showFieldError("customerCategory", "Please select a customer category.");
+        hasErrors = true;
+      }
+      if (!data.serviceType) {
+        showFieldError("serviceType", "Please select a shifting service.");
+        hasErrors = true;
+      }
+      if (data.pickup.length < 2) {
+        showFieldError("pickup", "Please enter your pickup location.");
+        hasErrors = true;
+      }
+      if (data.drop.length < 2) {
+        showFieldError("drop", "Please enter your drop location.");
+        hasErrors = true;
+      }
+      if (requireDate && form.elements.shiftingDate && !data.shiftingDate) {
+        showFieldError("shiftingDate", "Please select your expected shifting date.");
+        hasErrors = true;
+      }
+
+      if (hasErrors) {
+        const firstErr = form.querySelector(".has-error input, .has-error select, .has-error textarea");
+        if (firstErr) firstErr.focus();
+        return;
+      }
+
+      isSubmitting = true;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const btnLabel = submitBtn?.querySelector("[data-btn-label]");
+      const btnSpinner = submitBtn?.querySelector(".btn__spinner");
+      const origLabel = btnLabel ? btnLabel.textContent : "Get Free Quote on WhatsApp";
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnLabel) btnLabel.textContent = "Opening WhatsApp...";
+      if (btnSpinner) btnSpinner.hidden = false;
+
+      const normalizedPhone = `+91 ${normalizeIndianMobile(data.mobile)}`;
+      const msg = buildWhatsAppMessage({ ...data, mobile: normalizedPhone });
+      const waUrl = buildWhatsAppUrl(msg);
+
+      try {
+        sessionStorage.setItem(cfg.popup.completedSessionKey, "1");
+        sessionStorage.removeItem(cfg.popup.draftStorageKey);
+      } catch {
+        // Ignore storage restrictions
+      }
+
+      setTimeout(() => {
+        isSubmitting = false;
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnLabel) btnLabel.textContent = origLabel;
+        if (btnSpinner) btnSpinner.hidden = true;
+
+        const opened = window.open(waUrl, "_blank", "noopener,noreferrer");
+        const feedback = form.querySelector("[data-form-feedback]");
+        if (feedback) {
+          feedback.hidden = false;
+          feedback.innerHTML = `
+            <strong>Continue on WhatsApp to send your enquiry.</strong> Your quote details have been formatted—please send the prefilled WhatsApp message directly.
+            ${opened ? "" : "<br/>If WhatsApp did not open automatically, click the button below:"}
+            <div class="form-feedback__actions">
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--orange">Open WhatsApp Enquiry</a>
+            </div>
+          `;
+        }
+      }, 320);
+    });
+  }
+
+  window.SatokiaQuote = {
+    initAll() {
+      document.querySelectorAll("[data-quote-form]").forEach(initQuoteForm);
+    },
+    buildWhatsAppMessage,
+    buildWhatsAppUrl,
+  };
+})();

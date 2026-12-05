@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="Satokia Cargo Local, Andhra Pradesh and All India Service Coverage Illustration">
+  <title>Satokia Cargo Packers &amp; Movers — Visakhapatnam, Andhra Pradesh &amp; All India Network</title>
+  <defs>
+    <pattern id="gridPattern" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#DCE7F5" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF7A00" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FF7A00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="routeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF7A00"/>
+      <stop offset="100%" stop-color="#062B5B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Panel -->
+  <rect width="640" height="480" rx="20" fill="#FFFFFF"/>
+  <rect width="640" height="480" rx="20" fill="url(#gridPattern)" opacity="0.65"/>
+
+  <!-- Subtle National Coverage Rings centered on Logistics Network -->
+  <circle cx="348" cy="272" r="215" fill="none" stroke="#DCE7F5" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="348" cy="272" r="150" fill="#EFF6FF" fill-opacity="0.65" stroke="#C5D8F0" stroke-width="1.5"/>
+  <circle cx="348" cy="272" r="88" fill="#FFFFFF" stroke="#062B5B" stroke-opacity="0.14" stroke-width="1.5"/>
+
+  <!-- Stylized Pan-India Corridors (no unconfirmed city labels) -->
+  <!-- North Corridor -->
+  <path d="M 348 272 Q 285 160 250 76" fill="none" stroke="#062B5B" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.72"/>
+  <circle cx="250" cy="76" r="7" fill="#062B5B"/>
+  <circle cx="250" cy="76" r="14" fill="none" stroke="#062B5B" stroke-opacity="0.25" stroke-width="2"/>
+
+  <!-- West Corridor -->
+  <path d="M 348 272 Q 210 250 118 228" fill="none" stroke="#062B5B" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.72"/>
+  <circle cx="118" cy="228" r="7" fill="#062B5B"/>
+  <circle cx="118" cy="228" r="14" fill="none" stroke="#062B5B" stroke-opacity="0.25" stroke-width="2"/>
+
+  <!-- East & Northeast Corridor -->
+  <path d="M 348 272 Q 440 200 526 146" fill="none" stroke="#062B5B" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.72"/>
+  <circle cx="526" cy="146" r="7" fill="#062B5B"/>
+  <circle cx="526" cy="146" r="14" fill="none" stroke="#062B5B" stroke-opacity="0.25" stroke-width="2"/>
+
+  <!-- Central India Corridor -->
+  <path d="M 348 272 Q 320 205 288 158" fill="none" stroke="#FF7A00" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="288" cy="158" r="6" fill="#062B5B" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- South Corridor -->
+  <path d="M 348 272 Q 305 348 265 412" fill="none" stroke="#062B5B" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.72"/>
+  <circle cx="265" cy="412" r="7" fill="#062B5B"/>
+  <circle cx="265" cy="412" r="14" fill="none" stroke="#062B5B" stroke-opacity="0.25" stroke-width="2"/>
+
+  <!-- Andhra Pradesh Coastal Route -->
+  <path d="M 348 272 Q 332 315 304 348" fill="none" stroke="#FF7A00" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="304" cy="348" r="6" fill="#FF7A00" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- Visakhapatnam Operations Hub -->
+  <circle cx="348" cy="272" r="44" fill="url(#hubGlow)"/>
+  <circle cx="348" cy="272" r="16" fill="#FF7A00" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="348" cy="272" r="5" fill="#FFFFFF"/>
+
+  <!-- Hub Info Card: Visakhapatnam -->
+  <g transform="translate(376, 232)">
+    <rect width="224" height="72" rx="12" fill="#062B5B"/>
+    <rect x="0" y="14" width="4" height="44" rx="2" fill="#FF7A00"/>
+    <text x="16" y="29" font-family="Poppins, Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#FF7A00">OPERATIONS BASE</text>
+    <text x="16" y="48" font-family="Poppins, Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Visakhapatnam Hub</text>
+    <text x="16" y="63" font-family="Inter, sans-serif" font-size="11" fill="#DCE7F5">Malkapuram – 530011, AP</text>
+  </g>
+
+  <!-- Regional Badge: Andhra Pradesh -->
+  <g transform="translate(34, 344)">
+    <rect width="208" height="62" rx="12" fill="#FFFFFF" stroke="#C5D8F0" stroke-width="1.5"/>
+    <circle cx="24" cy="31" r="8" fill="#EFF6FF" stroke="#FF7A00" stroke-width="2.5"/>
+    <text x="42" y="28" font-family="Poppins, Inter, sans-serif" font-size="13" font-weight="700" fill="#062B5B">Andhra Pradesh</text>
+    <text x="42" y="45" font-family="Inter, sans-serif" font-size="11" fill="#435772">Local &amp; Inter-District Shifting</text>
+  </g>
+
+  <!-- Pan-India Badge -->
+  <g transform="translate(34, 36)">
+    <rect width="206" height="62" rx="12" fill="#FFFFFF" stroke="#C5D8F0" stroke-width="1.5"/>
+    <rect x="14" y="17" width="28" height="28" rx="8" fill="#EFF6FF"/>
+    <path d="M21 31H35M30 26L35 31L30 36" fill="none" stroke="#FF7A00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="52" y="28" font-family="Poppins, Inter, sans-serif" font-size="13" font-weight="700" fill="#062B5B">All Over India</text>
+    <text x="52" y="45" font-family="Inter, sans-serif" font-size="11" fill="#435772">Domestic Relocation Corridors</text>
+  </g>
+
+  <!-- Legend Strip Bottom Right -->
+  <g transform="translate(414, 424)">
+    <rect width="198" height="32" rx="16" fill="#EFF6FF" stroke="#C5D8F0" stroke-width="1"/>
+    <circle cx="18" cy="16" r="5" fill="#FF7A00"/>
+    <text x="30" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#062B5B">Local Hub</text>
+    <line x1="98" y1="16" x2="118" y2="16" stroke="#062B5B" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="125" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#062B5B">Pan-India</text>
+  </g>
+</svg>

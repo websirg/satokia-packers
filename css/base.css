@@ -1,0 +1,261 @@
+/* ==========================================================================
+   Satokia Cargo Packers & Movers — Base Reset, Typography & Reusable Components
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--color-green);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.section {
+  padding-block: var(--section-pad-y);
+  position: relative;
+}
+
+.section--white {
+  background-color: var(--color-white);
+}
+
+.section--soft {
+  background-color: var(--color-bg-soft);
+}
+
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: 800;
+  color: var(--color-green);
+  line-height: 1.18;
+}
+
+.section-heading span {
+  color: var(--color-orange);
+  font-style: italic;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(0.875rem, 1vw, 0.98rem);
+  line-height: 1.2;
+  padding: 0.78rem 1.45rem;
+  border-radius: 28px;
+  border: 1.5px solid transparent;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out),
+    transform var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--orange {
+  background: linear-gradient(90deg, var(--color-orange) 0%, var(--color-orange-dark) 100%);
+  color: var(--color-white);
+  box-shadow: var(--shadow-orange);
+}
+
+.btn--orange:hover {
+  background: var(--color-orange-dark);
+  transform: translateY(-1px);
+}
+
+.btn--green {
+  background-color: var(--color-green);
+  color: var(--color-white);
+}
+
+.btn--green:hover {
+  background-color: var(--color-green-mid);
+  transform: translateY(-1px);
+}
+
+.btn--white-outline {
+  background-color: var(--color-white);
+  border-color: var(--color-border);
+  color: var(--color-green);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn--white-outline:hover {
+  border-color: var(--color-orange);
+  color: var(--color-orange);
+}
+
+.btn--white-outline[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.92;
+}
+
+.btn--full {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Subpage Banner Shared Style (for Remaining Pages) */
+.page-hero {
+  background: linear-gradient(125deg, var(--color-green-deep) 0%, var(--color-green) 70%, var(--color-green-mid) 100%);
+  color: var(--color-white);
+  padding-block: clamp(2.25rem, 4vw, 3.4rem);
+  border-bottom: 4px solid var(--color-orange);
+}
+
+.page-hero__crumb {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 0.65rem;
+}
+
+.page-hero__crumb a:hover {
+  color: var(--color-orange);
+}
+
+.page-hero__title {
+  color: var(--color-white);
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+  font-weight: 800;
+  margin-bottom: 0.55rem;
+}
+
+.page-hero__title span {
+  color: var(--color-orange);
+  font-style: italic;
+}
+
+.page-hero__sub {
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 680px;
+  font-size: 1rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

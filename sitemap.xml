@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace https://YOUR-DOMAIN.com with your confirmed production domain before deployment -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-DOMAIN.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/about.html</loc><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/services.html</loc><priority>0.9</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/services/household-shifting.html</loc><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/services/office-relocation.html</loc><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/services/car-transportation.html</loc><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/services/bike-transportation.html</loc><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/services/packing-and-moving.html</loc><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/services/loading-and-unloading.html</loc><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/services/local-shifting.html</loc><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/services/domestic-relocation.html</loc><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/services/all-india-transportation.html</loc><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/services/local-and-domestic.html</loc><priority>0.7</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/defence-govt.html</loc><priority>0.9</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/gallery.html</loc><priority>0.7</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/service-areas.html</loc><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/contact.html</loc><priority>0.9</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/privacy-policy.html</loc><priority>0.4</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/terms.html</loc><priority>0.4</priority></url>
+</urlset>
