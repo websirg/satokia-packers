@@ -27,6 +27,16 @@ window.SATOKIA_CONFIG = {
   },
 
   /**
+   * Populate only when verified URLs / Search Console / Analytics IDs are confirmed.
+   */
+  seo: {
+    confirmedSiteUrl: "",
+    googleSiteVerification: "",
+    googleAnalyticsId: "",
+    googleBusinessProfileUrl: "",
+  },
+
+  /**
    * Populate only when verified social media URLs are confirmed.
    */
   socialLinks: [],
@@ -83,56 +93,64 @@ window.SATOKIA_CONFIG = {
       category: "Household Shifting",
       title: "Household Shifting & Sofa Wrapping",
       caption: "Multi-layer wrapping and protective cushioning for residential furniture and appliances.",
-      src: "assets/images/about.jpg",
+      src: "assets/images/about.webp",
+      smSrc: "assets/images/about-sm.webp",
       alt: "Household furniture packing and sofa stretch wrapping",
     },
     {
       category: "Moving Team",
       title: "Moving Team Handling",
       caption: "Trained relocation staff carrying sealed corrugated cartons carefully at doorstep.",
-      src: "assets/images/team.jpg",
+      src: "assets/images/team.webp",
+      smSrc: "assets/images/team-sm.webp",
       alt: "Professional moving team carrying household cartons",
     },
     {
       category: "Office Shifting",
       title: "Office Relocation Packing",
       caption: "Anti-static foam cushioning and labelled crates for monitors and office furniture.",
-      src: "assets/images/office.jpg",
+      src: "assets/images/office.webp",
+      smSrc: "assets/images/office-sm.webp",
       alt: "Relocation crew packing computer monitors and office chairs",
     },
     {
       category: "Packing Materials",
       title: "Packing Materials Preparation",
       caption: "Sturdy sealed corrugated boxes, bubble rolls, and edge protectors ready for dispatch.",
-      src: "assets/images/packing.jpg",
+      src: "assets/images/packing.webp",
+      smSrc: "assets/images/packing-sm.webp",
       alt: "Stacked corrugated moving cartons and bubble wrap rolls",
     },
     {
       category: "Transportation Trucks",
       title: "Enclosed Cargo Truck Fleet",
       caption: "Weather-shielded closed cargo vehicles arranged for local and domestic transit.",
-      src: "assets/images/truck.jpg",
+      src: "assets/images/truck.webp",
+      smSrc: "assets/images/truck-sm.webp",
       alt: "Enclosed relocation truck parked outside residential complex",
     },
     {
       category: "Car Transportation",
       title: "Car Transportation Loading",
       caption: "Dedicated car carrier loading with hydraulic ramp and wheel straps.",
-      src: "assets/images/car.jpg",
+      src: "assets/images/car.webp",
+      smSrc: "assets/images/car-sm.webp",
       alt: "Car secured on hydraulic carrier ramp for relocation",
     },
     {
       category: "Bike Transportation",
       title: "Bike Transportation Securing",
       caption: "Foam-cushioned wrapping and upright strapping for two-wheeler transit.",
-      src: "assets/images/bike.jpg",
+      src: "assets/images/bike.webp",
+      smSrc: "assets/images/bike-sm.webp",
       alt: "Motorcycle wrapped in protective foam inside cargo vehicle",
     },
     {
       category: "Loading & Unloading",
       title: "Loading & Unloading Care",
       caption: "Blanket-padded lifting and organized placement inside cargo trucks.",
-      src: "assets/images/loading.jpg",
+      src: "assets/images/loading.webp",
+      smSrc: "assets/images/loading-sm.webp",
       alt: "Movers loading padded furniture onto relocation truck",
     },
   ],

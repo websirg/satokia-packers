@@ -1,301 +1,372 @@
 /**
- * Satokia Cargo Packers & Movers — Premium Layered Duotone & Gradient SVG Icon Library
- * Palette: Forest Green (#003D32 / #075447), Burnt Orange (#E65C00 / #FF7E26), Warm Ivory (#FFF2E7), Soft Mint (#EDF4F2)
+ * Satokia Cargo Packers & Movers — Premium Dimensional Logistics SVG Illustrations
+ * Palette: Forest Green (#003D32 / #075447), Burnt Orange (#E65C00 / #FF8429), Kraft/Ivory (#F6D5B0 / #FFF2E7)
  */
 (function () {
   "use strict";
 
   const ICONS = {
-    home: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    /* Household Shifting — realistic house with packed moving boxes */
+    home: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="g-home-w-__UID__" x1="12" y1="18" x2="36" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#FFFFFF"/>
-          <stop offset="100%" stop-color="#EDF4F2"/>
+        <linearGradient id="hmW-__UID__" x1="12" y1="22" x2="46" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E3EEEB"/>
         </linearGradient>
-        <linearGradient id="g-home-r-__UID__" x1="8" y1="9" x2="40" y2="23" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#FF7E26"/>
-          <stop offset="100%" stop-color="#C64A00"/>
+        <linearGradient id="hmR-__UID__" x1="6" y1="10" x2="50" y2="28" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FF8736"/><stop offset="100%" stop-color="#C64A00"/>
+        </linearGradient>
+        <linearGradient id="hmB-__UID__" x1="36" y1="36" x2="58" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F7C792"/><stop offset="100%" stop-color="#DE8A3C"/>
         </linearGradient>
       </defs>
-      <path d="M31 12H35V18" stroke="#003D32" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M12 21V38C12 39.4 13.1 40.5 14.5 40.5H33.5C34.9 40.5 36 39.4 36 38V21L24 11L12 21Z" fill="url(#g-home-w-__UID__)" stroke="#003D32" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M7 22.5L24 8.5L41 22.5" stroke="url(#g-home-r-__UID__)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="20" y="27" width="8" height="13.5" rx="1.6" fill="#E65C00"/>
-      <circle cx="25.8" cy="34" r="1" fill="#FFF2E7"/>
-      <rect x="20.5" y="17.5" width="7" height="5.5" rx="1.2" fill="#FFF2E7" stroke="#003D32" stroke-width="1.6"/>
-      <line x1="24" y1="17.5" x2="24" y2="23" stroke="#003D32" stroke-width="1.3"/>
+      <ellipse cx="32" cy="56" rx="25" ry="3.2" fill="#003D32" fill-opacity="0.14"/>
+      <path d="M36 14H41V22" stroke="#003D32" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M12 27V52C12 53.5 13.2 54.5 14.8 54.5H41.5V27L28 15L12 27Z" fill="url(#hmW-__UID__)" stroke="#003D32" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M6.5 28L28 10L49.5 28" stroke="url(#hmR-__UID__)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="17" y="34" width="10" height="20.5" rx="1.6" fill="#075447"/>
+      <circle cx="24.5" cy="45" r="1.2" fill="#FFB26B"/>
+      <rect x="24" y="21.5" width="8" height="6.5" rx="1.2" fill="#FFF2E7" stroke="#003D32" stroke-width="1.8"/>
+      <path d="M35 39L45.5 34L56 39V54.5L45.5 57.5L35 54.5V39Z" fill="url(#hmB-__UID__)" stroke="#003D32" stroke-width="2.1" stroke-linejoin="round"/>
+      <path d="M35 39L45.5 43.5L56 39M45.5 43.5V57.5" stroke="#003D32" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M40.5 36.4L51 41" stroke="#E65C00" stroke-width="3" stroke-linecap="round"/>
     </svg>`,
 
-    office: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    /* Office Relocation — modern office building with moving boxes */
+    office: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="g-off-b-__UID__" x1="9" y1="8" x2="31" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#F7FAF9"/>
-          <stop offset="100%" stop-color="#DAE8E4"/>
+        <linearGradient id="ofB-__UID__" x1="10" y1="8" x2="38" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0A6656"/><stop offset="100%" stop-color="#002C25"/>
         </linearGradient>
-        <linearGradient id="g-off-c-__UID__" x1="23" y1="24" x2="41" y2="39" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#FF7E26"/>
-          <stop offset="100%" stop-color="#C64A00"/>
+        <linearGradient id="ofK-__UID__" x1="34" y1="36" x2="57" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FF9D4D"/><stop offset="100%" stop-color="#D95300"/>
         </linearGradient>
       </defs>
-      <path d="M14 8H26V11H14V8Z" fill="#003D32"/>
-      <rect x="9" y="11" width="22" height="29" rx="2.5" fill="url(#g-off-b-__UID__)" stroke="#003D32" stroke-width="2.4"/>
-      <rect x="13.5" y="15.5" width="4" height="4" rx="0.8" fill="#075447"/>
-      <rect x="20.5" y="15.5" width="4" height="4" rx="0.8" fill="#075447"/>
-      <rect x="13.5" y="22.5" width="4" height="4" rx="0.8" fill="#075447"/>
-      <rect x="20.5" y="22.5" width="4" height="4" rx="0.8" fill="#E65C00"/>
-      <rect x="13.5" y="29.5" width="4" height="4" rx="0.8" fill="#075447"/>
-      <rect x="23" y="24.5" width="18" height="14.5" rx="3" fill="url(#g-off-c-__UID__)" stroke="#FFFFFF" stroke-width="1.8"/>
-      <path d="M28.5 24.5V21.8C28.5 20.8 29.3 20 30.3 20H33.7C34.7 20 35.5 20.8 35.5 21.8V24.5" stroke="#003D32" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M23.8 30.5H40.2" stroke="#FFF2E7" stroke-width="1.6"/>
-      <rect x="30.5" y="29" width="3" height="3.2" rx="0.8" fill="#003D32"/>
+      <ellipse cx="32" cy="56" rx="25" ry="3.2" fill="#003D32" fill-opacity="0.14"/>
+      <rect x="17" y="7" width="16" height="4" rx="1.5" fill="#E65C00"/>
+      <rect x="11" y="11" width="28" height="43.5" rx="3" fill="url(#ofB-__UID__)" stroke="#002C25" stroke-width="2"/>
+      <rect x="15.5" y="16" width="5.2" height="5.2" rx="1" fill="#DDF3EE"/>
+      <rect x="22.8" y="16" width="5.2" height="5.2" rx="1" fill="#DDF3EE"/>
+      <rect x="30" y="16" width="5.2" height="5.2" rx="1" fill="#FFB26B"/>
+      <rect x="15.5" y="24.5" width="5.2" height="5.2" rx="1" fill="#DDF3EE"/>
+      <rect x="22.8" y="24.5" width="5.2" height="5.2" rx="1" fill="#FFB26B"/>
+      <rect x="30" y="24.5" width="5.2" height="5.2" rx="1" fill="#DDF3EE"/>
+      <rect x="15.5" y="33" width="5.2" height="5.2" rx="1" fill="#DDF3EE"/>
+      <rect x="22.8" y="33" width="5.2" height="5.2" rx="1" fill="#DDF3EE"/>
+      <rect x="19" y="43" width="11" height="11.5" rx="1.2" fill="#FFF2E7"/>
+      <rect x="33" y="37" width="22" height="17.5" rx="2.5" fill="url(#ofK-__UID__)" stroke="#003D32" stroke-width="2"/>
+      <path d="M33 43.5H55M44 37V54.5" stroke="#FFF2E7" stroke-width="1.8"/>
+      <rect x="38" y="29" width="13" height="8" rx="1.6" fill="#FFF2E7" stroke="#003D32" stroke-width="1.9"/>
+      <line x1="42" y1="33" x2="47" y2="33" stroke="#E65C00" stroke-width="2" stroke-linecap="round"/>
     </svg>`,
 
-    car: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    /* Car Transportation — sleek vehicle on hydraulic carrier ramp */
+    car: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="g-car-b-__UID__" x1="7" y1="22" x2="41" y2="35" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#FF7E26"/>
-          <stop offset="100%" stop-color="#C64A00"/>
+        <linearGradient id="crG-__UID__" x1="12" y1="14" x2="52" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FF8633"/><stop offset="100%" stop-color="#C64A00"/>
         </linearGradient>
       </defs>
-      <path d="M11.5 24.5L16 15.5C16.6 14.3 17.8 13.5 19.2 13.5H29.4C30.8 13.5 32.1 14.3 32.8 15.6L37 24.5H11.5Z" fill="#EDF4F2" stroke="#003D32" stroke-width="2.3" stroke-linejoin="round"/>
-      <line x1="24" y1="14" x2="24" y2="24" stroke="#003D32" stroke-width="1.8"/>
-      <rect x="6.5" y="23.5" width="35" height="11.5" rx="4" fill="url(#g-car-b-__UID__)" stroke="#003D32" stroke-width="2.1"/>
-      <rect x="8.5" y="26.5" width="4" height="3" rx="1" fill="#FFF2E7"/>
-      <rect x="35.5" y="26.5" width="4" height="3" rx="1" fill="#FFF2E7"/>
-      <rect x="18.5" y="28" width="11" height="3.2" rx="1.4" fill="#003D32"/>
-      <circle cx="15" cy="35.5" r="4.6" fill="#003D32" stroke="#FFFFFF" stroke-width="1.6"/>
-      <circle cx="15" cy="35.5" r="1.8" fill="#EDF4F2"/>
-      <circle cx="33" cy="35.5" r="4.6" fill="#003D32" stroke="#FFFFFF" stroke-width="1.6"/>
-      <circle cx="33" cy="35.5" r="1.8" fill="#EDF4F2"/>
-      <path d="M4 20.5H8M3 26.5H5.5" stroke="#E65C00" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M7 49H52L58 43" stroke="#003D32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="9" y="49.5" width="43" height="4" rx="2" fill="#075447"/>
+      <path d="M14 31L20 19.5C21 17.8 22.8 17 24.8 17H39C41 17 42.9 18 44 19.8L49.5 31H14Z" fill="#EDF6F4" stroke="#003D32" stroke-width="2.3" stroke-linejoin="round"/>
+      <line x1="31" y1="17.5" x2="31" y2="30.5" stroke="#003D32" stroke-width="1.8"/>
+      <path d="M9.5 31.5C9.5 29.8 10.9 28.5 12.6 28.5H51.4C53.3 28.5 54.8 30 54.8 31.9V39.5C54.8 41.2 53.4 42.5 51.7 42.5H12.3C10.7 42.5 9.5 41.3 9.5 39.7V31.5Z" fill="url(#crG-__UID__)" stroke="#003D32" stroke-width="2.2"/>
+      <rect x="12" y="32" width="5.5" height="3.5" rx="1.2" fill="#FFF7EB"/>
+      <rect x="46.5" y="32" width="5.5" height="3.5" rx="1.2" fill="#FFF7EB"/>
+      <rect x="25" y="34" width="14" height="3.6" rx="1.5" fill="#003D32"/>
+      <circle cx="19" cy="43" r="5.8" fill="#002C25" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="19" cy="43" r="2.2" fill="#E65C00"/>
+      <circle cx="45" cy="43" r="5.8" fill="#002C25" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="45" cy="43" r="2.2" fill="#E65C00"/>
     </svg>`,
 
-    bike: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="12.5" cy="33" r="6.8" fill="#EDF4F2" stroke="#003D32" stroke-width="2.6"/>
-      <circle cx="12.5" cy="33" r="2.2" fill="#E65C00"/>
-      <circle cx="35.5" cy="33" r="6.8" fill="#EDF4F2" stroke="#003D32" stroke-width="2.6"/>
-      <circle cx="35.5" cy="33" r="2.2" fill="#E65C00"/>
-      <path d="M12.5 33L18.5 23.5H27.5L35.5 33" stroke="#003D32" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M15 20.5C18 20.5 21 20.5 23 21.5L26 23.5" stroke="#003D32" stroke-width="3" stroke-linecap="round"/>
-      <path d="M22.5 21.5C24.5 18.5 28.5 18.5 31 20.5L27.5 24.5H22.5V21.5Z" fill="#E65C00"/>
-      <path d="M27.5 14.5H33.5L35.5 33" stroke="#003D32" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="35" cy="18.5" r="2" fill="#E65C00"/>
-    </svg>`,
-
-    packing: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    /* Bike Transportation — detailed realistic motorcycle silhouette (never bicycle) */
+    bike: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="g-pack-l-__UID__" x1="10" y1="17" x2="24" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#FFF2E7"/>
-          <stop offset="100%" stop-color="#F5D3B3"/>
-        </linearGradient>
-        <linearGradient id="g-pack-r-__UID__" x1="24" y1="17" x2="38" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#EDF4F2"/>
-          <stop offset="100%" stop-color="#C8DDD7"/>
+        <linearGradient id="bkT-__UID__" x1="23" y1="20" x2="42" y2="32" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FF8736"/><stop offset="100%" stop-color="#C64A00"/>
         </linearGradient>
       </defs>
-      <path d="M10 16.5L24 9.5L38 16.5L24 23.5L10 16.5Z" fill="#FFF8F1" stroke="#003D32" stroke-width="2.3" stroke-linejoin="round"/>
-      <path d="M10 16.5V33L24 40V23.5L10 16.5Z" fill="url(#g-pack-l-__UID__)" stroke="#003D32" stroke-width="2.3" stroke-linejoin="round"/>
-      <path d="M38 16.5V33L24 40V23.5L38 16.5Z" fill="url(#g-pack-r-__UID__)" stroke="#003D32" stroke-width="2.3" stroke-linejoin="round"/>
-      <path d="M17 13L31 20V26.5L28 25V21.5L14 14.5L17 13Z" fill="#E65C00"/>
-      <path d="M29 33L33.5 30.8" stroke="#003D32" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="32" cy="54.5" rx="24" ry="2.8" fill="#003D32" fill-opacity="0.14"/>
+      <circle cx="15" cy="43" r="9.2" fill="#EDF4F2" stroke="#002C25" stroke-width="3.6"/>
+      <circle cx="15" cy="43" r="4.5" stroke="#075447" stroke-width="1.6"/>
+      <circle cx="15" cy="43" r="2.2" fill="#E65C00"/>
+      <circle cx="49" cy="43" r="9.2" fill="#EDF4F2" stroke="#002C25" stroke-width="3.6"/>
+      <circle cx="49" cy="43" r="4.5" stroke="#075447" stroke-width="1.6"/>
+      <circle cx="49" cy="43" r="2.2" fill="#E65C00"/>
+      <path d="M11 32.5L23 30.5L26 26.5H36L41 31.5L36.5 40.5H25L15 43" fill="#075447" stroke="#002C25" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M27 25C29.5 21 35.5 20.5 39.5 23.5L38 28.5H27V25Z" fill="url(#bkT-__UID__)" stroke="#002C25" stroke-width="1.8"/>
+      <path d="M14.5 26C18.5 25 23.5 25.5 27 26.5" stroke="#002C25" stroke-width="4" stroke-linecap="round"/>
+      <path d="M36 16.5H42.5L49 43" stroke="#002C25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="45.5" cy="24" r="3" fill="#FFF2E7" stroke="#E65C00" stroke-width="2"/>
+      <path d="M12 41.5L24.5 39" stroke="#E65C00" stroke-width="3.2" stroke-linecap="round"/>
     </svg>`,
 
-    truck: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    /* Packing & Moving — stacked 3D sealed corrugated boxes */
+    packing: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="g-trk-b-__UID__" x1="5" y1="13" x2="29" y2="33" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#075447"/>
-          <stop offset="100%" stop-color="#002C25"/>
+        <linearGradient id="pkF-__UID__" x1="12" y1="26" x2="36" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FCE0BF"/><stop offset="100%" stop-color="#E49F5A"/>
         </linearGradient>
-        <linearGradient id="g-trk-c-__UID__" x1="29" y1="18" x2="43" y2="33" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#FF7E26"/>
-          <stop offset="100%" stop-color="#C64A00"/>
+        <linearGradient id="pkS-__UID__" x1="36" y1="26" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#EDF4F2"/><stop offset="100%" stop-color="#B9D2CA"/>
         </linearGradient>
       </defs>
-      <rect x="5" y="13" width="24.5" height="20" rx="2.8" fill="url(#g-trk-b-__UID__)"/>
-      <path d="M29.5 18H38.2L43 24.5V33H29.5V18Z" fill="url(#g-trk-c-__UID__)" stroke="#003D32" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M32.5 20.5H37.2L40.2 24.5H32.5V20.5Z" fill="#EDF4F2"/>
-      <path d="M9.5 19.5H24.5M9.5 24.5H20.5" stroke="#FFF2E7" stroke-width="2.2" stroke-linecap="round"/>
-      <circle cx="13.5" cy="35" r="4.4" fill="#102822" stroke="#FFFFFF" stroke-width="1.6"/>
-      <circle cx="13.5" cy="35" r="1.7" fill="#E65C00"/>
-      <circle cx="36" cy="35" r="4.4" fill="#102822" stroke="#FFFFFF" stroke-width="1.6"/>
-      <circle cx="36" cy="35" r="1.7" fill="#E65C00"/>
+      <ellipse cx="32" cy="56" rx="23" ry="3" fill="#003D32" fill-opacity="0.14"/>
+      <path d="M22 14L34 8L46 14V25L34 30L22 25V14Z" fill="#FFF2E7" stroke="#003D32" stroke-width="2.1" stroke-linejoin="round"/>
+      <path d="M22 14L34 19.5L46 14" stroke="#E65C00" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M11 26L30 17.5L53 26L34 34.5L11 26Z" fill="#FFF7EC" stroke="#003D32" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M11 26V47.5L34 55.5V34.5L11 26Z" fill="url(#pkF-__UID__)" stroke="#003D32" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M53 26V47.5L34 55.5V34.5L53 26Z" fill="url(#pkS-__UID__)" stroke="#003D32" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M20.5 21.8L43.5 30.3V37L38.5 35V31.5L16.5 23.5L20.5 21.8Z" fill="#E65C00"/>
+      <path d="M18 43V37M16.3 39L18 36.8L19.7 39" stroke="#003D32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
 
-    loading: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <rect x="7" y="7" width="34" height="34" rx="7" fill="#EDF4F2" stroke="#003D32" stroke-width="2.3"/>
-      <rect x="13" y="24" width="22" height="11" rx="2.2" fill="#E65C00" stroke="#003D32" stroke-width="1.8"/>
-      <line x1="24" y1="24" x2="24" y2="35" stroke="#FFF2E7" stroke-width="1.8"/>
-      <path d="M24 20V11.5M18.5 16.5L24 11L29.5 16.5" stroke="#003D32" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>`,
-
-    local: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    /* Local & All India Moving — realistic cargo transportation truck */
+    truck: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="g-loc-__UID__" x1="12" y1="6" x2="36" y2="41" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#FF7E26"/>
-          <stop offset="100%" stop-color="#C64A00"/>
+        <linearGradient id="tkC-__UID__" x1="6" y1="16" x2="39" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#096B59"/><stop offset="100%" stop-color="#002C25"/>
+        </linearGradient>
+        <linearGradient id="tkK-__UID__" x1="39" y1="22" x2="58" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FF8938"/><stop offset="100%" stop-color="#C64A00"/>
         </linearGradient>
       </defs>
-      <ellipse cx="24" cy="40.5" rx="9" ry="2.4" fill="#003D32" fill-opacity="0.18"/>
-      <path d="M24 6C16.8 6 11 11.7 11 18.8C11 28.1 24 39.5 24 39.5C24 39.5 37 28.1 37 18.8C37 11.7 31.2 6 24 6Z" fill="url(#g-loc-__UID__)" stroke="#003D32" stroke-width="2.2"/>
-      <circle cx="24" cy="18.8" r="8.2" fill="#FFFFFF"/>
-      <path d="M19.5 19.5L24 15.2L28.5 19.5V23.8H19.5V19.5Z" fill="#003D32"/>
+      <ellipse cx="32" cy="52" rx="26" ry="2.8" fill="#003D32" fill-opacity="0.16"/>
+      <rect x="6" y="16" width="33.5" height="27.5" rx="3.2" fill="url(#tkC-__UID__)" stroke="#002C25" stroke-width="2"/>
+      <rect x="6" y="34" width="33.5" height="4.5" fill="#E65C00"/>
+      <path d="M11 23H33M11 28H26" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M39.5 22.5H50.5L57.5 31.5V43.5H39.5V22.5Z" fill="url(#tkK-__UID__)" stroke="#002C25" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M43 25.5H49.2L53.8 31.5H43V25.5Z" fill="#EDF6F4"/>
+      <rect x="53.5" y="36" width="3.5" height="3.2" rx="1" fill="#FFF7EB"/>
+      <circle cx="17" cy="45.5" r="5.6" fill="#0E241E" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="17" cy="45.5" r="2" fill="#E65C00"/>
+      <circle cx="48.5" cy="45.5" r="5.6" fill="#0E241E" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="48.5" cy="45.5" r="2" fill="#E65C00"/>
     </svg>`,
 
-    india: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="24" cy="24" r="16.5" fill="#EDF4F2" stroke="#003D32" stroke-width="2.4"/>
-      <ellipse cx="24" cy="24" rx="7.5" ry="16.5" stroke="#075447" stroke-width="1.8"/>
-      <path d="M8.5 19H39.5M8.5 29H39.5" stroke="#075447" stroke-width="1.5" stroke-opacity="0.5"/>
-      <path d="M16 30C20 22 25 18 32 17" stroke="#E65C00" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="16" cy="30" r="2.6" fill="#003D32"/>
-      <circle cx="32" cy="17" r="4" fill="#E65C00" stroke="#FFFFFF" stroke-width="1.6"/>
-    </svg>`,
-
-    shield: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    /* Loading & Unloading — worker with moving hand-trolley & boxes */
+    loading: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="g-shd-__UID__" x1="9" y1="6" x2="39" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#075447"/>
-          <stop offset="100%" stop-color="#002C25"/>
+        <linearGradient id="ldB-__UID__" x1="33" y1="22" x2="54" y2="46" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FF9747"/><stop offset="100%" stop-color="#C64A00"/>
         </linearGradient>
       </defs>
-      <path d="M24 5.5L39.5 11.5V23C39.5 32.8 32.7 40.3 24 43C15.3 40.3 8.5 32.8 8.5 23V11.5L24 5.5Z" fill="url(#g-shd-__UID__)" stroke="#003D32" stroke-width="2"/>
-      <path d="M24 9.5L35.5 14V23C35.5 30.4 30.4 36.4 24 38.8C17.6 36.4 12.5 30.4 12.5 23V14L24 9.5Z" fill="#FFF2E7"/>
-      <path d="M17.5 24L22 28.5L31.5 19" stroke="#E65C00" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="32" cy="55.5" rx="23" ry="2.8" fill="#003D32" fill-opacity="0.14"/>
+      <circle cx="20" cy="14.5" r="5.2" fill="#FFF2E7" stroke="#003D32" stroke-width="2.2"/>
+      <path d="M15 12.5C16.2 9.5 23.5 9.5 25.5 12.5H15Z" fill="#E65C00"/>
+      <path d="M12.5 33C12.5 26 15.8 22 20.5 22C24.5 22 27.5 25 28.5 31L33 34" stroke="#075447" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M16 33V51M23 35L26 51" stroke="#003D32" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M31 20L36.5 47.5L53 45" stroke="#002C25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="37" y="29" width="16" height="14" rx="2.2" transform="rotate(-11 37 29)" fill="url(#ldB-__UID__)" stroke="#002C25" stroke-width="2"/>
+      <rect x="35" y="17" width="12.5" height="10.5" rx="1.8" transform="rotate(-11 35 17)" fill="#FFF2E7" stroke="#003D32" stroke-width="1.9"/>
+      <circle cx="37.5" cy="49.5" r="4.8" fill="#002C25" stroke="#FFFFFF" stroke-width="1.8"/>
+      <circle cx="37.5" cy="49.5" r="1.7" fill="#E65C00"/>
     </svg>`,
 
-    materials: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <rect x="8" y="19" width="16.5" height="20" rx="2.5" fill="#FFF2E7" stroke="#003D32" stroke-width="2.3"/>
-      <rect x="23" y="10" width="17" height="29" rx="2.5" fill="#EDF4F2" stroke="#003D32" stroke-width="2.3"/>
-      <path d="M12.5 24.5H20M12.5 29.5H18.5" stroke="#E65C00" stroke-width="2.3" stroke-linecap="round"/>
-      <circle cx="29" cy="17.5" r="2" fill="#E65C00"/>
-      <circle cx="34.5" cy="17.5" r="2" fill="#E65C00"/>
-      <circle cx="29" cy="23.5" r="2" fill="#075447"/>
-      <circle cx="34.5" cy="23.5" r="2" fill="#E65C00"/>
-      <path d="M28 31H35.5" stroke="#003D32" stroke-width="2.2" stroke-linecap="round"/>
+    /* Domestic Relocation — moving truck with highway route illustration */
+    domestic: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M10 47C19 47 21 37 32 37C43 37 45 47 54 47" stroke="#075447" stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round"/>
+      <path d="M13 18C13 13 21 13 21 18C21 22.5 17 27 17 27C17 27 13 22.5 13 18Z" fill="#075447"/>
+      <path d="M46 14C46 9 54 9 54 14C54 18.5 50 23 50 23C50 23 46 18.5 46 14Z" fill="#E65C00"/>
+      <circle cx="17" cy="17.5" r="2" fill="#FFFFFF"/>
+      <circle cx="50" cy="13.5" r="2" fill="#FFFFFF"/>
+      <path d="M19 26C27 19 38 17 45 20" stroke="#E65C00" stroke-width="2.2" stroke-dasharray="3 3" stroke-linecap="round"/>
+      <rect x="17" y="30" width="19" height="14" rx="2.2" fill="#003D32"/>
+      <path d="M36 33.5H43L47 38.5V44H36V33.5Z" fill="#E65C00"/>
+      <rect x="38.5" y="35.5" width="4.5" height="3" rx="0.8" fill="#FFFFFF"/>
+      <circle cx="23.5" cy="45.5" r="3.6" fill="#0E241E" stroke="#FFFFFF" stroke-width="1.5"/>
+      <circle cx="42" cy="45.5" r="3.6" fill="#0E241E" stroke="#FFFFFF" stroke-width="1.5"/>
     </svg>`,
 
-    team: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="19" cy="16.5" r="5.5" fill="#FFF2E7" stroke="#003D32" stroke-width="2.3"/>
-      <path d="M13.5 14.5C14.5 11.5 17 10.5 19.5 10.5C22.2 10.5 24 12 24.8 14.5H13.5Z" fill="#E65C00"/>
-      <circle cx="32" cy="19" r="4.4" fill="#EDF4F2" stroke="#003D32" stroke-width="2.1"/>
-      <path d="M8 38C9 30.5 13.5 26.5 19 26.5C24.5 26.5 29 30.5 30 38H8Z" fill="#003D32"/>
-      <path d="M28 38C28.7 32.5 31.6 29.5 35.5 29.5C39 29.5 41.5 32.5 42 38H28Z" fill="#E65C00"/>
+    /* Local Shifting — sculpted orange pin with crisp inner house */
+    local: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="lcP-__UID__" x1="14" y1="8" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FF8836"/><stop offset="100%" stop-color="#C64A00"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="54.5" rx="13" ry="3.2" fill="#003D32" fill-opacity="0.22"/>
+      <path d="M32 7C21.5 7 13 15.3 13 25.6C13 38.4 32 53 32 53C32 53 51 38.4 51 25.6C51 15.3 42.5 7 32 7Z" fill="url(#lcP-__UID__)" stroke="#002C25" stroke-width="2.4"/>
+      <circle cx="32" cy="25.5" r="11.5" fill="#FFFFFF"/>
+      <path d="M25.5 26.5L32 20.5L38.5 26.5V32.5H25.5V26.5Z" fill="#003D32"/>
+      <rect x="30" y="28" width="4" height="4.5" rx="0.8" fill="#E65C00"/>
     </svg>`,
 
-    delivery: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <rect x="21" y="5" width="6" height="3.5" rx="1" fill="#003D32"/>
-      <circle cx="24" cy="25" r="15.5" fill="#FFF2E7" stroke="#003D32" stroke-width="2.5"/>
-      <circle cx="24" cy="25" r="12" stroke="#075447" stroke-opacity="0.22" stroke-width="1.5"/>
-      <polyline points="24 16 24 25.5 31 29.5" stroke="#E65C00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="24" cy="25" r="2.2" fill="#003D32"/>
-      <path d="M36 10.5L39.5 14" stroke="#E65C00" stroke-width="2.6" stroke-linecap="round"/>
+    /* All India Service — glossy network globe & route arc */
+    india: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="22.5" fill="#EDF4F2" stroke="#003D32" stroke-width="2.6"/>
+      <ellipse cx="32" cy="32" rx="10.5" ry="22.5" stroke="#075447" stroke-width="2"/>
+      <path d="M11 24H53M11 40H53" stroke="#075447" stroke-opacity="0.45" stroke-width="1.8"/>
+      <path d="M20 42C24 29 33 22 44 20" stroke="#E65C00" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="20" cy="42" r="3.6" fill="#003D32" stroke="#FFFFFF" stroke-width="1.4"/>
+      <circle cx="44" cy="20" r="5.2" fill="#E65C00" stroke="#FFFFFF" stroke-width="1.8"/>
     </svg>`,
 
-    support: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <path d="M11.5 25V21.5C11.5 14.6 17.1 9 24 9C30.9 9 36.5 14.6 36.5 21.5V25" stroke="#003D32" stroke-width="2.8" stroke-linecap="round"/>
-      <rect x="7.5" y="22.5" width="7" height="11.5" rx="3.2" fill="#E65C00" stroke="#003D32" stroke-width="1.6"/>
-      <rect x="33.5" y="22.5" width="7" height="11.5" rx="3.2" fill="#E65C00" stroke="#003D32" stroke-width="1.6"/>
-      <path d="M36 34C34.8 37.5 31.2 39.5 25.5 39.5H23" stroke="#003D32" stroke-width="2.4" stroke-linecap="round"/>
-      <rect x="19" y="37.5" width="5.5" height="3.5" rx="1.7" fill="#075447"/>
+    /* Safe Handling (Hero Trust) — bevelled shield with cradle hands & check */
+    shield: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="shdO-__UID__" x1="12" y1="7" x2="52" y2="57" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0A6656"/><stop offset="100%" stop-color="#002C25"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 7L52 14.5V29.5C52 42.5 43.2 52.5 32 56.5C20.8 52.5 12 42.5 12 29.5V14.5L32 7Z" fill="url(#shdO-__UID__)" stroke="#002C25" stroke-width="2"/>
+      <path d="M32 12L46.5 17.5V29.5C46.5 39.2 40 46.8 32 50C24 46.8 17.5 39.2 17.5 29.5V17.5L32 12Z" fill="#FFF2E7"/>
+      <path d="M23 31.5L29.5 38L41.5 25" stroke="#E65C00" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
 
-    pricing: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <path d="M12 8H28L36 16V38C36 39.4 34.9 40.5 33.5 40.5H12C10.6 40.5 9.5 39.4 9.5 38V10.5C9.5 9.1 10.6 8 12 8Z" fill="#EDF4F2" stroke="#003D32" stroke-width="2.3" stroke-linejoin="round"/>
-      <path d="M28 8V16H36" stroke="#003D32" stroke-width="2.1" stroke-linejoin="round"/>
-      <circle cx="22.5" cy="27" r="9.5" fill="#FFF2E7" stroke="#E65C00" stroke-width="1.8"/>
-      <path d="M18.5 22H26.5M18.5 25.5H26.5M21.8 22C24 22 25.2 23.2 25.2 24.8C25.2 26.4 24 27.6 21.8 27.6H19L25.5 33" stroke="#E65C00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    /* Damage Protection (Hero Trust) — cushioned carton protected by emerald shield rim */
+    protection: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M32 8L50 15V29C50 41 42 50 32 54.5C22 50 14 41 14 29V15L32 8Z" fill="#FFF2E7" stroke="#003D32" stroke-width="2.5"/>
+      <path d="M22 25.5L32 20.5L42 25.5V37.5L32 42.5L22 37.5V25.5Z" fill="#F2BA7D" stroke="#003D32" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M22 25.5L32 30.5L42 25.5M32 30.5V42.5" stroke="#E65C00" stroke-width="2.2"/>
     </svg>`,
 
-    quote: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <rect x="10" y="9" width="28" height="33" rx="4" fill="#FFF2E7" stroke="#003D32" stroke-width="2.4"/>
-      <rect x="18" y="5.5" width="12" height="6" rx="2.2" fill="#E65C00" stroke="#003D32" stroke-width="1.8"/>
-      <line x1="16" y1="18.5" x2="32" y2="18.5" stroke="#003D32" stroke-width="2.3" stroke-linecap="round"/>
-      <line x1="16" y1="24.5" x2="29" y2="24.5" stroke="#075447" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M16.5 32L20.5 36L31.5 27.5" stroke="#E65C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    /* On-Time Delivery (Hero Trust) — express chronometer dial */
+    delivery: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="27.5" y="7" width="9" height="4.5" rx="1.4" fill="#003D32"/>
+      <circle cx="32" cy="34" r="20.5" fill="#FFF2E7" stroke="#003D32" stroke-width="2.8"/>
+      <circle cx="32" cy="34" r="16" stroke="#075447" stroke-opacity="0.22" stroke-width="1.8"/>
+      <polyline points="32 22 32 34.5 41.5 40" stroke="#E65C00" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="34" r="2.8" fill="#003D32"/>
+      <path d="M47 13L53 19" stroke="#E65C00" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M8 27H13M6 34H11" stroke="#E65C00" stroke-width="2.4" stroke-linecap="round"/>
     </svg>`,
 
-    "process-settle": `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <path d="M8.5 22L24 9.5L39.5 22" stroke="#E65C00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M12.5 21V38.5H35.5V21" fill="#FFF2E7" stroke="#003D32" stroke-width="2.4" stroke-linejoin="round"/>
-      <circle cx="24" cy="29.5" r="7.5" fill="#075447"/>
-      <path d="M20.2 29.5L23 32.3L28.5 26.8" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    /* Professional Team (Hero Trust) — supervisor + uniformed mover */
+    team: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="25" cy="21" r="7.2" fill="#FFF2E7" stroke="#003D32" stroke-width="2.5"/>
+      <path d="M18 18.5C19.5 14.5 23 13 26.5 13C29.8 13 31.8 15 32.8 18.5H18Z" fill="#E65C00"/>
+      <circle cx="43.5" cy="24.5" r="5.6" fill="#EDF4F2" stroke="#003D32" stroke-width="2.3"/>
+      <path d="M10.5 51C12 40.5 18 35.5 25 35.5C32 35.5 38 40.5 39.5 51H10.5Z" fill="#003D32"/>
+      <path d="M37.5 51C38.5 43 42 39 47.5 39C52 39 55 43 56 51H37.5Z" fill="#E65C00"/>
+    </svg>`,
+
+    /* Business Trust Strip: GST Registered Document Seal */
+    "gst-badge": `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="13" y="9" width="32" height="44" rx="4" fill="#FFFFFF" stroke="#003D32" stroke-width="2.4"/>
+      <line x1="20" y1="20" x2="38" y2="20" stroke="#003D32" stroke-width="2.8" stroke-linecap="round"/>
+      <line x1="20" y1="28" x2="34" y2="28" stroke="#075447" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="20" y1="36" x2="30" y2="36" stroke="#075447" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="43" cy="43" r="11" fill="#E65C00" stroke="#FFFFFF" stroke-width="2.4"/>
+      <path d="M38 43L41.5 46.5L48 39.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+
+    /* Business Trust Strip: Professional Moving Services Badge */
+    "trust-services": `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="24" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFB26B" stroke-width="2"/>
+      <path d="M19 31L32 20L45 31V44H19V31Z" fill="#FFFFFF" stroke="#002C25" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="27" y="34" width="10" height="10" rx="1.5" fill="#E65C00"/>
+      <path d="M16 31.5L32 18L48 31.5" stroke="#FF8736" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+
+    materials: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="10" y="25" width="22" height="27" rx="3" fill="#FFF2E7" stroke="#003D32" stroke-width="2.4"/>
+      <rect x="30" y="13" width="23" height="39" rx="3" fill="#EDF4F2" stroke="#003D32" stroke-width="2.4"/>
+      <path d="M16 33H26M16 40H24" stroke="#E65C00" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="38" cy="23" r="2.6" fill="#E65C00"/>
+      <circle cx="45.5" cy="23" r="2.6" fill="#E65C00"/>
+      <circle cx="38" cy="31" r="2.6" fill="#075447"/>
+      <circle cx="45.5" cy="31" r="2.6" fill="#E65C00"/>
+      <path d="M37 41H47" stroke="#003D32" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`,
+
+    support: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M15 33V28.5C15 19.2 22.6 11.5 32 11.5C41.4 11.5 49 19.2 49 28.5V33" stroke="#003D32" stroke-width="3.2" stroke-linecap="round"/>
+      <rect x="10" y="30" width="9" height="15" rx="4" fill="#E65C00" stroke="#003D32" stroke-width="2"/>
+      <rect x="45" y="30" width="9" height="15" rx="4" fill="#E65C00" stroke="#003D32" stroke-width="2"/>
+      <path d="M48 45C46.5 49.5 42 52.5 34.5 52.5H31" stroke="#003D32" stroke-width="2.8" stroke-linecap="round"/>
+      <rect x="26" y="49.5" width="7" height="4.5" rx="2.2" fill="#075447"/>
+    </svg>`,
+
+    pricing: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M16 10H38L48 20V51C48 52.8 46.6 54 44.8 54H16C14.2 54 13 52.8 13 51V13C13 11.2 14.2 10 16 10Z" fill="#EDF4F2" stroke="#003D32" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M38 10V20H48" stroke="#003D32" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="30" cy="36" r="12.5" fill="#FFF2E7" stroke="#E65C00" stroke-width="2.2"/>
+      <path d="M24.5 29.5H35.5M24.5 34H35.5M29 29.5C32 29.5 33.5 31 33.5 33.2C33.5 35.4 32 37 29 37H25.2L34 44.2" stroke="#E65C00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+
+    quote: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="13" y="12" width="38" height="44" rx="5" fill="#FFF2E7" stroke="#003D32" stroke-width="2.6"/>
+      <rect x="24" y="7" width="16" height="8" rx="3" fill="#E65C00" stroke="#003D32" stroke-width="2"/>
+      <line x1="21" y1="25" x2="43" y2="25" stroke="#003D32" stroke-width="2.8" stroke-linecap="round"/>
+      <line x1="21" y1="33" x2="39" y2="33" stroke="#075447" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M22 43L27.5 48.5L42.5 37" stroke="#E65C00" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+
+    "process-settle": `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M11 29L32 12L53 29" stroke="#E65C00" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M16.5 27.5V51.5H47.5V27.5" fill="#FFF2E7" stroke="#003D32" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle cx="32" cy="39" r="10" fill="#075447"/>
+      <path d="M27 39L30.5 42.5L38 35" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
 
     "defence-navy": `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="g-dnavy-__UID__" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#075447"/>
-          <stop offset="100%" stop-color="#002C25"/>
+        <linearGradient id="dNv-__UID__" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#086051"/><stop offset="100%" stop-color="#002C25"/>
         </linearGradient>
       </defs>
-      <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#g-dnavy-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
+      <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#dNv-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
       <circle cx="24" cy="14" r="2.7" stroke="#FF8429" stroke-width="2.3"/>
       <line x1="24" y1="16.8" x2="24" y2="33" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
       <line x1="18.5" y1="20.5" x2="29.5" y2="20.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/>
       <path d="M14.5 25.5C16.8 30.8 20.1 33.5 24 33.5C27.9 33.5 31.2 30.8 33.5 25.5" stroke="#FF8429" stroke-width="2.5" stroke-linecap="round"/>
-      <polyline points="12.5 26.5 14.5 24 17 25.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <polyline points="31 25.8 33.5 24 35.5 26.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
 
     "defence-army": `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="g-darmy-__UID__" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#075447"/>
-          <stop offset="100%" stop-color="#002C25"/>
+        <linearGradient id="dAr-__UID__" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#086051"/><stop offset="100%" stop-color="#002C25"/>
         </linearGradient>
       </defs>
-      <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#g-darmy-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
+      <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#dAr-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
       <polygon points="24 12.5 27.1 19 34.2 19.8 28.9 24.6 30.3 31.6 24 28.1 17.7 31.6 19.1 24.6 13.8 19.8 20.9 19" fill="#FF7E26" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
       <path d="M16 34.5L24 31.2L32 34.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
 
     "defence-cisf": `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="g-dcisf-__UID__" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#075447"/>
-          <stop offset="100%" stop-color="#002C25"/>
+        <linearGradient id="dCs-__UID__" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#086051"/><stop offset="100%" stop-color="#002C25"/>
         </linearGradient>
       </defs>
-      <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#g-dcisf-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
+      <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#dCs-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
       <path d="M16 17H20V14.5H23V17H25V14.5H28V17H32V23.5C32 28.2 28.5 32 24 33.5C19.5 32 16 28.2 16 23.5V17Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
       <polygon points="24 19.5 27.5 24.5 24 29.5 20.5 24.5" fill="#FF7E26" stroke="#FFFFFF" stroke-width="1.2"/>
     </svg>`,
 
     "defence-bsf": `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="g-dbsf-__UID__" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#075447"/>
-          <stop offset="100%" stop-color="#002C25"/>
+        <linearGradient id="dBs-__UID__" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#086051"/><stop offset="100%" stop-color="#002C25"/>
         </linearGradient>
       </defs>
-      <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#g-dbsf-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
+      <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#dBs-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
       <circle cx="24" cy="23.5" r="9.5" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.9"/>
       <polygon points="24 14.5 26.8 23.5 24 32.5 21.2 23.5" fill="#FF7E26"/>
       <polygon points="15 23.5 24 20.7 33 23.5 24 26.3" fill="#FFFFFF" fill-opacity="0.88"/>
-      <circle cx="24" cy="23.5" r="2" fill="#003D32"/>
     </svg>`,
 
     "defence-coast": `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="g-dcoast-__UID__" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#075447"/>
-          <stop offset="100%" stop-color="#002C25"/>
+        <linearGradient id="dCg-__UID__" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#086051"/><stop offset="100%" stop-color="#002C25"/>
         </linearGradient>
       </defs>
-      <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#g-dcoast-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
+      <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#dCg-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
       <path d="M17.5 25.5L21 16H27L30.5 25.5H17.5Z" fill="#FFFFFF"/>
       <rect x="22.5" y="12.5" width="3" height="3.5" rx="0.8" fill="#FF7E26"/>
       <path d="M13.5 29C16.5 26.8 19.5 26.8 22.5 29C25.5 31.2 28.5 31.2 34.5 29" stroke="#FF7E26" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M15.5 33.5C18.5 32 21.5 32 24.5 33.5C27.5 35 30 35 32.5 33.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.75"/>
     </svg>`,
 
     "defence-govt": `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="g-dgovt-__UID__" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#075447"/>
-          <stop offset="100%" stop-color="#002C25"/>
+        <linearGradient id="dGv-__UID__" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#086051"/><stop offset="100%" stop-color="#002C25"/>
         </linearGradient>
       </defs>
-      <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#g-dgovt-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
+      <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#dGv-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
       <path d="M15 20L24 14L33 20H15Z" fill="#FF7E26"/>
       <line x1="17" y1="21.5" x2="17" y2="29.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
       <line x1="21.7" y1="21.5" x2="21.7" y2="29.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>

@@ -1,0 +1,24 @@
+# Apache clean URL routing & caching rules for Satokia Cargo Packers & Movers
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Optional clean slug redirects preserving canonical .html routes
+  RewriteRule ^household-shifting/?$ /services/household-shifting.html [R=301,L]
+  RewriteRule ^office-relocation/?$ /services/office-relocation.html [R=301,L]
+  RewriteRule ^car-transportation/?$ /services/car-transportation.html [R=301,L]
+  RewriteRule ^bike-transportation/?$ /services/bike-transportation.html [R=301,L]
+  RewriteRule ^packing-moving/?$ /services/packing-and-moving.html [R=301,L]
+  RewriteRule ^local-shifting/?$ /services/local-shifting.html [R=301,L]
+  RewriteRule ^domestic-relocation/?$ /services/domestic-relocation.html [R=301,L]
+  RewriteRule ^defence-relocation/?$ /defence-govt.html [R=301,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>

@@ -24,11 +24,9 @@
   function buildWhatsAppMessage(data) {
     return [
       "*NEW WEBSITE ENQUIRY*",
+      "",
       "*SATOKIA CARGO PACKERS & MOVERS*",
       "",
-      "Hello Sir, I would like to request a moving quotation.",
-      "",
-      "*CUSTOMER DETAILS*",
       `Name: ${data.name || "-"}`,
       `Mobile: ${data.mobile || "-"}`,
       `Customer Category: ${data.customerCategory || "General Customer"}`,
@@ -39,9 +37,7 @@
       `Additional Requirements: ${data.requirements || "None"}`,
       `Enquiry Source: ${data.source || document.title || "Website Enquiry"}`,
       "",
-      "Please contact me with quotation and further details.",
-      "",
-      "Thank you.",
+      "Please contact me with a moving quotation.",
     ].join("\n");
   }
 
@@ -83,6 +79,21 @@
     } catch {
       return localMatches.slice(0, 6);
     }
+  }
+
+  const registeredAutocompleteFields = [];
+  let docAutocompleteBound = false;
+
+  function ensureDocAutocompleteDismiss() {
+    if (docAutocompleteBound || typeof document.addEventListener !== "function") return;
+    docAutocompleteBound = true;
+    document.addEventListener("click", (e) => {
+      registeredAutocompleteFields.forEach(({ inputEl, listEl, closeList }) => {
+        if (!inputEl.contains(e.target) && !listEl.contains(e.target)) {
+          closeList();
+        }
+      });
+    });
   }
 
   function attachLocationAutocomplete(inputEl, listEl) {
@@ -136,9 +147,8 @@
       if (e.key === "Escape") closeList();
     });
 
-    document.addEventListener("click", (e) => {
-      if (!inputEl.contains(e.target) && !listEl.contains(e.target)) closeList();
-    });
+    registeredAutocompleteFields.push({ inputEl, listEl, closeList });
+    ensureDocAutocompleteDismiss();
   }
 
   function attachCurrentLocationButton(btnEl, inputEl, statusEl) {
@@ -353,10 +363,10 @@
         if (feedback) {
           feedback.hidden = false;
           feedback.innerHTML = `
-            <strong>Continue on WhatsApp to send your enquiry.</strong> Your quote details have been formatted—please send the prefilled WhatsApp message directly.
-            ${opened ? "" : "<br/>If WhatsApp did not open automatically, click the button below:"}
+            <strong>Continue on WhatsApp to send your enquiry.</strong> Please send the prefilled WhatsApp message directly so our team receives your details.
+            ${opened ? "" : "<br/>If WhatsApp did not open automatically, click below:"}
             <div class="form-feedback__actions">
-              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--orange">Open WhatsApp Enquiry</a>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--orange">Open WhatsApp</a>
             </div>
           `;
         }

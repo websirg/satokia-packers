@@ -1,11 +1,20 @@
 /**
- * Satokia Cargo Packers & Movers — Global Navigation, Recurring 30s Popup Timer,
- * Floating Action Labels, Gallery Carousel & Shared Interactions
+ * Satokia Cargo Packers & Movers — Performance-Optimized Site Controller
+ * Handles navigation, centralized 30s recurring quote modal, staggered floating action labels,
+ * responsive gallery/lightbox, lazy video containers, FAQ accordion, and configurable SEO/GA hooks.
  */
 (function () {
   "use strict";
 
-  const cfg = window.SATOKIA_CONFIG;
+  const cfg = window.SATOKIA_CONFIG || {};
+
+  function syncOverlayBodyState() {
+    const anyOverlay = Boolean(
+      document.querySelector(".modal.is-open, .mobile-drawer.is-open, .lightbox:not([hidden])")
+    );
+    document.body.classList.toggle("has-modal-open", anyOverlay);
+    document.body.style.overflow = anyOverlay ? "hidden" : "";
+  }
 
   function initHeaderAndDrawer() {
     const header = document.getElementById("siteHeader");
@@ -15,13 +24,25 @@
     const drawerBackdrop = document.getElementById("drawerBackdrop");
     const backToTop = document.getElementById("backToTopBtn");
 
-    function onScroll() {
+    let scrollTicking = false;
+    function applyScrollState() {
+      scrollTicking = false;
       const y = window.scrollY;
       if (header) header.classList.toggle("is-scrolled", y > 20);
       if (backToTop) backToTop.classList.toggle("is-visible", y > 260);
     }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(applyScrollState);
+        }
+      },
+      { passive: true }
+    );
+    applyScrollState();
 
     backToTop?.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -36,7 +57,7 @@
         dropdownBtn.setAttribute("aria-expanded", String(isOpen));
       });
       document.addEventListener("click", (e) => {
-        if (!dropdown.contains(e.target)) {
+        if (dropdown.classList.contains("is-open") && !dropdown.contains(e.target)) {
           dropdown.classList.remove("is-open");
           dropdownBtn.setAttribute("aria-expanded", "false");
         }
@@ -48,16 +69,16 @@
       drawer.classList.add("is-open");
       drawer.setAttribute("aria-hidden", "false");
       hamburger?.setAttribute("aria-expanded", "true");
-      document.body.style.overflow = "hidden";
+      syncOverlayBodyState();
       drawerClose?.focus();
     }
 
     function closeDrawer() {
-      if (!drawer) return;
+      if (!drawer || !drawer.classList.contains("is-open")) return;
       drawer.classList.remove("is-open");
       drawer.setAttribute("aria-hidden", "true");
       hamburger?.setAttribute("aria-expanded", "false");
-      document.body.style.overflow = "";
+      syncOverlayBodyState();
     }
 
     hamburger?.addEventListener("click", openDrawer);
@@ -77,12 +98,14 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && drawer?.classList.contains("is-open")) closeDrawer();
+      if (e.key === "Escape" && drawer?.classList.contains("is-open")) {
+        closeDrawer();
+      }
     });
   }
 
-  function initOptionalBrandLinks() {
-    const email = (cfg.business.email || "").trim();
+  function initOptionalBrandAndSeoHooks() {
+    const email = (cfg.business?.email || "").trim();
     document.querySelectorAll("[data-email-slot]").forEach((slot) => {
       if (!email) {
         slot.hidden = true;
@@ -115,23 +138,50 @@
           .join("");
       }
     });
+
+    // Optional Google Analytics 4 injection only if valid ID is configured
+    const gaId = (cfg.seo?.googleAnalyticsId || "").trim();
+    if (/^G-[A-Z0-9]{6,}$/i.test(gaId) && !document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("js", new Date());
+      window.gtag("config", gaId);
+    }
   }
 
   function initRecurringQuotePopup() {
-    const popupModal = document.getElementById("quotePopupModal");
+    const allModals = document.querySelectorAll("#quotePopupModal");
+    if (!allModals.length) return;
+    // Remove accidental duplicates if ever injected
+    for (let i = 1; i < allModals.length; i += 1) {
+      allModals[i].remove();
+    }
+
+    const popupModal = allModals[0];
+    if (popupModal.parentElement !== document.body) {
+      document.body.appendChild(popupModal);
+    }
+
     const popupForm = document.getElementById("popupQuoteForm");
     const popupClose = document.getElementById("quotePopupClose");
-    const popupBackdrop = popupModal?.querySelector("[data-modal-close]");
-    if (!popupModal || !popupForm) return;
+    const popupBackdrop = popupModal.querySelector("[data-modal-close]");
+    if (!popupForm) return;
 
-    const delayMs = cfg.popup.delayMs || 30000;
-    const completedKey = cfg.popup.completedSessionKey || "satokia_quote_handoff_done";
-    const draftKey = cfg.popup.draftStorageKey || "satokia_popup_draft";
+    const delayMs = cfg.popup?.delayMs || 30000;
+    const completedKey = cfg.popup?.completedSessionKey || "satokia_quote_handoff_done";
+    const draftKey = cfg.popup?.draftStorageKey || "satokia_popup_draft";
     const popupDraft = {};
 
     let remainingMs = delayMs;
     let lastTickStart = null;
     let timerId = null;
+    let triggerElBeforeOpen = null;
 
     function isHandoffCompleted() {
       try {
@@ -160,7 +210,7 @@
       try {
         sessionStorage.setItem(draftKey, JSON.stringify(popupDraft));
       } catch {
-        // Ignore
+        // Ignore storage restrictions
       }
     }
 
@@ -228,10 +278,11 @@
       }, Math.max(500, remainingMs));
     }
 
-    function openQuotePopup(preselectService, preselectCategory) {
+    function openQuotePopup(preselectService, preselectCategory, invoker) {
       if (popupModal.classList.contains("is-open")) return;
       clearCountdown();
       restoreDraft();
+      triggerElBeforeOpen = invoker || document.activeElement;
 
       const svcSelect = popupForm.elements.serviceType;
       const catSelect = popupForm.elements.customerCategory;
@@ -240,7 +291,7 @@
 
       popupModal.classList.add("is-open");
       popupModal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+      syncOverlayBodyState();
       popupForm.elements.name?.focus();
     }
 
@@ -249,7 +300,11 @@
       saveDraft();
       popupModal.classList.remove("is-open");
       popupModal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
+      syncOverlayBodyState();
+      if (triggerElBeforeOpen && typeof triggerElBeforeOpen.focus === "function") {
+        triggerElBeforeOpen.focus();
+      }
+      triggerElBeforeOpen = null;
       if (!isHandoffCompleted()) {
         schedulePopup(true);
       }
@@ -258,28 +313,47 @@
     document.querySelectorAll("[data-open-quote]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
-        openQuotePopup(btn.dataset.service || "", btn.dataset.category || "");
+        openQuotePopup(btn.dataset.service || "", btn.dataset.category || "", btn);
       });
     });
 
     popupClose?.addEventListener("click", closeQuotePopup);
     popupBackdrop?.addEventListener("click", closeQuotePopup);
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && popupModal.classList.contains("is-open")) {
+    // Basic Tab focus trapping inside dialog when open
+    popupModal.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
         closeQuotePopup();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusable = Array.from(
+        popupModal.querySelectorAll(
+          'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]'
+        )
+      ).filter((el) => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     });
 
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden") {
+      const hidden = document.visibilityState === "hidden";
+      document.body.classList.toggle("is-tab-hidden", hidden);
+      if (hidden) {
         clearCountdown();
       } else if (!popupModal.classList.contains("is-open") && !isHandoffCompleted()) {
         schedulePopup(false);
       }
     });
 
-    // Reset countdown if visitor starts interacting inside another form on the page
     document.addEventListener("focusin", (e) => {
       const form = e.target?.closest?.("[data-quote-form]");
       if (form && form !== popupForm && !isHandoffCompleted()) {
@@ -287,7 +361,6 @@
       }
     });
 
-    // Quick service strip selects service on hero form when present
     const heroServiceSelect = document.querySelector('#heroQuoteForm select[name="serviceType"]');
     document.querySelectorAll("[data-select-service]").forEach((el) => {
       el.addEventListener("click", () => {
@@ -324,6 +397,7 @@
     const items = cfg.gallery || [];
     let offset = 0;
     let lightboxIdx = 0;
+    let lastVisibleCount = -1;
 
     function getVisibleCount() {
       if (window.innerWidth <= 399) return 1;
@@ -332,15 +406,19 @@
       return 6;
     }
 
-    function renderTrack() {
+    function renderTrack(force) {
       const visible = getVisibleCount();
+      if (!force && visible === lastVisibleCount) return;
+      lastVisibleCount = visible;
+
       const cards = [];
       for (let i = 0; i < Math.min(visible, items.length); i++) {
         const idx = (offset + i) % items.length;
         const item = items[idx];
+        const sm = item.smSrc || item.src;
         cards.push(`
           <button type="button" class="gallery-thumb" data-gallery-idx="${idx}" aria-label="Preview ${item.title}">
-            <img src="${item.src}" alt="${item.alt}" loading="lazy" decoding="async" width="400" height="300" />
+            <img src="${item.src}" srcset="${sm} 460w, ${item.src} 860w" sizes="(max-width: 639px) 46vw, 210px" alt="${item.alt}" loading="lazy" decoding="async" width="400" height="300" />
           </button>
         `);
       }
@@ -353,7 +431,7 @@
 
     function stepGallery(delta) {
       offset = (offset + delta + items.length) % items.length;
-      renderTrack();
+      renderTrack(true);
     }
 
     function updateLightbox() {
@@ -370,14 +448,14 @@
       lightboxIdx = idx;
       updateLightbox();
       lightbox.hidden = false;
-      document.body.style.overflow = "hidden";
+      syncOverlayBodyState();
       lbClose?.focus();
     }
 
     function closeLightbox() {
-      if (!lightbox) return;
+      if (!lightbox || lightbox.hidden) return;
       lightbox.hidden = true;
-      document.body.style.overflow = "";
+      syncOverlayBodyState();
     }
 
     prevArrow?.addEventListener("click", () => stepGallery(-1));
@@ -421,25 +499,32 @@
       }
     });
 
-    window.addEventListener("resize", renderTrack, { passive: true });
-    renderTrack();
+    let resizeTimer = null;
+    window.addEventListener(
+      "resize",
+      () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => renderTrack(false), 120);
+      },
+      { passive: true }
+    );
+    renderTrack(true);
   }
 
   function initTestimonialsCarousel() {
     const section = document.getElementById("testimonials");
     const grid = document.getElementById("testimonialsGrid");
     const reviews = Array.isArray(cfg.testimonials) ? cfg.testimonials : [];
-
     if (!section || !grid || reviews.length === 0) {
       if (section) section.hidden = true;
       return;
     }
-
     section.hidden = false;
   }
 
   function initScrollReveal() {
     const els = document.querySelectorAll(".reveal");
+    if (!els.length) return;
     if (!("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("is-visible"));
       return;
@@ -453,7 +538,7 @@
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
     els.forEach((el) => obs.observe(el));
   }
@@ -462,6 +547,7 @@
     const fabWrap = document.querySelector(".floating-actions");
     const waFab = document.getElementById("floatingWhatsappBtn");
     const waTooltip = document.getElementById("fabWhatsappLabel");
+    const callTooltip = document.getElementById("fabCallLabel");
     const quoteTooltip = document.getElementById("fabQuoteLabel");
 
     if (waFab && window.SatokiaQuote) {
@@ -479,80 +565,69 @@
       waFab.href = window.SatokiaQuote.buildWhatsAppUrl(defaultMsg);
     }
 
-    // Periodic alternating tooltip pills (respects reduced motion)
+    // Staggered periodic floating label rotation (one label at a time, paused when hidden or modal open)
+    const tooltips = [waTooltip, callTooltip, quoteTooltip].filter(Boolean);
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!prefersReduced && (waTooltip || quoteTooltip)) {
+    if (!prefersReduced && tooltips.length) {
       let step = 0;
+      let hideTimer = null;
       setInterval(() => {
-        if (document.visibilityState === "hidden") return;
-        const showWa = step % 2 === 0;
-        waTooltip?.classList.toggle("is-visible", showWa);
-        quoteTooltip?.classList.toggle("is-visible", !showWa);
-        setTimeout(() => {
-          waTooltip?.classList.remove("is-visible");
-          quoteTooltip?.classList.remove("is-visible");
+        if (document.visibilityState === "hidden" || document.body.classList.contains("has-modal-open")) {
+          tooltips.forEach((el) => el.classList.remove("is-visible"));
+          return;
+        }
+        const activeIdx = step % tooltips.length;
+        tooltips.forEach((el, idx) => el.classList.toggle("is-visible", idx === activeIdx));
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          tooltips.forEach((el) => el.classList.remove("is-visible"));
         }, 3200);
         step += 1;
-      }, 6500);
+      }, 6000);
     }
 
     if (!fabWrap) return;
-    const guardedTargets = Array.from(document.querySelectorAll(".quote-card"));
 
-    function rectsOverlap(a, b) {
-      return !(
-        a.right < b.left ||
-        a.left > b.right ||
-        a.bottom < b.top ||
-        a.top > b.bottom
-      );
+    // Avoid synchronous getBoundingClientRect() during scroll/clicks using IntersectionObserver on .quote-card
+    const heroQuoteCard = document.querySelector(".hero .quote-card");
+    let heroCardInView = false;
+
+    function updateNarrowViewportTuck() {
+      const shouldTuck = window.innerWidth < 1380 && heroCardInView;
+      fabWrap.classList.toggle("is-tucked", shouldTuck);
     }
 
-    function updateFabVisibility() {
-      const overlayOpen = Boolean(
-        document.querySelector(".modal.is-open, .mobile-drawer.is-open, .lightbox:not([hidden])")
+    if (heroQuoteCard && "IntersectionObserver" in window) {
+      const quoteObs = new IntersectionObserver(
+        (entries) => {
+          heroCardInView = Boolean(entries[0]?.isIntersecting);
+          updateNarrowViewportTuck();
+        },
+        { threshold: 0.3 }
       );
-      const activeInForm = Boolean(
-        document.activeElement &&
-          document.activeElement.closest &&
-          document.activeElement.closest("[data-quote-form]")
-      );
-
-      if (overlayOpen || activeInForm) {
-        fabWrap.classList.add("is-tucked");
-        return;
-      }
-
-      if (window.innerWidth >= 1380) {
-        fabWrap.classList.remove("is-tucked");
-        return;
-      }
-
-      const fabRect = fabWrap.getBoundingClientRect();
-      const overlapsCard = guardedTargets.some((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return false;
-        return rectsOverlap(fabRect, rect);
-      });
-
-      fabWrap.classList.toggle("is-tucked", overlapsCard);
+      quoteObs.observe(heroQuoteCard);
     }
 
-    let rafId = null;
-    function scheduleCheck() {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        rafId = null;
-        updateFabVisibility();
-      });
-    }
+    window.addEventListener("resize", updateNarrowViewportTuck, { passive: true });
+  }
 
-    window.addEventListener("scroll", scheduleCheck, { passive: true });
-    window.addEventListener("resize", scheduleCheck, { passive: true });
-    document.addEventListener("focusin", scheduleCheck);
-    document.addEventListener("focusout", () => setTimeout(scheduleCheck, 60));
-    document.addEventListener("click", () => setTimeout(scheduleCheck, 60));
-    updateFabVisibility();
+  function initLazyVideos() {
+    const videos = document.querySelectorAll("video[data-lazy-video]");
+    if (!videos.length) return;
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const vid = entry.target;
+            if (!entry.isIntersecting && !vid.paused) {
+              vid.pause();
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      videos.forEach((v) => obs.observe(v));
+    }
   }
 
   function initFaqAccordion() {
@@ -614,11 +689,12 @@
           : allItems.filter((item) => item.category === category);
 
       grid.innerHTML = filtered
-        .map(
-          (item, idx) => `
+        .map((item, idx) => {
+          const sm = item.smSrc || item.src;
+          return `
           <article class="service-detail-card">
             <div class="service-detail-card__media">
-              <img src="${item.src}" alt="${item.alt}" loading="lazy" width="800" height="500" />
+              <img src="${item.src}" srcset="${sm} 460w, ${item.src} 860w" sizes="(max-width: 767px) 92vw, 390px" alt="${item.alt}" loading="lazy" decoding="async" width="800" height="500" />
             </div>
             <div class="service-detail-card__body" style="padding-top:1.1rem;">
               <span style="font-size:0.74rem; font-weight:700; color:var(--color-orange); text-transform:uppercase; letter-spacing:0.05em;">${item.category}</span>
@@ -626,9 +702,8 @@
               <p>${item.caption}</p>
               <button type="button" class="btn btn--green" data-full-gallery-idx="${idx}" style="align-self:flex-start; padding:0.5rem 1rem; font-size:0.82rem;">View Photo</button>
             </div>
-          </article>
-        `
-        )
+          </article>`;
+        })
         .join("");
 
       grid.querySelectorAll("[data-full-gallery-idx]").forEach((btn) => {
@@ -637,7 +712,7 @@
           currentIdx = Number(btn.dataset.fullGalleryIdx);
           updateLb();
           lightbox.hidden = false;
-          document.body.style.overflow = "hidden";
+          syncOverlayBodyState();
           lbClose?.focus();
         });
       });
@@ -654,15 +729,19 @@
 
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        filterBtns.forEach((b) => b.classList.remove("is-active"));
+        filterBtns.forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-pressed", "false");
+        });
         btn.classList.add("is-active");
+        btn.setAttribute("aria-pressed", "true");
         render(btn.dataset.filter || "All");
       });
     });
 
     lbClose?.addEventListener("click", () => {
       if (lightbox) lightbox.hidden = true;
-      document.body.style.overflow = "";
+      syncOverlayBodyState();
     });
     lbPrev?.addEventListener("click", () => {
       if (!filtered.length) return;
@@ -684,7 +763,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     window.hydrateSatokiaIcons?.();
     initHeaderAndDrawer();
-    initOptionalBrandLinks();
+    initOptionalBrandAndSeoHooks();
     initRecurringQuotePopup();
     initGalleryCarouselAndLightbox();
     initFullGalleryPage();
@@ -692,6 +771,7 @@
     initFaqAccordion();
     initExpandables();
     initScrollReveal();
+    initLazyVideos();
     window.SatokiaQuote?.initAll();
     initFloatingActions();
   });

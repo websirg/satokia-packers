@@ -1,0 +1,18 @@
+# Netlify / Cloudflare Pages clean URL redirects & 404 fallback
+/household-shifting          /services/household-shifting.html          301
+/household-shifting/         /services/household-shifting.html          301
+/office-relocation           /services/office-relocation.html           301
+/office-relocation/          /services/office-relocation.html           301
+/car-transportation          /services/car-transportation.html          301
+/car-transportation/         /services/car-transportation.html          301
+/bike-transportation         /services/bike-transportation.html         301
+/bike-transportation/        /services/bike-transportation.html         301
+/packing-moving              /services/packing-and-moving.html          301
+/packing-moving/             /services/packing-and-moving.html          301
+/local-shifting              /services/local-shifting.html              301
+/local-shifting/             /services/local-shifting.html              301
+/domestic-relocation         /services/domestic-relocation.html         301
+/domestic-relocation/        /services/domestic-relocation.html         301
+/defence-relocation          /defence-govt.html                         301
+/defence-relocation/         /defence-govt.html                         301
+/*                           /404.html                                  404
