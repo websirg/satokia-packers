@@ -1321,10 +1321,11 @@
 }
 
 .why-mini-card__icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background-color: var(--color-orange-light);
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff6ed 0%, #ffe9d6 100%);
+  border: 1px solid rgba(230, 92, 0, 0.14);
   color: var(--color-orange);
   display: inline-flex;
   align-items: center;
@@ -1332,8 +1333,8 @@
 }
 
 .why-mini-card__icon svg {
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
 }
 
 .why-mini-card__title {
@@ -1435,12 +1436,12 @@
 }
 
 .process-node__icon {
-  width: 58px;
-  height: 58px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
   background-color: var(--color-white);
   border: 1.5px solid var(--color-border);
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
   color: var(--color-orange);
   display: inline-flex;
   align-items: center;
@@ -1448,8 +1449,8 @@
 }
 
 .process-node__icon svg {
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
 }
 
 .process-node__title {
@@ -2265,10 +2266,19 @@
   background-color: var(--color-green-deep);
 }
 
+.defence-photo-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 44, 37, 0) 56%, rgba(0, 44, 37, 0.5) 100%);
+  pointer-events: none;
+}
+
 .defence-photo-card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
   transition: transform 420ms var(--ease-out);
 }
 
@@ -2280,16 +2290,22 @@
   position: absolute;
   bottom: 10px;
   left: 12px;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: var(--color-green);
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #075447 0%, #002c25 100%);
   border: 2px solid var(--color-white);
-  box-shadow: var(--shadow-sm);
-  padding: 4px;
+  box-shadow: 0 6px 16px rgba(0, 44, 37, 0.35);
+  padding: 5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.defence-photo-card__badge svg {
+  width: 34px;
+  height: 34px;
 }
 
 .defence-photo-card__body {
@@ -2401,15 +2417,21 @@
 }
 
 .packing-card__icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background-color: var(--color-orange-light);
-  padding: 5px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff6ed 0%, #ffe9d6 100%);
+  border: 1px solid rgba(230, 92, 0, 0.14);
+  padding: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.packing-card__icon svg {
+  width: 32px;
+  height: 32px;
 }
 
 .packing-card h3 {
@@ -2706,18 +2728,24 @@
 
 .service-detail-card__icon {
   position: absolute;
-  bottom: -18px;
+  bottom: -20px;
   left: 16px;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
   background-color: var(--color-white);
   border: 1.5px solid var(--color-border);
   box-shadow: var(--shadow-sm);
-  padding: 4px;
+  padding: 5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.service-detail-card__icon svg {
+  width: 34px;
+  height: 34px;
 }
 
 .service-detail-card__body {
