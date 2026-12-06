@@ -1,5 +1,7 @@
+# Robots configuration for Satokia Cargo Packers & Movers
 User-agent: *
 Allow: /
+Disallow: /404.html
 
-# Replace YOUR-DOMAIN.com with your confirmed production domain before publishing
+# Replace https://YOUR-DOMAIN.com with your confirmed HTTPS production domain and uncomment before publishing
 # Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
