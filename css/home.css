@@ -133,9 +133,9 @@
 }
 
 .brand-logo img {
-  height: 48px;
+  height: 54px;
   width: auto;
-  max-width: 225px;
+  max-width: 190px;
   object-fit: contain;
 }
 
@@ -144,8 +144,8 @@
     height: 64px;
   }
   .brand-logo img {
-    height: 38px;
-    max-width: 175px;
+    height: 40px;
+    max-width: 140px;
   }
 }
 
@@ -317,8 +317,8 @@
 
 @media (min-width: 1024px) and (max-width: 1260px) {
   .brand-logo img {
-    height: 40px;
-    max-width: 182px;
+    height: 46px;
+    max-width: 160px;
   }
   .nav-link {
     padding: 0.45rem 0.48rem;
@@ -381,8 +381,9 @@
 }
 
 .mobile-drawer__head img {
-  height: 38px;
+  height: 42px;
   width: auto;
+  object-fit: contain;
 }
 
 .drawer-close-btn {
@@ -1873,10 +1874,22 @@ input[type="date"].icon-control {
   }
 }
 
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-white);
+  padding: 0.44rem 0.78rem;
+  border-radius: 12px;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 6px 18px rgba(0, 15, 12, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
 .footer__logo img {
-  height: 46px;
+  height: 48px;
   width: auto;
-  margin-bottom: 0.75rem;
+  display: block;
+  object-fit: contain;
 }
 
 .footer__tagline {
@@ -2034,8 +2047,8 @@ input[type="date"].icon-control {
 }
 
 .popup-s-logo {
-  width: 48px;
-  height: 48px;
+  width: 54px;
+  height: 54px;
   margin: 0 auto 0.45rem;
   border-radius: 12px;
   object-fit: contain;
