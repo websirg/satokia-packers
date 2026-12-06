@@ -398,7 +398,7 @@
               </svg>
             </button>
 
-            <button type="button" class="btn btn--white-outline" aria-disabled="true" title="Operations video coming soon">
+            <button type="button" class="btn btn--white-outline" data-video-trigger aria-disabled="true" title="Operations video coming soon">
               <span class="hero__video-btn-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <polygon points="8 5 19 12 8 19 8 5" />
@@ -543,37 +543,49 @@
       </div>
     </section>
 
-    <!-- 4. Floating Service Icons Strip -->
+    <!-- Photographic Quick Service Icons Strip -->
     <section class="quick-services" id="quickServices" aria-label="Quick Moving Services">
       <div class="container">
         <div class="quick-services__grid">
           <a href="services/household-shifting.html" class="quick-service-item" data-select-service="Household Shifting">
-            <span class="quick-service-item__icon" data-icon="home" aria-hidden="true"></span>
+            <span class="quick-service-item__media">
+              <img src="assets/images/svc-household.webp" alt="Household Shifting - residential house relocation" width="480" height="300" loading="lazy" decoding="async" />
+            </span>
             <span class="quick-service-item__label">Home<br />Shifting</span>
           </a>
 
           <a href="services/office-relocation.html" class="quick-service-item" data-select-service="Office Relocation">
-            <span class="quick-service-item__icon" data-icon="office" aria-hidden="true"></span>
+            <span class="quick-service-item__media">
+              <img src="assets/images/svc-office.webp" alt="Office Relocation - corporate workstation shifting" width="480" height="300" loading="lazy" decoding="async" />
+            </span>
             <span class="quick-service-item__label">Office<br />Relocation</span>
           </a>
 
           <a href="services/car-transportation.html" class="quick-service-item" data-select-service="Car Transportation">
-            <span class="quick-service-item__icon" data-icon="car" aria-hidden="true"></span>
+            <span class="quick-service-item__media">
+              <img src="assets/images/svc-car.webp" alt="Car Transportation - passenger vehicle carrier service" width="480" height="300" loading="lazy" decoding="async" />
+            </span>
             <span class="quick-service-item__label">Car<br />Transportation</span>
           </a>
 
           <a href="services/bike-transportation.html" class="quick-service-item" data-select-service="Bike Transportation">
-            <span class="quick-service-item__icon" data-icon="bike" aria-hidden="true"></span>
+            <span class="quick-service-item__media quick-service-item__media--contain">
+              <img src="assets/images/svc-bike.webp" alt="Bike Transportation - protected two-wheeler shipping" width="480" height="300" loading="lazy" decoding="async" />
+            </span>
             <span class="quick-service-item__label">Bike<br />Transportation</span>
           </a>
 
-          <a href="services/packing-and-moving.html" class="quick-service-item" data-select-service="Packing & Moving">
-            <span class="quick-service-item__icon" data-icon="packing" aria-hidden="true"></span>
+          <a href="services/packing-and-moving.html" class="quick-service-item" data-select-service="Packing &amp; Moving">
+            <span class="quick-service-item__media">
+              <img src="assets/images/svc-packing.webp" alt="Packing and Moving - sturdy corrugated moving cartons" width="480" height="300" loading="lazy" decoding="async" />
+            </span>
             <span class="quick-service-item__label">Packing &amp;<br />Moving</span>
           </a>
 
           <a href="services/all-india-transportation.html" class="quick-service-item" data-select-service="All India Transportation">
-            <span class="quick-service-item__icon" data-icon="truck" aria-hidden="true"></span>
+            <span class="quick-service-item__media">
+              <img src="assets/images/svc-truck.webp" alt="Local and All India Moving - closed cargo container truck" width="480" height="300" loading="lazy" decoding="async" />
+            </span>
             <span class="quick-service-item__label">Local &amp;<br />All India Moving</span>
           </a>
         </div>
@@ -729,7 +741,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/team.webp" srcset="assets/images/team-sm.webp 460w, assets/images/team.webp 800w" sizes="(max-width: 767px) 92vw, 390px" alt="Household shifting packing crew carrying boxes in Visakhapatnam" loading="lazy" decoding="async" width="800" height="597" />
-              <span class="service-detail-card__icon" data-icon="home" aria-hidden="true"></span>
+              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-household.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Household Shifting</h3>
@@ -746,7 +758,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/office.webp" srcset="assets/images/office-sm.webp 460w, assets/images/office.webp 800w" sizes="(max-width: 767px) 92vw, 390px" alt="Office relocation team packing computer systems" loading="lazy" decoding="async" width="800" height="597" />
-              <span class="service-detail-card__icon" data-icon="office" aria-hidden="true"></span>
+              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-office.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Office Relocation</h3>
@@ -763,7 +775,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/car.webp" srcset="assets/images/car-sm.webp 460w, assets/images/car.webp 800w" sizes="(max-width: 767px) 92vw, 390px" alt="Car carrier loading sedan on hydraulic ramp" loading="lazy" decoding="async" width="800" height="597" />
-              <span class="service-detail-card__icon" data-icon="car" aria-hidden="true"></span>
+              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-car.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Car Transportation</h3>
@@ -780,7 +792,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/bike.webp" srcset="assets/images/bike-sm.webp 460w, assets/images/bike.webp 800w" sizes="(max-width: 767px) 92vw, 390px" alt="Motorcycle wrapped in protective foam inside cargo vehicle" loading="lazy" decoding="async" width="800" height="597" />
-              <span class="service-detail-card__icon" data-icon="bike" aria-hidden="true"></span>
+              <span class="service-detail-card__icon service-detail-card__icon--contain" aria-hidden="true"><img src="assets/images/svc-bike.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Bike Transportation</h3>
@@ -797,7 +809,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/packing.webp" srcset="assets/images/packing-sm.webp 460w, assets/images/packing.webp 800w" sizes="(max-width: 767px) 92vw, 390px" alt="Corrugated packing cartons and bubble wrap rolls" loading="lazy" decoding="async" width="800" height="446" />
-              <span class="service-detail-card__icon" data-icon="packing" aria-hidden="true"></span>
+              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-packing.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Packing &amp; Moving</h3>
@@ -814,7 +826,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/loading.webp" srcset="assets/images/loading-sm.webp 460w, assets/images/loading.webp 800w" sizes="(max-width: 767px) 92vw, 390px" alt="Movers carefully loading padded sofa onto truck" loading="lazy" decoding="async" width="800" height="597" />
-              <span class="service-detail-card__icon" data-icon="loading" aria-hidden="true"></span>
+              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-loading.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Loading &amp; Unloading</h3>
@@ -831,7 +843,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/about.webp" srcset="assets/images/about-sm.webp 460w, assets/images/about.webp 860w" sizes="(max-width: 767px) 92vw, 390px" alt="Local household packing and sofa wrapping in Visakhapatnam" loading="lazy" decoding="async" width="860" height="480" />
-              <span class="service-detail-card__icon" data-icon="local" aria-hidden="true"></span>
+              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-truck.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Local Shifting</h3>
@@ -848,7 +860,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/truck.webp" srcset="assets/images/truck-sm.webp 460w, assets/images/truck.webp 860w" sizes="(max-width: 767px) 92vw, 390px" alt="Enclosed truck ready for domestic intercity moving" loading="lazy" decoding="async" width="860" height="480" />
-              <span class="service-detail-card__icon" data-icon="domestic" aria-hidden="true"></span>
+              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-truck.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Domestic Relocation</h3>
@@ -865,7 +877,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/hero.webp" srcset="assets/images/hero-sm.webp 460w, assets/images/hero.webp 1100w" sizes="(max-width: 767px) 92vw, 390px" alt="Cargo vehicle serving All India domestic routes" loading="lazy" decoding="async" width="1100" height="614" />
-              <span class="service-detail-card__icon" data-icon="truck" aria-hidden="true"></span>
+              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-truck.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
             </div>
             <div class="service-detail-card__body">
               <h3>All India Transportation</h3>
@@ -1046,7 +1058,7 @@
             </div>
           </div>
 
-          <div class="video-card reveal" id="video" aria-label="Video preview placeholder">
+          <div class="video-card reveal" id="video" data-video-trigger aria-label="Video preview showcase">
             <img
               src="assets/images/video-cover.webp"
               srcset="assets/images/video-cover-sm.webp 460w, assets/images/video-cover.webp 860w"
@@ -1151,9 +1163,12 @@
 
         <div class="process-row reveal">
           <div class="process-node">
-            <span class="process-node__icon" data-icon="quote" aria-hidden="true"></span>
+            <div class="process-node__media">
+              <span class="process-node__step" aria-hidden="true">1</span>
+              <img src="assets/images/proc-booking.webp" alt="Booking moving survey and confirmation" width="480" height="300" loading="lazy" decoding="async" />
+            </div>
             <div>
-              <h3 class="process-node__title">Book a Quote<span class="process-node__sub">Share route &amp; inventory</span></h3>
+              <h3 class="process-node__title">Booking<span class="process-node__sub">Share route &amp; inventory</span></h3>
             </div>
           </div>
 
@@ -1162,7 +1177,10 @@
           </span>
 
           <div class="process-node">
-            <span class="process-node__icon" data-icon="packing" aria-hidden="true"></span>
+            <div class="process-node__media">
+              <span class="process-node__step" aria-hidden="true">2</span>
+              <img src="assets/images/proc-packing.webp" alt="Systematic multi-layer packing boxes" width="480" height="300" loading="lazy" decoding="async" />
+            </div>
             <div>
               <h3 class="process-node__title">Packing<span class="process-node__sub">Multi-layer wrapping</span></h3>
             </div>
@@ -1173,9 +1191,12 @@
           </span>
 
           <div class="process-node">
-            <span class="process-node__icon" data-icon="truck" aria-hidden="true"></span>
+            <div class="process-node__media">
+              <span class="process-node__step" aria-hidden="true">3</span>
+              <img src="assets/images/svc-loading.webp" alt="Trained moving crew loading furniture carefully" width="480" height="300" loading="lazy" decoding="async" />
+            </div>
             <div>
-              <h3 class="process-node__title">Moving<span class="process-node__sub">Organized transit</span></h3>
+              <h3 class="process-node__title">Loading<span class="process-node__sub">Careful truck stacking</span></h3>
             </div>
           </div>
 
@@ -1184,7 +1205,24 @@
           </span>
 
           <div class="process-node">
-            <span class="process-node__icon" data-icon="loading" aria-hidden="true"></span>
+            <div class="process-node__media">
+              <span class="process-node__step" aria-hidden="true">4</span>
+              <img src="assets/images/svc-truck.webp" alt="Enclosed commercial transport truck" width="480" height="300" loading="lazy" decoding="async" />
+            </div>
+            <div>
+              <h3 class="process-node__title">Transportation<span class="process-node__sub">Safe scheduled transit</span></h3>
+            </div>
+          </div>
+
+          <span class="process-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></svg>
+          </span>
+
+          <div class="process-node">
+            <div class="process-node__media">
+              <span class="process-node__step" aria-hidden="true">5</span>
+              <img src="assets/images/proc-unloading.webp" alt="Careful unloading from cargo ramp at destination" width="480" height="300" loading="lazy" decoding="async" />
+            </div>
             <div>
               <h3 class="process-node__title">Unloading<span class="process-node__sub">At destination home</span></h3>
             </div>
@@ -1195,9 +1233,12 @@
           </span>
 
           <div class="process-node">
-            <span class="process-node__icon" data-icon="process-settle" aria-hidden="true"></span>
+            <div class="process-node__media">
+              <span class="process-node__step" aria-hidden="true">6</span>
+              <img src="assets/images/proc-delivery.webp" alt="Delivered and arranged modern home living space" width="480" height="300" loading="lazy" decoding="async" />
+            </div>
             <div>
-              <h3 class="process-node__title">Settle In<span class="process-node__sub">Room-wise placement</span></h3>
+              <h3 class="process-node__title">Delivery<span class="process-node__sub">Room-wise placement</span></h3>
             </div>
           </div>
         </div>
@@ -1598,9 +1639,13 @@
           <div class="form-field form-field--full" data-autocomplete-field>
             <div class="icon-input-wrap">
               <span class="input-lead-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" /></svg></span>
-              <input name="pickup" type="text" class="icon-control" placeholder="Pickup Location" aria-label="Pickup Location" autocomplete="off" required />
+              <input name="pickup" type="text" class="icon-control icon-control--with-gps" placeholder="Pickup Location" aria-label="Pickup Location" autocomplete="off" required />
+              <button type="button" class="gps-btn" data-gps-btn title="Use current location" aria-label="Use current location for pickup">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="7" /></svg>
+              </button>
             </div>
             <div class="autocomplete-list" role="listbox" hidden></div>
+            <span class="field-hint" data-gps-hint></span>
             <span class="field-error" data-error-for="pickup" role="alert"></span>
           </div>
 
@@ -1638,6 +1683,23 @@
         </div>
         <div class="form-feedback" data-form-feedback hidden aria-live="polite"></div>
       </form>
+    </div>
+  </div>
+
+  <!-- Video Walkthrough Modal (Ready to Play via SATOKIA_CONFIG.videos) -->
+  <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" aria-hidden="true" hidden>
+    <div class="modal__backdrop" data-video-close></div>
+    <div class="modal__dialog video-modal__dialog">
+      <button type="button" class="modal__close" id="videoModalClose" aria-label="Close Video Player">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+      </button>
+      <div class="video-modal__header">
+        <h2 id="videoModalTitle">Satokia Cargo Relocation Walkthrough</h2>
+        <p id="videoModalSubtitle">Safe packing, loading, and transit standards.</p>
+      </div>
+      <div class="video-modal__frame">
+        <video id="videoModalPlayer" controls muted playsinline preload="none" poster="assets/images/video-cover.webp"></video>
+      </div>
     </div>
   </div>
 

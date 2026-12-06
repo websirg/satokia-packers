@@ -1,6 +1,8 @@
 # Media & Open License Attribution
 
-The photographs displayed in the Special Services section for customer category illustration are locally converted optimized WebP assets derived from Wikimedia Commons photographs licensed under Government Open Data License – India (GODL-India) and Creative Commons licenses. Satokia Cargo Packers & Movers serves all personnel strictly as private relocation customers without claiming official government affiliation or endorsement.
+The photographs displayed across the Special Defence & Government Services section, Main Service Cards, and Moving Process timeline are locally converted, optimized WebP assets derived from open-licensed Wikimedia Commons photographs. Satokia Cargo Packers & Movers serves all residential, corporate, defence, and government personnel strictly as private relocation customers without claiming official government affiliation or endorsement.
+
+## Special Defence & Government Services
 
 - **Indian Navy (`assets/images/def-navy.webp` / `def-navy-sm.webp`)**
   - Source: `File:Indian Navy personnel salute from a naval ship.jpg` (Wikimedia Commons)
@@ -30,4 +32,61 @@ The photographs displayed in the Special Services section for customer category 
 - **Government Employees (`assets/images/def-govt.webp` / `def-govt-sm.webp`)**
   - Source: `File:North Block, Secretariat Building, New Delhi - 1.jpg` (Wikimedia Commons)
   - Author / Credit: Ronakshah1990
+  - License: CC BY-SA 4.0
+
+## Main Service Cards & Moving Process Photographs
+
+- **Household Shifting (`assets/images/svc-household.webp`)**
+  - Source: `File:Modern house exterior with red roof and landscaped garden under clear blue sky.jpg` (Wikimedia Commons)
+  - Author / Credit: Shixart1985
+  - License: CC BY 2.0
+
+- **Office Relocation (`assets/images/svc-office.webp`)**
+  - Source: `File:Litmus7 Kochi Office.jpg` (Wikimedia Commons)
+  - Author / Credit: Princepcub3
+  - License: CC BY-SA 4.0
+
+- **Car Transportation (`assets/images/svc-car.webp`)**
+  - Source: `File:2019 Honda Civic LX sedan, front left, 05-07-2024.jpg` (Wikimedia Commons)
+  - Author / Credit: MercurySable99
+  - License: CC BY-SA 4.0
+
+- **Bike Transportation (`assets/images/svc-bike.webp`)**
+  - Source: `File:Megelli Naked motorcycle.jpg` (Wikimedia Commons)
+  - Author / Credit: Simon Brown
+  - License: CC BY 3.0
+
+- **Packing & Moving (`assets/images/svc-packing.webp`)**
+  - Source: `File:Large Cardboard Moving Box Taped Closed (32067345357).jpg` (Wikimedia Commons)
+  - Author / Credit: HireAHelper
+  - License: CC BY 2.0
+
+- **Local & All India Transportation (`assets/images/svc-truck.webp`)**
+  - Source: `File:2024 Isuzu NPR-HD Box Truck in Mineral White, front left, 2026-05-09.jpg` (Wikimedia Commons)
+  - Author / Credit: Elise240SX
+  - License: CC BY-SA 4.0
+
+- **Loading & Unloading (`assets/images/svc-loading.webp`)**
+  - Source: `File:Movers carrying a shelving unit into a moving truck in Christchurch.jpg` (Wikimedia Commons)
+  - Author / Credit: Nabin Pradhan
+  - License: CC0 1.0 (Public Domain Dedication)
+
+- **Moving Process — Booking (`assets/images/proc-booking.webp`)**
+  - Source: `File:A businesswoman signing contracts.jpg` (Wikimedia Commons)
+  - Author / Credit: Melchisedek ABAKA
+  - License: CC BY-SA 4.0
+
+- **Moving Process — Packing (`assets/images/proc-packing.webp`)**
+  - Source: `File:Open Cardboard Moving Box (32067347137).jpg` (Wikimedia Commons)
+  - Author / Credit: HireAHelper
+  - License: CC BY 2.0
+
+- **Moving Process — Unloading (`assets/images/proc-unloading.webp`)**
+  - Source: `File:An Overview of Moving Companies and Their Use of Moving Boxes.jpg` (Wikimedia Commons)
+  - Author / Credit: brownpau
+  - License: CC BY 2.0
+
+- **Moving Process — Delivery (`assets/images/proc-delivery.webp`)**
+  - Source: `File:1- TANG TRET (2).jpg` (Wikimedia Commons)
+  - Author / Credit: Moc hoa binh
   - License: CC BY-SA 4.0

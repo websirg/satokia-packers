@@ -179,28 +179,29 @@
       <circle cx="42" cy="45.5" r="3.6" fill="#0E241E" stroke="#FFFFFF" stroke-width="1.5"/>
     </svg>`,
 
-    /* Local Shifting — sculpted orange pin with crisp inner house */
+    /* Local Shifting — crisp high-contrast pin badge readable on dark & light backgrounds */
     local: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="lcP-__UID__" x1="14" y1="8" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+        <linearGradient id="lcP-__UID__" x1="18" y1="12" x2="46" y2="50" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#FF8836"/><stop offset="100%" stop-color="#C64A00"/>
         </linearGradient>
       </defs>
-      <ellipse cx="32" cy="54.5" rx="13" ry="3.2" fill="#003D32" fill-opacity="0.22"/>
-      <path d="M32 7C21.5 7 13 15.3 13 25.6C13 38.4 32 53 32 53C32 53 51 38.4 51 25.6C51 15.3 42.5 7 32 7Z" fill="url(#lcP-__UID__)" stroke="#002C25" stroke-width="2.4"/>
-      <circle cx="32" cy="25.5" r="11.5" fill="#FFFFFF"/>
-      <path d="M25.5 26.5L32 20.5L38.5 26.5V32.5H25.5V26.5Z" fill="#003D32"/>
-      <rect x="30" y="28" width="4" height="4.5" rx="0.8" fill="#E65C00"/>
+      <circle cx="32" cy="32" r="25.5" fill="#FFFFFF" fill-opacity="0.96" stroke="#FFB26B" stroke-width="2"/>
+      <path d="M32 13C24 13 17.5 19.3 17.5 27.1C17.5 36.8 32 49.5 32 49.5C32 49.5 46.5 36.8 46.5 27.1C46.5 19.3 40 13 32 13Z" fill="url(#lcP-__UID__)" stroke="#002C25" stroke-width="2"/>
+      <circle cx="32" cy="26.5" r="8.8" fill="#FFFFFF"/>
+      <path d="M27 27.5L32 23L37 27.5V32H27V27.5Z" fill="#003D32"/>
+      <rect x="30.4" y="28.5" width="3.2" height="3.5" rx="0.6" fill="#E65C00"/>
     </svg>`,
 
-    /* All India Service — glossy network globe & route arc */
+    /* All India Service — high-contrast network globe & route arc for dark & light surfaces */
     india: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <circle cx="32" cy="32" r="22.5" fill="#EDF4F2" stroke="#003D32" stroke-width="2.6"/>
-      <ellipse cx="32" cy="32" rx="10.5" ry="22.5" stroke="#075447" stroke-width="2"/>
-      <path d="M11 24H53M11 40H53" stroke="#075447" stroke-opacity="0.45" stroke-width="1.8"/>
-      <path d="M20 42C24 29 33 22 44 20" stroke="#E65C00" stroke-width="3.2" stroke-linecap="round"/>
-      <circle cx="20" cy="42" r="3.6" fill="#003D32" stroke="#FFFFFF" stroke-width="1.4"/>
-      <circle cx="44" cy="20" r="5.2" fill="#E65C00" stroke="#FFFFFF" stroke-width="1.8"/>
+      <circle cx="32" cy="32" r="25" fill="#FFFFFF" fill-opacity="0.96" stroke="#FFB26B" stroke-width="2"/>
+      <circle cx="32" cy="32" r="19" fill="#EDF4F2" stroke="#003D32" stroke-width="2.2"/>
+      <ellipse cx="32" cy="32" rx="9" ry="19" stroke="#075447" stroke-width="1.8"/>
+      <path d="M14.5 25.5H49.5M14.5 38.5H49.5" stroke="#075447" stroke-opacity="0.45" stroke-width="1.6"/>
+      <path d="M22 40.5C25.5 29.5 33 23.5 42 21.5" stroke="#E65C00" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="22" cy="40.5" r="3.4" fill="#003D32" stroke="#FFFFFF" stroke-width="1.4"/>
+      <circle cx="42" cy="21.5" r="4.8" fill="#E65C00" stroke="#FFFFFF" stroke-width="1.6"/>
     </svg>`,
 
     /* Safe Handling (Hero Trust) — bevelled shield with cradle hands & check */
@@ -244,17 +245,18 @@
 
     /* Business Trust Strip: GST Registered Document Seal */
     "gst-badge": `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <rect x="13" y="9" width="32" height="44" rx="4" fill="#FFFFFF" stroke="#003D32" stroke-width="2.4"/>
-      <line x1="20" y1="20" x2="38" y2="20" stroke="#003D32" stroke-width="2.8" stroke-linecap="round"/>
-      <line x1="20" y1="28" x2="34" y2="28" stroke="#075447" stroke-width="2.4" stroke-linecap="round"/>
-      <line x1="20" y1="36" x2="30" y2="36" stroke="#075447" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="43" cy="43" r="11" fill="#E65C00" stroke="#FFFFFF" stroke-width="2.4"/>
-      <path d="M38 43L41.5 46.5L48 39.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="32" r="26" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFB26B" stroke-width="1.8"/>
+      <rect x="15" y="12" width="28" height="39" rx="4" fill="#FFFFFF" stroke="#002C25" stroke-width="2"/>
+      <line x1="21" y1="21" x2="36" y2="21" stroke="#003D32" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="21" y1="28" x2="33" y2="28" stroke="#075447" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="21" y1="35" x2="29" y2="35" stroke="#075447" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="43" cy="42" r="10.5" fill="#E65C00" stroke="#FFFFFF" stroke-width="2.2"/>
+      <path d="M38.5 42L41.5 45L47.5 38.8" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
 
     /* Business Trust Strip: Professional Moving Services Badge */
     "trust-services": `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <circle cx="32" cy="32" r="24" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFB26B" stroke-width="2"/>
+      <circle cx="32" cy="32" r="26" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFB26B" stroke-width="2"/>
       <path d="M19 31L32 20L45 31V44H19V31Z" fill="#FFFFFF" stroke="#002C25" stroke-width="2" stroke-linejoin="round"/>
       <rect x="27" y="34" width="10" height="10" rx="1.5" fill="#E65C00"/>
       <path d="M16 31.5L32 18L48 31.5" stroke="#FF8736" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>

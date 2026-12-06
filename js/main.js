@@ -583,7 +583,7 @@
           tooltips.forEach((el) => el.classList.remove("is-visible"));
         }, 3200);
         step += 1;
-      }, 6000);
+      }, 9000);
     }
 
     if (!fabWrap) return;
@@ -613,8 +613,7 @@
 
   function initLazyVideos() {
     const videos = document.querySelectorAll("video[data-lazy-video]");
-    if (!videos.length) return;
-    if ("IntersectionObserver" in window) {
+    if ("IntersectionObserver" in window && videos.length) {
       const obs = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -628,6 +627,83 @@
       );
       videos.forEach((v) => obs.observe(v));
     }
+
+    const modal = document.getElementById("videoModal");
+    const player = document.getElementById("videoModalPlayer");
+    const titleEl = document.getElementById("videoModalTitle");
+    const subEl = document.getElementById("videoModalSubtitle");
+    const closeBtn = document.getElementById("videoModalClose");
+    const triggers = document.querySelectorAll("[data-video-trigger]");
+    const videoList = Array.isArray(window.SATOKIA_CONFIG?.videos)
+      ? window.SATOKIA_CONFIG.videos.filter((v) => v && (typeof v === "string" || v.src))
+      : [];
+
+    if (!triggers.length) return;
+
+    function closeVideoModal() {
+      if (player) {
+        player.pause();
+        player.removeAttribute("src");
+        player.load();
+      }
+      if (modal) {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        modal.hidden = true;
+      }
+      document.body.classList.toggle(
+        "has-modal-open",
+        Boolean(document.querySelector(".modal.is-open") || document.querySelector(".lightbox:not([hidden])"))
+      );
+    }
+
+    function openVideoModal(item) {
+      if (!modal || !player) return;
+      const src = typeof item === "string" ? item : item.src;
+      const poster = typeof item === "object" && item.poster ? item.poster : "assets/images/video-cover.webp";
+      if (!src) return;
+      player.muted = true;
+      player.poster = poster;
+      player.src = src;
+      if (titleEl) titleEl.textContent = (typeof item === "object" && item.title) || "Satokia Cargo Relocation Walkthrough";
+      if (subEl) subEl.textContent = (typeof item === "object" && item.sub) || "Safe packing, loading, and transit standards.";
+      modal.hidden = false;
+      modal.setAttribute("aria-hidden", "false");
+      requestAnimationFrame(() => modal.classList.add("is-open"));
+      document.body.classList.add("has-modal-open");
+      player.play().catch(() => {});
+    }
+
+    if (videoList.length) {
+      const primary = videoList[0];
+      triggers.forEach((el) => {
+        el.classList.add("is-ready");
+        el.removeAttribute("aria-disabled");
+        const labelSub = el.querySelector(".video-card__sub");
+        if (labelSub && typeof primary === "object" && primary.label) {
+          labelSub.textContent = primary.label;
+        }
+        el.addEventListener("click", () => openVideoModal(primary));
+        if (el.tagName !== "BUTTON") {
+          el.setAttribute("role", "button");
+          el.setAttribute("tabindex", "0");
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openVideoModal(primary);
+            }
+          });
+        }
+      });
+    }
+
+    closeBtn?.addEventListener("click", closeVideoModal);
+    modal?.addEventListener("click", (e) => {
+      if (e.target.hasAttribute("data-video-close")) closeVideoModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal?.classList.contains("is-open")) closeVideoModal();
+    });
   }
 
   function initFaqAccordion() {
