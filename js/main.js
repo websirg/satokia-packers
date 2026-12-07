@@ -361,7 +361,7 @@
       }
     });
 
-    const heroServiceSelect = document.querySelector('#heroQuoteForm select[name="serviceType"]');
+    const heroQuoteForm = document.getElementById("heroQuoteForm");
     document.querySelectorAll("[data-select-service]").forEach((el) => {
       el.addEventListener("click", () => {
         const svc = el.dataset.selectService;
@@ -369,8 +369,11 @@
         document.querySelectorAll(".quick-service-item").forEach((item) => {
           item.classList.toggle("is-selected", item.dataset.selectService === svc);
         });
-        if (heroServiceSelect) {
-          heroServiceSelect.value = svc;
+        if (heroQuoteForm && typeof heroQuoteForm._setSelectedService === "function") {
+          heroQuoteForm._setSelectedService(svc);
+        } else {
+          const heroSvcSelect = document.querySelector('#heroQuoteForm select[name="serviceType"]');
+          if (heroSvcSelect) heroSvcSelect.value = svc;
         }
       });
     });
@@ -512,14 +515,7 @@
   }
 
   function initTestimonialsCarousel() {
-    const section = document.getElementById("testimonials");
-    const grid = document.getElementById("testimonialsGrid");
-    const reviews = Array.isArray(cfg.testimonials) ? cfg.testimonials : [];
-    if (!section || !grid || reviews.length === 0) {
-      if (section) section.hidden = true;
-      return;
-    }
-    section.hidden = false;
+    window.SatokiaReviews?.initAll();
   }
 
   function initScrollReveal() {
@@ -632,6 +628,7 @@
     const player = document.getElementById("videoModalPlayer");
     const titleEl = document.getElementById("videoModalTitle");
     const subEl = document.getElementById("videoModalSubtitle");
+    const playlistEl = document.getElementById("videoModalPlaylist");
     const closeBtn = document.getElementById("videoModalClose");
     const triggers = document.querySelectorAll("[data-video-trigger]");
     const videoList = Array.isArray(window.SATOKIA_CONFIG?.videos)
@@ -639,6 +636,45 @@
       : [];
 
     if (!triggers.length) return;
+
+    function loadVideoItem(item) {
+      if (!player || !item) return;
+      const src = typeof item === "string" ? item : item.src;
+      const poster = typeof item === "object" && item.poster ? item.poster : "assets/images/op-car-carrier.webp";
+      if (!src) return;
+      player.muted = true;
+      player.poster = poster;
+      player.src = src;
+      if (titleEl) titleEl.textContent = (typeof item === "object" && item.title) || "Satokia Cargo Operations Video";
+      if (subEl) subEl.textContent = (typeof item === "object" && item.sub) || "Safe packing, loading, and transit standards.";
+      if (playlistEl) {
+        playlistEl.querySelectorAll("[data-video-src]").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.getAttribute("data-video-src") === src);
+        });
+      }
+      player.play().catch(() => {});
+    }
+
+    function renderPlaylist() {
+      if (!playlistEl || videoList.length <= 1) {
+        if (playlistEl) playlistEl.hidden = true;
+        return;
+      }
+      playlistEl.hidden = false;
+      playlistEl.innerHTML = videoList
+        .map((item, idx) => {
+          const src = typeof item === "string" ? item : item.src;
+          const label = (typeof item === "object" && (item.label || item.title)) || `Operations Clip ${idx + 1}`;
+          return `<button type="button" class="video-playlist-btn" data-video-src="${src}">${label}</button>`;
+        })
+        .join("");
+      playlistEl.querySelectorAll("[data-video-src]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const match = videoList.find((v) => (typeof v === "string" ? v : v.src) === btn.getAttribute("data-video-src"));
+          if (match) loadVideoItem(match);
+        });
+      });
+    }
 
     function closeVideoModal() {
       if (player) {
@@ -651,27 +687,17 @@
         modal.setAttribute("aria-hidden", "true");
         modal.hidden = true;
       }
-      document.body.classList.toggle(
-        "has-modal-open",
-        Boolean(document.querySelector(".modal.is-open") || document.querySelector(".lightbox:not([hidden])"))
-      );
+      syncOverlayBodyState();
     }
 
     function openVideoModal(item) {
       if (!modal || !player) return;
-      const src = typeof item === "string" ? item : item.src;
-      const poster = typeof item === "object" && item.poster ? item.poster : "assets/images/video-cover.webp";
-      if (!src) return;
-      player.muted = true;
-      player.poster = poster;
-      player.src = src;
-      if (titleEl) titleEl.textContent = (typeof item === "object" && item.title) || "Satokia Cargo Relocation Walkthrough";
-      if (subEl) subEl.textContent = (typeof item === "object" && item.sub) || "Safe packing, loading, and transit standards.";
+      renderPlaylist();
+      loadVideoItem(item);
       modal.hidden = false;
       modal.setAttribute("aria-hidden", "false");
       requestAnimationFrame(() => modal.classList.add("is-open"));
-      document.body.classList.add("has-modal-open");
-      player.play().catch(() => {});
+      syncOverlayBodyState();
     }
 
     if (videoList.length) {

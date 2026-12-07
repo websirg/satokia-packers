@@ -22,7 +22,7 @@
   }
 
   function buildWhatsAppMessage(data) {
-    return [
+    const lines = [
       "*NEW WEBSITE ENQUIRY*",
       "",
       "*SATOKIA CARGO PACKERS & MOVERS*",
@@ -30,15 +30,21 @@
       `Name: ${data.name || "-"}`,
       `Mobile: ${data.mobile || "-"}`,
       `Customer Category: ${data.customerCategory || "General Customer"}`,
-      `Shifting Service: ${data.serviceType || "-"}`,
+      `Shifting Services: ${data.serviceType || "-"}`,
       `Pickup Location: ${data.pickup || "-"}`,
       `Drop Location: ${data.drop || "-"}`,
       `Shifting Date: ${data.shiftingDate || "Flexible / To be discussed"}`,
+    ];
+    if (data.selectedItems) {
+      lines.push(`Household Items & Qty: ${data.selectedItems}`);
+    }
+    lines.push(
       `Additional Requirements: ${data.requirements || "None"}`,
       `Enquiry Source: ${data.source || document.title || "Website Enquiry"}`,
       "",
-      "Please contact me with a moving quotation.",
-    ].join("\n");
+      "Please contact me with a moving quotation."
+    );
+    return lines.join("\n");
   }
 
   function buildWhatsAppUrl(message) {
@@ -227,6 +233,137 @@
     const categorySelect = form.querySelector('select[name="customerCategory"]');
     const dateInput = form.querySelector('input[name="shiftingDate"]');
 
+    // Multi-Service Selector Controller (Hero Main Enquiry Form)
+    const multiSvcWrap = form.querySelector("[data-multi-service]");
+    const multiSvcToggle = multiSvcWrap?.querySelector("[data-multi-service-toggle]");
+    const multiSvcLabel = multiSvcWrap?.querySelector("[data-multi-service-label]");
+    const multiSvcPanel = multiSvcWrap?.querySelector("[data-multi-service-panel]");
+    const multiSvcHidden = multiSvcWrap?.querySelector('input[name="serviceType"]');
+    const multiSvcChips = multiSvcWrap?.querySelector("[data-multi-service-chips]");
+    const multiSvcCheckboxes = multiSvcWrap ? Array.from(multiSvcWrap.querySelectorAll('input[type="checkbox"]')) : [];
+
+    function syncMultiServiceUI() {
+      if (!multiSvcWrap) return;
+      const chosen = multiSvcCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+      if (multiSvcHidden) multiSvcHidden.value = chosen.join(", ");
+      if (multiSvcLabel) {
+        if (!chosen.length) {
+          multiSvcLabel.textContent = "Select Shifting Services (1 or more)";
+          multiSvcLabel.classList.add("is-placeholder");
+        } else if (chosen.length === 1) {
+          multiSvcLabel.textContent = chosen[0];
+          multiSvcLabel.classList.remove("is-placeholder");
+        } else {
+          multiSvcLabel.textContent = `${chosen.length} Services Selected`;
+          multiSvcLabel.classList.remove("is-placeholder");
+        }
+      }
+      if (multiSvcChips) {
+        multiSvcChips.hidden = chosen.length === 0;
+        multiSvcChips.innerHTML = chosen
+          .map(
+            (val) =>
+              `<span class="form-chip">${val}<button type="button" class="form-chip__remove" data-remove-svc="${val}" aria-label="Remove ${val}">&times;</button></span>`
+          )
+          .join("");
+        multiSvcChips.querySelectorAll("[data-remove-svc]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetVal = btn.getAttribute("data-remove-svc");
+            const cb = multiSvcCheckboxes.find((box) => box.value === targetVal);
+            if (cb) cb.checked = false;
+            syncMultiServiceUI();
+          });
+        });
+      }
+      if (chosen.length) {
+        multiSvcWrap.querySelector(".icon-input-wrap")?.classList.remove("has-error");
+        const err = form.querySelector('[data-error-for="serviceType"]');
+        if (err) err.textContent = "";
+      }
+    }
+
+    if (multiSvcWrap && multiSvcToggle && multiSvcPanel) {
+      multiSvcToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = multiSvcPanel.hidden;
+        multiSvcPanel.hidden = !willOpen;
+        multiSvcToggle.setAttribute("aria-expanded", String(willOpen));
+      });
+      multiSvcCheckboxes.forEach((cb) => cb.addEventListener("change", syncMultiServiceUI));
+      document.addEventListener("click", (e) => {
+        if (!multiSvcWrap.contains(e.target) && !multiSvcPanel.hidden) {
+          multiSvcPanel.hidden = true;
+          multiSvcToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !multiSvcPanel.hidden) {
+          multiSvcPanel.hidden = true;
+          multiSvcToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+      syncMultiServiceUI();
+    }
+
+    // Expose helper for quick-service clicks to select/toggle service cleanly
+    form._setSelectedService = function (svcName) {
+      if (multiSvcWrap) {
+        const match = multiSvcCheckboxes.find((cb) => cb.value === svcName);
+        if (match) {
+          match.checked = true;
+          syncMultiServiceUI();
+        }
+      } else if (serviceSelect) {
+        serviceSelect.value = svcName;
+      }
+    };
+
+    // Household Item Dropdown & Quantity Selector Builder
+    const itemBuilder = form.querySelector("[data-item-builder]");
+    const itemSelect = itemBuilder?.querySelector("[data-item-select]");
+    const itemQtySelect = itemBuilder?.querySelector("[data-item-qty]");
+    const addItemBtn = itemBuilder?.querySelector("[data-add-item-btn]");
+    const itemChipsWrap = itemBuilder?.querySelector("[data-item-chips]");
+    const selectedItemsList = [];
+
+    function renderSelectedItems() {
+      if (!itemChipsWrap) return;
+      itemChipsWrap.hidden = selectedItemsList.length === 0;
+      itemChipsWrap.innerHTML = selectedItemsList
+        .map(
+          (entry, idx) =>
+            `<span class="form-chip form-chip--item">${entry.item} &times; ${entry.qty}<button type="button" class="form-chip__remove" data-remove-item-idx="${idx}" aria-label="Remove ${entry.item}">&times;</button></span>`
+        )
+        .join("");
+      itemChipsWrap.querySelectorAll("[data-remove-item-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-remove-item-idx"));
+          if (!Number.isNaN(i)) selectedItemsList.splice(i, 1);
+          renderSelectedItems();
+        });
+      });
+    }
+
+    if (itemBuilder && itemSelect && itemQtySelect && addItemBtn) {
+      addItemBtn.addEventListener("click", () => {
+        const item = (itemSelect.value || "").trim();
+        const qty = (itemQtySelect.value || "1").trim();
+        if (!item) {
+          itemSelect.focus();
+          return;
+        }
+        const existing = selectedItemsList.find((x) => x.item === item);
+        if (existing) {
+          existing.qty = qty;
+        } else {
+          selectedItemsList.push({ item, qty });
+        }
+        itemSelect.value = "";
+        itemQtySelect.value = "1";
+        renderSelectedItems();
+      });
+    }
+
     if (defaultService && serviceSelect && !serviceSelect.value) {
       serviceSelect.value = defaultService;
     }
@@ -283,6 +420,14 @@
       if (isSubmitting) return;
       clearErrors();
 
+      const pendingItem = (itemSelect?.value || "").trim();
+      const pendingQty = (itemQtySelect?.value || "1").trim();
+      const combinedItems = [...selectedItemsList];
+      if (pendingItem && !combinedItems.some((x) => x.item === pendingItem)) {
+        combinedItems.push({ item: pendingItem, qty: pendingQty });
+      }
+      const formattedItems = combinedItems.map((x) => `${x.item} (Qty: ${x.qty})`).join(", ");
+
       const data = {
         name: (form.elements.name?.value || "").trim(),
         mobile: (form.elements.mobile?.value || "").trim(),
@@ -291,6 +436,7 @@
         pickup: (form.elements.pickup?.value || "").trim(),
         drop: (form.elements.drop?.value || "").trim(),
         shiftingDate: (form.elements.shiftingDate?.value || "").trim(),
+        selectedItems: formattedItems,
         requirements: (form.elements.requirements?.value || "").trim(),
         source: form.dataset.formSource || document.title,
       };
@@ -309,7 +455,13 @@
         hasErrors = true;
       }
       if (!data.serviceType) {
-        showFieldError("serviceType", "Please select a shifting service.");
+        if (multiSvcWrap && multiSvcToggle) {
+          multiSvcWrap.querySelector(".icon-input-wrap")?.classList.add("has-error");
+          const errEl = form.querySelector('[data-error-for="serviceType"]');
+          if (errEl) errEl.textContent = "Please select at least one shifting service.";
+        } else {
+          showFieldError("serviceType", "Please select a shifting service.");
+        }
         hasErrors = true;
       }
       if (data.pickup.length < 2) {

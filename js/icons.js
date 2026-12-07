@@ -376,11 +376,60 @@
       <line x1="31" y1="21.5" x2="31" y2="29.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
       <rect x="14.5" y="30.5" width="19" height="2.8" rx="1" fill="#FFFFFF"/>
     </svg>`,
+
+    "since-2018": `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="26" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFB26B" stroke-width="1.8"/>
+      <rect x="14" y="17" width="36" height="33" rx="6" fill="#FFFFFF" stroke="#002C25" stroke-width="2"/>
+      <path d="M14 26H50" stroke="#E65C00" stroke-width="2.5"/>
+      <line x1="23" y1="12" x2="23" y2="20" stroke="#FF8736" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="41" y1="12" x2="41" y2="20" stroke="#FF8736" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M22 37.5L28.5 43.5L42 30.5" stroke="#E65C00" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+
+    "star-rating": `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="26" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFB26B" stroke-width="1.8"/>
+      <polygon points="32 13 37.4 24.1 49.6 25.8 40.8 34.4 42.9 46.5 32 40.7 21.1 46.5 23.2 34.4 14.4 25.8 26.6 24.1" fill="#FF9838" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+    </svg>`,
+
+    "quote-mark": `<svg viewBox="0 0 28 24" fill="currentColor" aria-hidden="true">
+      <path d="M11.6 0H2.4C1.1 0 0 1.1 0 2.4v8.8c0 1.3 1.1 2.4 2.4 2.4h4.5c-.4 3-2.3 5.3-5.3 6.6-.7.3-1 1.1-.7 1.8.3.7 1.1 1 1.8.7C8 20.4 11.6 15.8 11.6 9.8V2.4C11.6 1.1 10.5 0 9.2 0h2.4zm14 0h-9.2c-1.3 0-2.4 1.1-2.4 2.4v8.8c0 1.3 1.1 2.4 2.4 2.4h4.5c-.4 3-2.3 5.3-5.3 6.6-.7.3-1 1.1-.7 1.8.3.7 1.1 1 1.8.7 5.3-2.3 8.9-6.9 8.9-12.9V2.4C26 1.1 24.9 0 23.6 0h2z"/>
+    </svg>`,
   };
 
   window.SATOKIA_ICONS = ICONS;
 
   let uidSeq = 0;
+
+  window.renderSatokiaStars = function (rating, maxStars) {
+    const total = maxStars || 5;
+    const clamped = Math.max(0, Math.min(total, Number(rating) || 0));
+    const fullCount = Math.floor(clamped);
+    const hasHalf = clamped - fullCount >= 0.25 && clamped - fullCount < 0.75;
+    const roundedUpFull = clamped - fullCount >= 0.75 ? 1 : 0;
+    const finalFull = fullCount + roundedUpFull;
+    const starPath = "M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z";
+    const stars = [];
+
+    for (let i = 0; i < total; i += 1) {
+      if (i < finalFull) {
+        stars.push(`<svg class="star-svg star-svg--full" viewBox="0 0 24 24" aria-hidden="true"><path d="${starPath}" fill="#F59E0B" stroke="#D97706" stroke-width="1" stroke-linejoin="round"/></svg>`);
+      } else if (i === finalFull && hasHalf) {
+        uidSeq += 1;
+        const clipId = `satHalfStar-${uidSeq}`;
+        stars.push(
+          `<svg class="star-svg star-svg--half" viewBox="0 0 24 24" aria-hidden="true">` +
+            `<defs><clipPath id="${clipId}"><rect x="0" y="0" width="12" height="24"/></clipPath></defs>` +
+            `<path d="${starPath}" fill="#DCE5E1" stroke="#C5D2CD" stroke-width="1" stroke-linejoin="round"/>` +
+            `<path d="${starPath}" fill="#F59E0B" stroke="#D97706" stroke-width="1" stroke-linejoin="round" clip-path="url(#${clipId})"/>` +
+          `</svg>`
+        );
+      } else {
+        stars.push(`<svg class="star-svg star-svg--empty" viewBox="0 0 24 24" aria-hidden="true"><path d="${starPath}" fill="#DCE5E1" stroke="#C5D2CD" stroke-width="1" stroke-linejoin="round"/></svg>`);
+      }
+    }
+    return `<span class="star-row" aria-label="${clamped} out of ${total} stars">${stars.join("")}</span>`;
+  };
+
   window.hydrateSatokiaIcons = function (root) {
     const scope = root || document;
     scope.querySelectorAll("[data-icon]").forEach((el) => {

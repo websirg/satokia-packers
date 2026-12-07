@@ -1,0 +1,44 @@
+{
+  "summary": {
+    "verified": false,
+    "averageRating": null,
+    "ratingScale": 5,
+    "totalVerifiedReviews": 0,
+    "verifiedSourceName": "",
+    "reviewPlatformUrl": "",
+    "note": "Only verified reviews from real supplied customer feedback or verified public business profiles belong here. No dummy reviews or unverified counts are published."
+  },
+  "categories": [
+    "Household Shifting",
+    "Office Relocation",
+    "Car Transportation",
+    "Bike Transportation",
+    "Packing & Moving",
+    "Local Shifting",
+    "Interstate Relocation",
+    "Indian Navy Personnel Relocation",
+    "Indian Army Personnel Relocation",
+    "CISF Personnel Relocation",
+    "BSF Personnel Relocation",
+    "Coast Guard Personnel Relocation",
+    "Government Employee Relocation"
+  ],
+  "locations": [
+    "Visakhapatnam",
+    "Andhra Pradesh",
+    "Malkapuram",
+    "Sriharipuram",
+    "Gajuwaka",
+    "Vijayawada",
+    "Tirupati",
+    "Hyderabad",
+    "Mumbai",
+    "Delhi",
+    "Noida",
+    "Agra",
+    "Bengaluru",
+    "Chennai",
+    "Other Indian Cities"
+  ],
+  "reviews": []
+}
