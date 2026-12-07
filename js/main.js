@@ -458,6 +458,10 @@
     function closeLightbox() {
       if (!lightbox || lightbox.hidden) return;
       lightbox.hidden = true;
+      if (lbImg) {
+        lbImg.removeAttribute("src");
+        lbImg.alt = "";
+      }
       syncOverlayBodyState();
     }
 
@@ -519,12 +523,25 @@
   }
 
   function initScrollReveal() {
-    const els = document.querySelectorAll(".reveal");
+    const els = Array.from(document.querySelectorAll(".reveal"));
     if (!els.length) return;
+
+    function revealVisibleAndAbove() {
+      const limit = window.innerHeight + 160;
+      els.forEach((el) => {
+        if (el.classList.contains("is-visible")) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= limit) {
+          el.classList.add("is-visible");
+        }
+      });
+    }
+
     if (!("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("is-visible"));
       return;
     }
+
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -534,9 +551,23 @@
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.01, rootMargin: "140px 0px" }
     );
     els.forEach((el) => obs.observe(el));
+
+    let revealScrollTimer = null;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (revealScrollTimer) return;
+        revealScrollTimer = setTimeout(() => {
+          revealScrollTimer = null;
+          revealVisibleAndAbove();
+        }, 90);
+      },
+      { passive: true }
+    );
+    revealVisibleAndAbove();
   }
 
   function initFloatingActions() {
@@ -589,7 +620,7 @@
     let heroCardInView = false;
 
     function updateNarrowViewportTuck() {
-      const shouldTuck = window.innerWidth < 1380 && heroCardInView;
+      const shouldTuck = window.innerWidth >= 1280 && window.innerWidth < 1340 && heroCardInView;
       fabWrap.classList.toggle("is-tucked", shouldTuck);
     }
 

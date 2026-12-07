@@ -29,7 +29,7 @@
       "",
       `Name: ${data.name || "-"}`,
       `Mobile: ${data.mobile || "-"}`,
-      `Customer Category: ${data.customerCategory || "General Customer"}`,
+      `Customer Type: ${data.customerCategory || "General Customer"}`,
       `Shifting Services: ${data.serviceType || "-"}`,
       `Pickup Location: ${data.pickup || "-"}`,
       `Drop Location: ${data.drop || "-"}`,
@@ -306,35 +306,107 @@
     }
 
     // Expose helper for quick-service clicks to select/toggle service cleanly
+    const serviceAliases = {
+      "Household Shifting": "Home Shifting",
+      "Packing & Moving": "Packing and Moving",
+    };
+
     form._setSelectedService = function (svcName) {
+      const normalized = serviceAliases[svcName] || svcName;
       if (multiSvcWrap) {
-        const match = multiSvcCheckboxes.find((cb) => cb.value === svcName);
+        const match = multiSvcCheckboxes.find(
+          (cb) => cb.value === svcName || cb.value === normalized
+        );
         if (match) {
           match.checked = true;
           syncMultiServiceUI();
         }
       } else if (serviceSelect) {
-        serviceSelect.value = svcName;
+        const hasExact = Array.from(serviceSelect.options).some((o) => o.value === svcName);
+        serviceSelect.value = hasExact ? svcName : normalized;
       }
     };
 
-    // Household Item Dropdown & Quantity Selector Builder
+    // Expandable Household Item & Quantity Builder (Collapsed by default)
     const itemBuilder = form.querySelector("[data-item-builder]");
+    const itemsToggle = itemBuilder?.querySelector("[data-items-toggle]");
+    const itemsPanel = itemBuilder?.querySelector("[data-items-panel]");
+    const itemsCountBadge = itemBuilder?.querySelector("[data-items-count]");
     const itemSelect = itemBuilder?.querySelector("[data-item-select]");
+    const customItemWrap = itemBuilder?.querySelector("[data-custom-item-wrap]");
+    const customItemInput = itemBuilder?.querySelector("[data-custom-item-input]");
     const itemQtySelect = itemBuilder?.querySelector("[data-item-qty]");
     const addItemBtn = itemBuilder?.querySelector("[data-add-item-btn]");
     const itemChipsWrap = itemBuilder?.querySelector("[data-item-chips]");
     const selectedItemsList = [];
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function toggleCustomItemVisibility() {
+      if (!customItemWrap || !itemSelect) return;
+      const isCustom = itemSelect.value === "Other / Custom Item" || itemSelect.value === "Custom Item";
+      customItemWrap.hidden = !isCustom;
+      if (isCustom) customItemInput?.focus();
+    }
+
+    function syncItemsBadge() {
+      if (!itemsCountBadge) return;
+      const total = selectedItemsList.reduce((acc, entry) => acc + (parseInt(entry.qty, 10) || 1), 0);
+      itemsCountBadge.textContent = String(total);
+      itemsCountBadge.hidden = total === 0;
+    }
+
     function renderSelectedItems() {
+      syncItemsBadge();
       if (!itemChipsWrap) return;
       itemChipsWrap.hidden = selectedItemsList.length === 0;
       itemChipsWrap.innerHTML = selectedItemsList
-        .map(
-          (entry, idx) =>
-            `<span class="form-chip form-chip--item">${entry.item} &times; ${entry.qty}<button type="button" class="form-chip__remove" data-remove-item-idx="${idx}" aria-label="Remove ${entry.item}">&times;</button></span>`
-        )
+        .map((entry, idx) => {
+          const numericQty = parseInt(entry.qty, 10);
+          const displayQty = Number.isFinite(numericQty) ? numericQty : entry.qty;
+          return `
+            <div class="item-chip-row">
+              <span class="item-chip-row__name">${escapeHtml(entry.item)}</span>
+              <div class="item-chip-row__controls">
+                <button type="button" class="item-qty-step" data-item-dec="${idx}" aria-label="Decrease quantity of ${escapeHtml(entry.item)}">&minus;</button>
+                <span class="item-chip-row__qty" aria-label="Quantity">${escapeHtml(displayQty)}</span>
+                <button type="button" class="item-qty-step" data-item-inc="${idx}" aria-label="Increase quantity of ${escapeHtml(entry.item)}">+</button>
+                <button type="button" class="form-chip__remove" data-remove-item-idx="${idx}" aria-label="Remove ${escapeHtml(entry.item)}">&times;</button>
+              </div>
+            </div>
+          `;
+        })
         .join("");
+
+      itemChipsWrap.querySelectorAll("[data-item-dec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-item-dec"));
+          const target = selectedItemsList[i];
+          if (!target) return;
+          const n = parseInt(target.qty, 10) || 1;
+          if (n > 1) target.qty = String(n - 1);
+          else selectedItemsList.splice(i, 1);
+          renderSelectedItems();
+        });
+      });
+
+      itemChipsWrap.querySelectorAll("[data-item-inc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-item-inc"));
+          const target = selectedItemsList[i];
+          if (!target) return;
+          const n = parseInt(target.qty, 10) || 1;
+          target.qty = String(Math.min(99, n + 1));
+          renderSelectedItems();
+        });
+      });
+
       itemChipsWrap.querySelectorAll("[data-remove-item-idx]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const i = Number(btn.getAttribute("data-remove-item-idx"));
@@ -344,21 +416,38 @@
       });
     }
 
+    if (itemsToggle && itemsPanel) {
+      itemsToggle.addEventListener("click", () => {
+        const willOpen = itemsPanel.hidden;
+        itemsPanel.hidden = !willOpen;
+        itemsToggle.setAttribute("aria-expanded", String(willOpen));
+        itemBuilder?.classList.toggle("is-expanded", willOpen);
+      });
+    }
+
     if (itemBuilder && itemSelect && itemQtySelect && addItemBtn) {
+      itemSelect.addEventListener("change", toggleCustomItemVisibility);
+
       addItemBtn.addEventListener("click", () => {
-        const item = (itemSelect.value || "").trim();
+        const rawSelect = (itemSelect.value || "").trim();
+        const isCustom = rawSelect === "Other / Custom Item" || rawSelect === "Custom Item";
+        const item = isCustom ? (customItemInput?.value || "").trim() : rawSelect;
         const qty = (itemQtySelect.value || "1").trim();
         if (!item) {
-          itemSelect.focus();
+          if (isCustom && customItemInput) customItemInput.focus();
+          else itemSelect.focus();
           return;
         }
-        const existing = selectedItemsList.find((x) => x.item === item);
+        const existing = selectedItemsList.find((x) => x.item.toLowerCase() === item.toLowerCase());
         if (existing) {
-          existing.qty = qty;
+          const sum = (parseInt(existing.qty, 10) || 1) + (parseInt(qty, 10) || 1);
+          existing.qty = String(Math.min(99, sum));
         } else {
           selectedItemsList.push({ item, qty });
         }
         itemSelect.value = "";
+        if (customItemInput) customItemInput.value = "";
+        if (customItemWrap) customItemWrap.hidden = true;
         itemQtySelect.value = "1";
         renderSelectedItems();
       });
@@ -420,10 +509,12 @@
       if (isSubmitting) return;
       clearErrors();
 
-      const pendingItem = (itemSelect?.value || "").trim();
+      const rawPending = (itemSelect?.value || "").trim();
+      const pendingIsCustom = rawPending === "Other / Custom Item" || rawPending === "Custom Item";
+      const pendingItem = pendingIsCustom ? (customItemInput?.value || "").trim() : rawPending;
       const pendingQty = (itemQtySelect?.value || "1").trim();
       const combinedItems = [...selectedItemsList];
-      if (pendingItem && !combinedItems.some((x) => x.item === pendingItem)) {
+      if (pendingItem && !combinedItems.some((x) => x.item.toLowerCase() === pendingItem.toLowerCase())) {
         combinedItems.push({ item: pendingItem, qty: pendingQty });
       }
       const formattedItems = combinedItems.map((x) => `${x.item} (Qty: ${x.qty})`).join(", ");

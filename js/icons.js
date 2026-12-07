@@ -243,6 +243,26 @@
       <path d="M37.5 51C38.5 43 42 39 47.5 39C52 39 55 43 56 51H37.5Z" fill="#E65C00"/>
     </svg>`,
 
+    /* Business Trust Strip: Happy Customers Badge (high-contrast white & orange on dark green) */
+    "trust-customers": `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="26" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFB26B" stroke-width="1.8"/>
+      <circle cx="25" cy="24" r="5.5" fill="#FFFFFF" stroke="#002C25" stroke-width="1.6"/>
+      <circle cx="40.5" cy="26.5" r="4.5" fill="#FF9B4A" stroke="#002C25" stroke-width="1.5"/>
+      <path d="M15 44C16.2 35.5 20.5 32 25 32C29.5 32 33.8 35.5 35 44H15Z" fill="#FFFFFF" stroke="#002C25" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M34 44C35 37.5 38 34.5 41.5 34.5C45 34.5 47.8 37.5 49 44H34Z" fill="#FF8736" stroke="#002C25" stroke-width="1.6" stroke-linejoin="round"/>
+    </svg>`,
+
+    /* Business Trust Strip: Successful Relocations Sealed Truck Badge */
+    "trust-relocations": `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="26" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFB26B" stroke-width="1.8"/>
+      <rect x="13" y="21" width="23" height="17" rx="2.5" fill="#FFFFFF" stroke="#002C25" stroke-width="1.8"/>
+      <path d="M36 25H44.5L50 31.5V38H36V25Z" fill="#FF8736" stroke="#002C25" stroke-width="1.8" stroke-linejoin="round"/>
+      <rect x="39" y="27.5" width="5" height="3.5" rx="0.8" fill="#FFFFFF"/>
+      <circle cx="21" cy="40" r="4" fill="#002C25" stroke="#FFFFFF" stroke-width="1.8"/>
+      <circle cx="43" cy="40" r="4" fill="#002C25" stroke="#FFFFFF" stroke-width="1.8"/>
+      <path d="M19.5 29.5L23.5 33L31 25.5" stroke="#E65C00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+
     /* Business Trust Strip: GST Registered Document Seal */
     "gst-badge": `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <circle cx="32" cy="32" r="26" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFB26B" stroke-width="1.8"/>

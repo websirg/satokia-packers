@@ -108,6 +108,12 @@ h4 {
   padding-inline: var(--container-pad);
 }
 
+@media (min-width: 1280px) {
+  .container {
+    max-width: min(1180px, calc(100% - 152px));
+  }
+}
+
 .section {
   padding-block: var(--section-pad-y);
   position: relative;
@@ -201,6 +207,11 @@ h4 {
 .btn--full {
   width: 100%;
   border-radius: 10px;
+}
+
+.btn--sm {
+  padding: 0.48rem 0.95rem;
+  font-size: 0.8rem;
 }
 
 /* Subpage Banner Shared Style (for Remaining Pages) */

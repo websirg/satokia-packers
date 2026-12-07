@@ -362,6 +362,8 @@
             <span class="hero__since-badge"><span class="hero__since-dot" aria-hidden="true"></span>Serving Since 2018 &bull; 8+ Years</span>
           </div>
 
+          <div class="hero__rating-badge" id="heroRatingBadge" hidden></div>
+
           <h1 class="hero__title">
             Professional Packers and Movers
             <span>in Visakhapatnam</span>
@@ -369,7 +371,7 @@
 
           <p class="hero__subtitle">
             Home Shifting | Office Relocation | Car &amp; Bike Transport<br />
-            Vizag Local &amp; All Over India
+            Since 2018 &bull; Vizag Local &amp; All India Service
           </p>
 
           <div class="hero__trust-row" aria-label="Service Highlights">
@@ -426,6 +428,10 @@
               fetchpriority="high"
               decoding="sync"
             />
+            <div class="hero__media-caption">
+              <span>Malkapuram, Visakhapatnam Base</span>
+              <span>Since 2018 &bull; Pan-India</span>
+            </div>
           </div>
         </div>
 
@@ -449,7 +455,7 @@
                   <span class="input-lead-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z" /></svg>
                   </span>
-                  <input id="heroName" name="name" type="text" class="icon-control" placeholder="Your Name" aria-label="Your Name" autocomplete="name" required />
+                  <input id="heroName" name="name" type="text" class="icon-control" placeholder="Full Name" aria-label="Full Name" autocomplete="name" required />
                 </div>
                 <span class="field-error" data-error-for="name" role="alert"></span>
               </div>
@@ -470,7 +476,7 @@
                   <span class="input-lead-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" /></svg>
                   </span>
-                  <select id="heroCategory" name="customerCategory" class="icon-control" aria-label="Customer Category" required>
+                  <select id="heroCategory" name="customerCategory" class="icon-control" aria-label="Customer Type" required>
                     <option value="General Customer">General Customer</option>
                     <option value="Indian Navy">Indian Navy</option>
                     <option value="Indian Army">Indian Army</option>
@@ -478,6 +484,7 @@
                     <option value="BSF">BSF</option>
                     <option value="Indian Coast Guard">Indian Coast Guard</option>
                     <option value="Government Employee">Government Employee</option>
+                    <option value="Other">Other</option>
                   </select>
                 </div>
                 <span class="field-error" data-error-for="customerCategory" role="alert"></span>
@@ -500,15 +507,14 @@
                   </button>
                 </div>
                 <div class="multi-service-panel" data-multi-service-panel hidden role="group" aria-label="Select Multiple Shifting Services">
-                  <label class="multi-service-opt"><input type="checkbox" value="Household Shifting" /><span>Household Shifting</span></label>
+                  <label class="multi-service-opt"><input type="checkbox" value="Home Shifting" /><span>Home Shifting</span></label>
                   <label class="multi-service-opt"><input type="checkbox" value="Office Relocation" /><span>Office Relocation</span></label>
                   <label class="multi-service-opt"><input type="checkbox" value="Car Transportation" /><span>Car Transportation</span></label>
                   <label class="multi-service-opt"><input type="checkbox" value="Bike Transportation" /><span>Bike Transportation</span></label>
-                  <label class="multi-service-opt"><input type="checkbox" value="Packing &amp; Moving" /><span>Packing &amp; Moving</span></label>
-                  <label class="multi-service-opt"><input type="checkbox" value="Loading &amp; Unloading" /><span>Loading &amp; Unloading</span></label>
+                  <label class="multi-service-opt"><input type="checkbox" value="Packing and Moving" /><span>Packing and Moving</span></label>
                   <label class="multi-service-opt"><input type="checkbox" value="Local Shifting" /><span>Local Shifting</span></label>
                   <label class="multi-service-opt"><input type="checkbox" value="Domestic Relocation" /><span>Domestic Relocation</span></label>
-                  <label class="multi-service-opt"><input type="checkbox" value="All India Transportation" /><span>All India Transportation</span></label>
+                  <label class="multi-service-opt"><input type="checkbox" value="Other Requirements" /><span>Other Requirements</span></label>
                 </div>
                 <div class="form-chips-row" data-multi-service-chips hidden></div>
                 <span class="field-error" data-error-for="serviceType" role="alert"></span>
@@ -540,41 +546,85 @@
                 <span class="field-error" data-error-for="drop" role="alert"></span>
               </div>
 
-              <div class="form-field" data-item-builder>
-                <div class="item-qty-row">
+              <div class="form-field">
+                <label for="heroShiftingDate" class="form-field__mini-label">Expected Shifting Date (Optional)</label>
+                <div class="icon-input-wrap">
+                  <span class="input-lead-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10z" /></svg>
+                  </span>
+                  <input id="heroShiftingDate" name="shiftingDate" type="date" class="icon-control" aria-label="Expected Shifting Date" />
+                </div>
+                <span class="field-error" data-error-for="shiftingDate" role="alert"></span>
+              </div>
+
+              <div class="form-field items-accordion" data-item-builder>
+                <button
+                  type="button"
+                  class="items-accordion__toggle"
+                  data-items-toggle
+                  aria-expanded="false"
+                  aria-controls="heroItemsPanel"
+                >
+                  <span class="items-accordion__toggle-left">
+                    <span>Add Household Items (Optional)</span>
+                    <span class="items-accordion__count" data-items-count hidden>0</span>
+                  </span>
+                  <svg class="items-accordion__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+
+                <div class="items-accordion__panel" id="heroItemsPanel" data-items-panel hidden>
                   <div class="icon-input-wrap">
-                    <select class="icon-control" data-item-select aria-label="Select Household Item (Optional)">
-                      <option value="">Add Household Item (Optional)</option>
+                    <select class="icon-control" data-item-select aria-label="Choose Household Item">
+                      <option value="">Choose a household item...</option>
+                      <option value="Double Bed / Mattress">Double Bed / Mattress</option>
+                      <option value="Single Bed">Single Bed</option>
+                      <option value="Sofa Set">Sofa Set</option>
+                      <option value="Refrigerator">Refrigerator</option>
+                      <option value="Washing Machine">Washing Machine</option>
+                      <option value="Dining Table &amp; Chairs">Dining Table &amp; Chairs</option>
+                      <option value="Wardrobe / Almirah">Wardrobe / Almirah</option>
+                      <option value="Television / LED TV">Television / LED TV</option>
+                      <option value="Air Conditioner (AC)">Air Conditioner (AC)</option>
+                      <option value="Packed Moving Boxes">Packed Moving Boxes</option>
                       <option value="1 BHK Full Load">1 BHK Full Load</option>
                       <option value="2 BHK Full Load">2 BHK Full Load</option>
                       <option value="3 BHK Full Load">3 BHK Full Load</option>
-                      <option value="Double Bed / Mattress">Double Bed / Mattress</option>
-                      <option value="Sofa Set">Sofa Set</option>
-                      <option value="Dining Table &amp; Chairs">Dining Table &amp; Chairs</option>
-                      <option value="Wardrobe / Almirah">Wardrobe / Almirah</option>
-                      <option value="Refrigerator">Refrigerator</option>
-                      <option value="Washing Machine">Washing Machine</option>
-                      <option value="Television / LED TV">Television / LED TV</option>
-                      <option value="Air Conditioner (AC)">Air Conditioner (AC)</option>
-                      <option value="Study / Office Desk">Study / Office Desk</option>
-                      <option value="Packed Moving Boxes">Packed Moving Boxes</option>
-                      <option value="Car">Car</option>
-                      <option value="Two-Wheeler / Scooter / Bike">Two-Wheeler / Scooter / Bike</option>
+                      <option value="Car / Two-Wheeler">Car / Two-Wheeler</option>
+                      <option value="Other / Custom Item">Other / Custom Item</option>
                     </select>
                   </div>
-                  <select class="item-qty-select" data-item-qty aria-label="Item Quantity">
-                    <option value="1">Qty: 1</option>
-                    <option value="2">Qty: 2</option>
-                    <option value="3">Qty: 3</option>
-                    <option value="4">Qty: 4</option>
-                    <option value="5">Qty: 5</option>
-                    <option value="6">Qty: 6</option>
-                    <option value="8">Qty: 8</option>
-                    <option value="10+">Qty: 10+</option>
-                  </select>
-                  <button type="button" class="btn--item-add" data-add-item-btn>+ Add</button>
+
+                  <div class="icon-input-wrap" data-custom-item-wrap hidden>
+                    <input type="text" class="icon-control" data-custom-item-input placeholder="Type custom item name..." aria-label="Custom item name" />
+                  </div>
+
+                  <div class="items-accordion__controls">
+                    <select class="item-qty-select" data-item-qty aria-label="Item Quantity">
+                      <option value="1">Qty: 1</option>
+                      <option value="2">Qty: 2</option>
+                      <option value="3">Qty: 3</option>
+                      <option value="4">Qty: 4</option>
+                      <option value="5">Qty: 5</option>
+                      <option value="6">Qty: 6</option>
+                      <option value="8">Qty: 8</option>
+                      <option value="10">Qty: 10+</option>
+                    </select>
+                    <button type="button" class="btn--item-add" data-add-item-btn>+ Add Item</button>
+                  </div>
+
+                  <div class="items-selected-list" data-item-chips hidden aria-live="polite"></div>
                 </div>
-                <div class="form-chips-row" data-item-chips hidden></div>
+              </div>
+
+              <div class="form-field">
+                <div class="icon-input-wrap icon-input-wrap--textarea">
+                  <span class="input-lead-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 10H6v-2h12v2zm0-3H6V7h12v2z" /></svg>
+                  </span>
+                  <textarea id="heroRequirements" name="requirements" class="icon-control icon-control--textarea" rows="1" placeholder="Additional Requirements (Optional)" aria-label="Additional Requirements"></textarea>
+                </div>
               </div>
 
               <button type="submit" class="btn btn--orange btn--full">
@@ -752,32 +802,38 @@
           <div class="trust-col">
             <span class="trust-col__icon" data-icon="since-2018" aria-hidden="true"></span>
             <h3 class="trust-col__title" id="trustExperienceStat">Since 2018</h3>
-            <p class="trust-col__sub" id="trustExperienceSub">8+ Years Experience</p>
+            <p class="trust-col__sub" id="trustExperienceSub">8+ Years Serving</p>
           </div>
 
           <div class="trust-col">
-            <span class="trust-col__icon" data-icon="team" aria-hidden="true"></span>
+            <span class="trust-col__icon" data-icon="trust-customers" aria-hidden="true"></span>
             <h3 class="trust-col__title" id="trustCustomerStat">Customer First</h3>
-            <p class="trust-col__sub" id="trustCustomerSub">Home, Defence &amp; Corporate</p>
+            <p class="trust-col__sub" id="trustCustomerSub">Families &amp; Defence</p>
+          </div>
+
+          <div class="trust-col">
+            <span class="trust-col__icon" data-icon="trust-relocations" aria-hidden="true"></span>
+            <h3 class="trust-col__title" id="trustRelocationStat">Door-to-Door</h3>
+            <p class="trust-col__sub" id="trustRelocationSub">Successful Shifting Care</p>
           </div>
 
           <div class="trust-col">
             <span class="trust-col__icon" data-icon="star-rating" aria-hidden="true"></span>
             <div class="trust-col__stars" id="trustRatingStars" aria-hidden="true"></div>
-            <h3 class="trust-col__title" id="trustRatingStat">Trusted Service</h3>
-            <p class="trust-col__sub" id="trustRatingSub">Feedback Verified Before Listing</p>
+            <h3 class="trust-col__title" id="trustRatingStat">Authentic Reviews</h3>
+            <p class="trust-col__sub" id="trustRatingSub">Verified Move Feedback</p>
+          </div>
+
+          <div class="trust-col">
+            <span class="trust-col__icon" data-icon="india" aria-hidden="true"></span>
+            <h3 class="trust-col__title">All India Service</h3>
+            <p class="trust-col__sub">Vizag &amp; Nationwide</p>
           </div>
 
           <div class="trust-col">
             <span class="trust-col__icon" data-icon="gst-badge" aria-hidden="true"></span>
             <h3 class="trust-col__title">GST Registered</h3>
             <p class="trust-col__sub">37EMJPK2478F1ZQ</p>
-          </div>
-
-          <div class="trust-col">
-            <span class="trust-col__icon" data-icon="india" aria-hidden="true"></span>
-            <h3 class="trust-col__title">All India Service</h3>
-            <p class="trust-col__sub">Local &amp; Nationwide Moves</p>
           </div>
         </div>
       </div>
@@ -800,7 +856,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/team.webp" srcset="assets/images/team-sm.webp 460w, assets/images/team.webp 800w" sizes="(max-width: 767px) 92vw, 390px" alt="Household shifting packing crew carrying boxes in Visakhapatnam" loading="lazy" decoding="async" width="800" height="597" />
-              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-household.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
+              <span class="service-detail-card__icon" data-icon="home" aria-hidden="true"></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Household Shifting</h3>
@@ -817,7 +873,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/office.webp" srcset="assets/images/office-sm.webp 460w, assets/images/office.webp 800w" sizes="(max-width: 767px) 92vw, 390px" alt="Office relocation team packing computer systems" loading="lazy" decoding="async" width="800" height="597" />
-              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-office.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
+              <span class="service-detail-card__icon" data-icon="office" aria-hidden="true"></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Office Relocation</h3>
@@ -834,7 +890,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/car.webp" srcset="assets/images/car-sm.webp 460w, assets/images/car.webp 800w" sizes="(max-width: 767px) 92vw, 390px" alt="Car carrier loading sedan on hydraulic ramp" loading="lazy" decoding="async" width="800" height="597" />
-              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-car.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
+              <span class="service-detail-card__icon" data-icon="car" aria-hidden="true"></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Car Transportation</h3>
@@ -851,7 +907,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/bike.webp" srcset="assets/images/bike-sm.webp 460w, assets/images/bike.webp 800w" sizes="(max-width: 767px) 92vw, 390px" alt="Motorcycle wrapped in protective foam inside cargo vehicle" loading="lazy" decoding="async" width="800" height="597" />
-              <span class="service-detail-card__icon service-detail-card__icon--contain" aria-hidden="true"><img src="assets/images/svc-bike.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
+              <span class="service-detail-card__icon" data-icon="bike" aria-hidden="true"></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Bike Transportation</h3>
@@ -868,7 +924,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/packing.webp" srcset="assets/images/packing-sm.webp 460w, assets/images/packing.webp 800w" sizes="(max-width: 767px) 92vw, 390px" alt="Corrugated packing cartons and bubble wrap rolls" loading="lazy" decoding="async" width="800" height="446" />
-              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-packing.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
+              <span class="service-detail-card__icon" data-icon="packing" aria-hidden="true"></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Packing &amp; Moving</h3>
@@ -885,7 +941,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/loading.webp" srcset="assets/images/loading-sm.webp 460w, assets/images/loading.webp 800w" sizes="(max-width: 767px) 92vw, 390px" alt="Movers carefully loading padded sofa onto truck" loading="lazy" decoding="async" width="800" height="597" />
-              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-loading.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
+              <span class="service-detail-card__icon" data-icon="loading" aria-hidden="true"></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Loading &amp; Unloading</h3>
@@ -901,8 +957,8 @@
 
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
-              <img src="assets/images/about.webp" srcset="assets/images/about-sm.webp 460w, assets/images/about.webp 860w" sizes="(max-width: 767px) 92vw, 390px" alt="Local household packing and sofa wrapping in Visakhapatnam" loading="lazy" decoding="async" width="860" height="480" />
-              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-truck.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
+              <img src="assets/images/op-vizag-loading.webp" srcset="assets/images/op-vizag-loading-sm.webp 460w, assets/images/op-vizag-loading.webp 860w" sizes="(max-width: 767px) 92vw, 390px" alt="Local Visakhapatnam household loading and moving container" loading="lazy" decoding="async" width="860" height="540" />
+              <span class="service-detail-card__icon" data-icon="local" aria-hidden="true"></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Local Shifting</h3>
@@ -919,7 +975,7 @@
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
               <img src="assets/images/truck.webp" srcset="assets/images/truck-sm.webp 460w, assets/images/truck.webp 860w" sizes="(max-width: 767px) 92vw, 390px" alt="Enclosed truck ready for domestic intercity moving" loading="lazy" decoding="async" width="860" height="480" />
-              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-truck.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
+              <span class="service-detail-card__icon" data-icon="domestic" aria-hidden="true"></span>
             </div>
             <div class="service-detail-card__body">
               <h3>Domestic Relocation</h3>
@@ -935,8 +991,8 @@
 
           <article class="service-detail-card reveal">
             <div class="service-detail-card__media">
-              <img src="assets/images/hero.webp" srcset="assets/images/hero-sm.webp 460w, assets/images/hero.webp 1100w" sizes="(max-width: 767px) 92vw, 390px" alt="Cargo vehicle serving All India domestic routes" loading="lazy" decoding="async" width="1100" height="614" />
-              <span class="service-detail-card__icon" aria-hidden="true"><img src="assets/images/svc-truck.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
+              <img src="assets/images/op-hilux-carrier.webp" srcset="assets/images/op-hilux-carrier-sm.webp 460w, assets/images/op-hilux-carrier.webp 860w" sizes="(max-width: 767px) 92vw, 390px" alt="Enclosed carrier vehicle serving All India relocation routes" loading="lazy" decoding="async" width="860" height="540" />
+              <span class="service-detail-card__icon" data-icon="truck" aria-hidden="true"></span>
             </div>
             <div class="service-detail-card__body">
               <h3>All India Transportation</h3>
@@ -1347,10 +1403,10 @@
           <div class="content-card reveal" style="padding:0; overflow:hidden;">
             <img
               src="assets/images/india-coverage.svg"
-              alt="Visakhapatnam Operations Base and All India relocation service destination map covering Andhra Pradesh, Hyderabad, Mumbai, Delhi NCR, Agra, Bengaluru, and Chennai"
+              alt="Visakhapatnam Head Office and accurate India map showing relocation routes to Andhra Pradesh, Hyderabad, Mumbai, Delhi NCR, Noida, Agra, Bengaluru, and Chennai"
               loading="lazy"
               width="640"
-              height="500"
+              height="682"
             />
           </div>
         </div>
@@ -1562,13 +1618,14 @@
         <div class="carousel-dots" id="testimonialsDots" aria-label="Review slide pagination"></div>
 
         <div class="testimonials-empty-card" id="testimonialsEmptyState">
-          <h3>Verified Customer Reviews Coming Soon</h3>
+          <h3>Share Your Relocation Experience With Satokia Cargo</h3>
           <p>
-            To keep our customer feedback authentic, Satokia Cargo publishes only verified reviews linked to real relocations across Visakhapatnam, Andhra Pradesh, Hyderabad, Mumbai, Delhi NCR, Noida, Agra, Bengaluru, and Chennai. Once approved entries are added to our review record, they appear here automatically.
+            Customer trust starts with honesty. Satokia Cargo publishes only verified customer feedback tied to real Household Shifting, Office Relocation, Car &amp; Bike Carrier, Defence &amp; Government transfer moves completed since 2018 across Visakhapatnam, Andhra Pradesh, Hyderabad, Mumbai, Delhi NCR, Noida, Agra, Bengaluru, and Chennai.
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <a href="https://wa.me/919573799672?text=Hello%20Satokia%20Cargo%20Team%2C%20I%20completed%20a%20relocation%20with%20you%20and%20would%20like%20to%20share%20my%20review." target="_blank" rel="noopener noreferrer" class="btn btn--orange">Write a Review on WhatsApp</a>
             <a href="reviews.html" class="btn btn--green">View All Reviews Page</a>
-            <button type="button" class="btn btn--orange" data-open-quote>Get Free Quote</button>
+            <button type="button" class="btn btn--outline-green" data-open-quote>Get Free Quote</button>
           </div>
         </div>
 
@@ -1705,7 +1762,7 @@
           <div class="form-field">
             <div class="icon-input-wrap">
               <span class="input-lead-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" /></svg></span>
-              <select name="customerCategory" class="icon-control" aria-label="Customer Category" required>
+              <select name="customerCategory" class="icon-control" aria-label="Customer Type" required>
                 <option value="General Customer">General Customer</option>
                 <option value="Indian Navy">Indian Navy</option>
                 <option value="Indian Army">Indian Army</option>
@@ -1713,6 +1770,7 @@
                 <option value="BSF">BSF</option>
                 <option value="Indian Coast Guard">Indian Coast Guard</option>
                 <option value="Government Employee">Government Employee</option>
+                <option value="Other">Other</option>
               </select>
             </div>
             <span class="field-error" data-error-for="customerCategory" role="alert"></span>
@@ -1723,15 +1781,16 @@
               <span class="input-lead-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-5l-3-4z" /></svg></span>
               <select name="serviceType" class="icon-control" aria-label="Shifting Type" required>
                 <option value="">Shifting Type</option>
-                <option value="Household Shifting">Household Shifting</option>
+                <option value="Home Shifting">Home Shifting</option>
                 <option value="Office Relocation">Office Relocation</option>
                 <option value="Car Transportation">Car Transportation</option>
                 <option value="Bike Transportation">Bike Transportation</option>
-                <option value="Packing & Moving">Packing &amp; Moving</option>
-                <option value="Loading & Unloading">Loading &amp; Unloading</option>
+                <option value="Packing and Moving">Packing and Moving</option>
+                <option value="Loading and Unloading">Loading &amp; Unloading</option>
                 <option value="Local Shifting">Local Shifting</option>
                 <option value="Domestic Relocation">Domestic Relocation</option>
                 <option value="All India Transportation">All India Transportation</option>
+                <option value="Other Requirements">Other Requirements</option>
               </select>
             </div>
             <span class="field-error" data-error-for="serviceType" role="alert"></span>
@@ -1812,7 +1871,7 @@
         <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrevBtn" aria-label="Previous Image">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
         </button>
-        <img id="lightboxImage" src="" alt="" />
+        <img id="lightboxImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="Gallery preview" />
         <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNextBtn" aria-label="Next Image">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
         </button>
@@ -1835,6 +1894,7 @@
       <span class="fab-tooltip" id="fabWhatsappLabel">Chat with Us</span>
       <a href="https://wa.me/919573799672" target="_blank" rel="noopener noreferrer" class="fab-btn fab-btn--whatsapp fab-btn--pulse" id="floatingWhatsappBtn" title="Chat with Us on WhatsApp" aria-label="Chat on WhatsApp">
         <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.01 3.2C9.04 3.2 3.38 8.85 3.38 15.82c0 2.48.72 4.89 2.08 6.96L3.2 29l6.39-2.06a12.56 12.56 0 0 0 6.42 1.75h.01c6.96 0 12.62-5.65 12.62-12.62C28.64 8.85 22.98 3.2 16.01 3.2zm7.36 17.87c-.31.88-1.82 1.68-2.51 1.78-.64.09-1.45.13-2.34-.15-.54-.17-1.23-.4-2.12-.78-3.73-1.61-6.17-5.38-6.36-5.63-.19-.25-1.52-2.02-1.52-3.85s.96-2.73 1.3-3.11c.34-.37.74-.47.99-.47h.71c.23 0 .54-.09.84.64.31.75 1.05 2.58 1.14 2.77.09.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.39-.17.77.22.37.98 1.62 2.1 2.62 1.44 1.29 2.66 1.69 3.04 1.88.37.19.59.16.81-.09.22-.25.93-1.08 1.18-1.45.25-.37.5-.31.84-.19.34.13 2.18 1.03 2.55 1.22.37.19.62.28.71.44.09.15.09.9-.22 1.78z" /></svg>
+        <span class="fab-mobile-label">WhatsApp</span>
       </a>
     </div>
 
@@ -1842,6 +1902,7 @@
       <span class="fab-tooltip fab-tooltip--call" id="fabCallLabel">Call Now &bull; +91 9573799672</span>
       <a href="tel:+919573799672" class="fab-btn fab-btn--call fab-btn--pulse" title="Call +91 9573799672" aria-label="Call +91 9573799672">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" /></svg>
+        <span class="fab-mobile-label">Call</span>
       </a>
     </div>
 
@@ -1849,6 +1910,7 @@
       <span class="fab-tooltip fab-tooltip--orange" id="fabQuoteLabel">Get Your Free Moving Quote</span>
       <button type="button" class="fab-btn fab-btn--quote" data-open-quote title="Get Free Quote" aria-label="Get Free Quote">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="8" y1="13" x2="16" y2="13" /><line x1="8" y1="17" x2="13" y2="17" /></svg>
+        <span class="fab-mobile-label">Quote</span>
       </button>
     </div>
 

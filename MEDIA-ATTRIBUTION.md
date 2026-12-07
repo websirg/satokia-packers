@@ -90,3 +90,12 @@ The photographs displayed across the Special Defence & Government Services secti
   - Source: `File:1- TANG TRET (2).jpg` (Wikimedia Commons)
   - Author / Credit: Moc hoa binh
   - License: CC BY-SA 4.0
+
+## All India Coverage Map & Authentic Company Operations Media
+
+- **All India Coverage Vector Outline (`assets/images/india-coverage.svg`)**
+  - Source: Derived from Simplemaps Mercator India SVG (`https://simplemaps.com/static/svg/country/in/admin1/in.svg`), customized with Satokia Cargo Visakhapatnam Head Office coordinates, destination markers, and transit corridors.
+  - License: Simplemaps Free for Commercial Use (`https://simplemaps.com/resources/svg-license`)
+
+- **Satokia Cargo Fleet Operations Photos & Videos (`assets/images/op-*.webp`, `assets/videos/*.mp4`)**
+  - Genuine company loading, household carton packing, and enclosed hydraulic car carrier photographs and clips supplied by the owner (privacy-masked where customer labels or license plates were visible).

@@ -23,40 +23,81 @@
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
 
+  function getVerifiedRatingSummary(summary) {
+    const stats = cfg.stats || {};
+    const rawAvg = summary?.verified && summary?.averageRating ? Number(summary.averageRating) : Number(stats.customerRating);
+    const scale = summary?.ratingScale || stats.ratingScale || 5;
+    const count = summary?.totalVerifiedReviews || stats.verifiedReviewsCount || 0;
+    const verified = Boolean((summary?.verified || (typeof stats.customerRating === "number" && stats.customerRating > 0)) && Number.isFinite(rawAvg) && rawAvg > 0);
+    return {
+      verified,
+      averageRating: verified ? rawAvg : null,
+      ratingScale: scale,
+      totalReviews: Number(count) || 0,
+      sourceName: summary?.verifiedSourceName || "",
+      platformUrl: (cfg.seo?.googleBusinessProfileUrl || summary?.reviewPlatformUrl || "").trim(),
+    };
+  }
+
+  function buildWhatsAppFeedbackHref() {
+    return (
+      window.SatokiaQuote?.buildWhatsAppUrl(
+        "Hello Satokia Cargo Team, I would like to share my verified customer feedback for our relocation."
+      ) || "https://wa.me/919573799672"
+    );
+  }
+
   function renderRatingBadgeHtml(summary) {
     const starFn = window.renderSatokiaStars;
-    if (summary && summary.verified && summary.averageRating !== null && Number(summary.averageRating) > 0) {
-      const avg = Number(summary.averageRating);
-      const scale = summary.ratingScale || 5;
-      const countTxt = summary.totalVerifiedReviews
-        ? `Based on ${summary.totalVerifiedReviews} verified customer review${summary.totalVerifiedReviews === 1 ? "" : "s"}`
+    const resolved = getVerifiedRatingSummary(summary);
+    const gbpUrl = resolved.platformUrl;
+
+    if (resolved.verified) {
+      const avg = resolved.averageRating;
+      const scale = resolved.ratingScale;
+      const countTxt = resolved.totalReviews
+        ? `Based on ${resolved.totalReviews} verified customer review${resolved.totalReviews === 1 ? "" : "s"}`
         : "Verified Customer Rating";
-      const sourceLink = summary.reviewPlatformUrl
-        ? ` <a href="${escapeHtml(summary.reviewPlatformUrl)}" target="_blank" rel="noopener noreferrer" class="rating-source-link">${escapeHtml(summary.verifiedSourceName || "View Source")}</a>`
+      const googleBtns = gbpUrl
+        ? `
+          <a href="${escapeHtml(gbpUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--white-outline btn--sm">Read Google Reviews</a>
+          <a href="${escapeHtml(gbpUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--orange btn--sm">Write a Google Review</a>
+        `
         : "";
       return {
         verified: true,
         compactText: `${avg}/${scale} Rating`,
-        subText: countTxt,
+        subText: resolved.totalReviews ? `${resolved.totalReviews} Verified Reviews` : "Verified Customer Rating",
         fullHtml: `
           <div class="rating-pill-box">
             <div class="rating-pill-box__stars">${starFn ? starFn(avg, scale) : ""}</div>
             <div class="rating-pill-box__score">${avg}/${scale} Customer Rating</div>
-            <p class="rating-pill-box__meta">${escapeHtml(countTxt)}${sourceLink}</p>
+            <p class="rating-pill-box__meta">${escapeHtml(countTxt)}</p>
+            ${googleBtns ? `<div class="rating-pill-box__links">${googleBtns}</div>` : ""}
           </div>
         `,
       };
     }
 
+    const gbpActions = gbpUrl
+      ? `
+        <a href="${escapeHtml(gbpUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--white-outline btn--sm">Read Google Reviews</a>
+        <a href="${escapeHtml(gbpUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--orange btn--sm">Write a Google Review</a>
+      `
+      : `<a href="${escapeHtml(buildWhatsAppFeedbackHref())}" target="_blank" rel="noopener noreferrer" class="btn btn--orange btn--sm">Write a Review on WhatsApp</a>`;
+
     return {
       verified: false,
-      compactText: "Customer Reviews",
-      subText: "Verified before publishing",
+      compactText: "Authentic Reviews",
+      subText: "Verified Move Feedback",
       fullHtml: `
-        <div class="rating-pill-box rating-pill-box--pending">
-          <div class="rating-pill-box__stars">${starFn ? starFn(0, 5) : ""}</div>
-          <div class="rating-pill-box__score">Verified Reviews Pending</div>
-          <p class="rating-pill-box__meta">We publish only genuine, verified relocation reviews linked to real completed moves.</p>
+        <div class="rating-pill-box rating-pill-box--authentic">
+          <div class="rating-pill-box__badge-icon" aria-hidden="true">${window.SATOKIA_ICONS?.["star-rating"] || ""}</div>
+          <div class="rating-pill-box__copy">
+            <div class="rating-pill-box__score">Genuine Customer Feedback Policy</div>
+            <p class="rating-pill-box__meta">We publish only real customer reviews tied to completed home, office, car, bike, and Defence moves.</p>
+          </div>
+          <div class="rating-pill-box__links">${gbpActions}</div>
         </div>
       `,
     };
@@ -92,7 +133,7 @@
       expEl.dataset.counterTarget = String(estYear);
       expEl.dataset.counterPrefix = "Since ";
       const expSub = document.getElementById("trustExperienceSub");
-      if (expSub) expSub.textContent = `${expYears}+ Years Experience`;
+      if (expSub) expSub.textContent = `${expYears}+ Years Serving`;
     }
 
     const custStat = document.getElementById("trustCustomerStat");
@@ -101,27 +142,56 @@
       if (typeof stats.happyCustomers === "number" && stats.happyCustomers > 0) {
         custStat.dataset.counterTarget = String(stats.happyCustomers);
         custStat.dataset.counterSuffix = "+";
-        if (custSub) custSub.textContent = "Happy Customers Served";
+        if (custSub) custSub.textContent = "Happy Customers";
       } else {
         custStat.textContent = "Customer First";
-        if (custSub) custSub.textContent = "Home, Defence & Corporate";
+        if (custSub) custSub.textContent = "Families & Defence";
       }
     }
 
+    const relocStat = document.getElementById("trustRelocationStat");
+    const relocSub = document.getElementById("trustRelocationSub");
+    if (relocStat) {
+      if (typeof stats.completedRelocations === "number" && stats.completedRelocations > 0) {
+        relocStat.dataset.counterTarget = String(stats.completedRelocations);
+        relocStat.dataset.counterSuffix = "+";
+        if (relocSub) relocSub.textContent = "Successful Relocations";
+      } else {
+        relocStat.textContent = "Door-to-Door";
+        if (relocSub) relocSub.textContent = "Successful Shifting Care";
+      }
+    }
+
+    const resolved = getVerifiedRatingSummary(summary);
+    const badge = renderRatingBadgeHtml(summary);
     const ratingStat = document.getElementById("trustRatingStat");
     const ratingSub = document.getElementById("trustRatingSub");
     const ratingStars = document.getElementById("trustRatingStars");
     if (ratingStat) {
-      const badge = renderRatingBadgeHtml(summary);
-      if (badge.verified) {
+      if (resolved.verified) {
         ratingStat.textContent = badge.compactText;
         if (ratingSub) ratingSub.textContent = badge.subText;
         if (ratingStars && window.renderSatokiaStars) {
-          ratingStars.innerHTML = window.renderSatokiaStars(summary.averageRating, summary.ratingScale || 5);
+          ratingStars.innerHTML = window.renderSatokiaStars(resolved.averageRating, resolved.ratingScale);
         }
       } else {
-        ratingStat.textContent = "Trusted Service";
-        if (ratingSub) ratingSub.textContent = "Feedback Verified Before Listing";
+        ratingStat.textContent = "Authentic Reviews";
+        if (ratingSub) ratingSub.textContent = "Verified Move Feedback";
+      }
+    }
+
+    const heroRatingBadge = document.getElementById("heroRatingBadge");
+    if (heroRatingBadge) {
+      if (resolved.verified && window.renderSatokiaStars) {
+        const revLabel = resolved.totalReviews
+          ? ` (${resolved.totalReviews} verified review${resolved.totalReviews === 1 ? "" : "s"})`
+          : "";
+        heroRatingBadge.innerHTML =
+          `${window.renderSatokiaStars(resolved.averageRating, resolved.ratingScale)}` +
+          `<span><strong>${resolved.averageRating}/${resolved.ratingScale}</strong> Customer Rating${revLabel}</span>`;
+        heroRatingBadge.hidden = false;
+      } else {
+        heroRatingBadge.hidden = true;
       }
     }
 
@@ -416,7 +486,7 @@
       if (countLabel) {
         countLabel.textContent = matched.length
           ? `Showing ${matched.length} verified customer review${matched.length === 1 ? "" : "s"}`
-          : "0 verified reviews published yet for this filter";
+          : "Genuine customer reviews will be listed here as moves are verified";
       }
 
       if (!matched.length) {
