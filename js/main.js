@@ -139,9 +139,34 @@
       }
     });
 
-    // Optional Google Analytics 4 injection only if valid ID is configured
+    // Optional Google Analytics 4 / GTM injection only when valid ID is configured & consent is not denied
+    let consentDenied = false;
+    try {
+      consentDenied = localStorage.getItem("satokia_analytics_consent") === "denied";
+    } catch {
+      consentDenied = false;
+    }
+
     const gaId = (cfg.seo?.googleAnalyticsId || "").trim();
-    if (/^G-[A-Z0-9]{6,}$/i.test(gaId) && !document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+    const gtmId = (cfg.seo?.googleTagManagerId || "").trim();
+
+    window.SatokiaTrack = function (eventName, params) {
+      if (consentDenied) return;
+      const safeParams = params && typeof params === "object" ? { ...params } : {};
+      // Never transmit personal fields
+      delete safeParams.name;
+      delete safeParams.mobile;
+      delete safeParams.phone;
+      delete safeParams.pickup;
+      delete safeParams.drop;
+      if (typeof window.gtag === "function") {
+        window.gtag("event", eventName, safeParams);
+      } else if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({ event: eventName, ...safeParams });
+      }
+    };
+
+    if (!consentDenied && /^G-[A-Z0-9]{6,}$/i.test(gaId) && !document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
       const s = document.createElement("script");
       s.async = true;
       s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
@@ -153,6 +178,27 @@
       window.gtag("js", new Date());
       window.gtag("config", gaId);
     }
+
+    if (!consentDenied && /^GTM-[A-Z0-9]{5,}$/i.test(gtmId) && !document.querySelector('script[src*="googletagmanager.com/gtm.js"]')) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      const g = document.createElement("script");
+      g.async = true;
+      g.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
+      document.head.appendChild(g);
+    }
+
+    // Track non-PII Call and WhatsApp interactions
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest?.("a[href]");
+      if (!link) return;
+      const href = link.getAttribute("href") || "";
+      if (href.startsWith("tel:")) {
+        window.SatokiaTrack?.("call_click", { link_location: link.closest("section,header,footer")?.id || link.className || "page" });
+      } else if (href.includes("wa.me/")) {
+        window.SatokiaTrack?.("whatsapp_click", { link_location: link.closest("section,header,footer")?.id || link.className || "page" });
+      }
+    });
   }
 
   function initRecurringQuotePopup() {
@@ -771,7 +817,7 @@
       ? window.SATOKIA_CONFIG.videos.filter((v) => v && (typeof v === "string" || v.src))
       : [];
 
-    if (!triggers.length) return;
+    if (!modal || !player) return;
 
     function updateMuteButton() {
       const unmuteBtn = document.getElementById("videoUnmuteBtn");
@@ -796,6 +842,7 @@
           btn.classList.toggle("is-active", btn.getAttribute("data-video-src") === src);
         });
       }
+      window.SatokiaTrack?.("video_play", { video_id: (typeof item === "object" && item.id) || "video", video_title: (typeof item === "object" && item.title) || "Video" });
       player.play().catch(() => {});
     }
 
@@ -812,6 +859,13 @@
         videoList[0];
       if (match) openVideoModal(match);
     };
+
+    document.querySelectorAll("[data-video-clip-src]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const src = btn.getAttribute("data-video-clip-src");
+        if (src) window.SatokiaOpenVideo?.(src);
+      });
+    });
 
     function renderPlaylist() {
       if (!playlistEl || videoList.length <= 1) {
@@ -1044,6 +1098,46 @@
     render("All");
   }
 
+  function initBlogHubFilters() {
+    const grid = document.getElementById("blogArticlesGrid");
+    if (!grid) return;
+    const btns = Array.from(document.querySelectorAll("[data-blog-filter]"));
+    const searchInput = document.getElementById("blogSearchInput");
+    const cards = Array.from(grid.querySelectorAll("[data-blog-card]"));
+    const emptyMsg = document.getElementById("blogEmptyState");
+    let activeCat = "All";
+
+    function applyFilter() {
+      const q = (searchInput?.value || "").trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((card) => {
+        const cat = card.getAttribute("data-blog-cat") || "";
+        const txt = (card.textContent || "").toLowerCase();
+        const catOk = activeCat === "All" || cat === activeCat;
+        const qOk = !q || txt.includes(q);
+        const vis = catOk && qOk;
+        card.hidden = !vis;
+        if (vis) shown += 1;
+      });
+      if (emptyMsg) emptyMsg.hidden = shown > 0;
+    }
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btns.forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-pressed", "true");
+        activeCat = btn.getAttribute("data-blog-filter") || "All";
+        applyFilter();
+      });
+    });
+
+    searchInput?.addEventListener("input", applyFilter);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     window.hydrateSatokiaIcons?.();
     initHeaderAndDrawer();
@@ -1051,6 +1145,7 @@
     initRecurringQuotePopup();
     initGalleryCarouselAndLightbox();
     initFullGalleryPage();
+    initBlogHubFilters();
     initTestimonialsCarousel();
     initFaqAccordion();
     initExpandables();

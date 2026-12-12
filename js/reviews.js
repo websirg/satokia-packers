@@ -509,7 +509,7 @@
     }
     let data = { summary: { verified: false, averageRating: null }, categories: [], locations: [], reviews: [] };
     try {
-      const prefix = window.location.pathname.includes("/services/") ? "../" : "./";
+      const prefix = /\/(?:services|blog)\//.test(window.location.pathname) ? "../" : "./";
       const res = await fetch(`${prefix}reviews.json`, { cache: "no-cache" });
       if (res.ok) {
         data = await res.json();

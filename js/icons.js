@@ -537,6 +537,22 @@
       <path d="m9 12 2 2 4-4"/>
     </svg>`,
 
+    "ui-loading": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="8" cy="19" r="2"/>
+      <path d="M5 4h2l3.4 12.6a1 1 0 0 0 1 .4H19"/>
+      <rect x="11" y="6" width="7" height="6" rx="1"/>
+    </svg>`,
+
+    "ui-gallery": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+      <circle cx="9" cy="9" r="2"/>
+      <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+    </svg>`,
+
+    "ui-book": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>
+    </svg>`,
+
     "ui-whatsapp": `<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
       <path d="M16.04 2.67c-7.35 0-13.33 5.98-13.33 13.33 0 2.35.61 4.64 1.78 6.67L2.6 29.5l7.02-1.84a13.3 13.3 0 0 0 6.42 1.66h.01c7.35 0 13.33-5.98 13.33-13.33S23.39 2.67 16.04 2.67zm7.76 18.88c-.33.92-1.92 1.76-2.66 1.87-.68.1-1.54.15-2.49-.16-.58-.19-1.32-.43-2.27-.84-3.99-1.72-6.59-5.73-6.79-6-.2-.26-1.62-2.16-1.62-4.12 0-1.96 1.03-2.92 1.39-3.32.37-.4.8-.5 1.07-.5h.77c.25 0 .58-.09.9.69.33.8 1.13 2.76 1.23 2.96.1.2.17.43.03.7-.13.26-.2.43-.4.66-.2.23-.42.52-.6.7-.2.2-.41.41-.17.81.23.4 1.04 1.71 2.23 2.77 1.53 1.37 2.82 1.79 3.22 1.99.4.2.63.17.87-.1.23-.26 1.01-1.18 1.28-1.58.26-.4.53-.33.9-.2.36.13 2.33 1.1 2.73 1.3.4.2.67.3.77.46.1.17.1.97-.23 1.89z"/>
     </svg>`,

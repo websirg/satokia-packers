@@ -1,123 +1,474 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.satokiacargopackersandmovers.in/about.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://www.satokiacargopackersandmovers.in/services.html</loc>
+    <loc>https://www.satokiacargopackersandmovers.in/blog.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/services/household-shifting.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/services/office-relocation.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/services/car-transportation.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/services/bike-transportation.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/services/packing-and-moving.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/services/loading-and-unloading.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/services/local-shifting.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/services/domestic-relocation.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/services/all-india-transportation.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/services/local-and-domestic.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/defence-govt.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/gallery.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/service-areas.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satokiacargopackersandmovers.in/reviews.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.satokiacargopackersandmovers.in/contact.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/defence-govt.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/gallery.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/op-creta-delivery.webp</image:loc>
+      <image:title>Hyundai Creta SUV Delivery Handover</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/op-ertiga-delivery.webp</image:loc>
+      <image:title>Visakhapatnam Customer Ertiga Handover</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/op-car-carrier.webp</image:loc>
+      <image:title>Double-Deck Car Carrier Loading</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/op-household-load.webp</image:loc>
+      <image:title>Container Packed Home &amp; Two-Wheeler</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/op-hilux-carrier.webp</image:loc>
+      <image:title>Hydraulic Ramp Pickup Carrier</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/op-vizag-loading.webp</image:loc>
+      <image:title>Visakhapatnam Container Household Load</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/op-suv-carrier.webp</image:loc>
+      <image:title>Luxury SUV Two-Level Carrier</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/about.webp</image:loc>
+      <image:title>Sofa &amp; Furniture Stretch Wrapping</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/office.webp</image:loc>
+      <image:title>Office Relocation Packing</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/packing.webp</image:loc>
+      <image:title>Packing Materials Preparation</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.satokiacargopackersandmovers.in/assets/images/poster-naval-loading.webp</video:thumbnail_loc>
+      <video:title>Residential &amp; Quarters Container Loading</video:title>
+      <video:description>Crew carrying wrapped cartons, steel trunks &amp; mattresses into enclosed truck.</video:description>
+      <video:content_loc>https://www.satokiacargopackersandmovers.in/assets/videos/naval-household-loading.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T07:00:00+05:30</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.satokiacargopackersandmovers.in/assets/images/poster-naval-packing.webp</video:thumbnail_loc>
+      <video:title>Full Flat Packing &amp; Lobby Staging</video:title>
+      <video:description>Corrugated furniture, wrapped mattresses, chairs, and defence trunks prepared for loading.</video:description>
+      <video:content_loc>https://www.satokiacargopackersandmovers.in/assets/videos/naval-quarters-packing.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T07:00:00+05:30</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.satokiacargopackersandmovers.in/assets/images/poster-innova-carrier.webp</video:thumbnail_loc>
+      <video:title>Enclosed Car Carrier Loading</video:title>
+      <video:description>Hydraulic ramp loading for family SUVs with careful marshalling.</video:description>
+      <video:content_loc>https://www.satokiacargopackersandmovers.in/assets/videos/innova-carrier.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T07:00:00+05:30</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.satokiacargopackersandmovers.in/assets/images/poster-household-packing.webp</video:thumbnail_loc>
+      <video:title>Multi-Layer Household Packing Walkthrough</video:title>
+      <video:description>Corrugated carton cushioning, refrigerator stretch wrap &amp; defence move labelling.</video:description>
+      <video:content_loc>https://www.satokiacargopackersandmovers.in/assets/videos/household-packing.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T07:00:00+05:30</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.satokiacargopackersandmovers.in/assets/images/poster-sedan-carrier.webp</video:thumbnail_loc>
+      <video:title>Double-Deck Car Carrier Transit</video:title>
+      <video:description>Multi-vehicle carrier bay alignment and safe ramp clearance.</video:description>
+      <video:content_loc>https://www.satokiacargopackersandmovers.in/assets/videos/sedan-carrier.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T07:00:00+05:30</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.satokiacargopackersandmovers.in/assets/images/poster-pickup-ramp.webp</video:thumbnail_loc>
+      <video:title>Heavy SUV &amp; Pickup Carrier Loading</video:title>
+      <video:description>Guided hydraulic ramp climb into weather-shielded container bay.</video:description>
+      <video:content_loc>https://www.satokiacargopackersandmovers.in/assets/videos/pickup-ramp.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T07:00:00+05:30</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.satokiacargopackersandmovers.in/assets/images/poster-ev-carrier.webp</video:thumbnail_loc>
+      <video:title>EV &amp; Highway Carrier Operations</video:title>
+      <video:description>Safe low-clearance hydraulic ramp loading along national highway corridors.</video:description>
+      <video:content_loc>https://www.satokiacargopackersandmovers.in/assets/videos/ev-carrier.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T07:00:00+05:30</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/op-creta-delivery.webp</image:loc>
+      <image:title>Hyundai Creta SUV Delivery Handover</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/op-ertiga-delivery.webp</image:loc>
+      <image:title>Visakhapatnam Customer Ertiga Handover</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/op-car-carrier.webp</image:loc>
+      <image:title>Double-Deck Car Carrier Loading</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/op-household-load.webp</image:loc>
+      <image:title>Container Packed Home &amp; Two-Wheeler</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/op-hilux-carrier.webp</image:loc>
+      <image:title>Hydraulic Ramp Pickup Carrier</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/op-vizag-loading.webp</image:loc>
+      <image:title>Visakhapatnam Container Household Load</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/op-suv-carrier.webp</image:loc>
+      <image:title>Luxury SUV Two-Level Carrier</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/about.webp</image:loc>
+      <image:title>Sofa &amp; Furniture Stretch Wrapping</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/office.webp</image:loc>
+      <image:title>Office Relocation Packing</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/packing.webp</image:loc>
+      <image:title>Packing Materials Preparation</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.satokiacargopackersandmovers.in/assets/images/poster-naval-loading.webp</video:thumbnail_loc>
+      <video:title>Residential &amp; Quarters Container Loading</video:title>
+      <video:description>Crew carrying wrapped cartons, steel trunks &amp; mattresses into enclosed truck.</video:description>
+      <video:content_loc>https://www.satokiacargopackersandmovers.in/assets/videos/naval-household-loading.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T07:00:00+05:30</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.satokiacargopackersandmovers.in/assets/images/poster-naval-packing.webp</video:thumbnail_loc>
+      <video:title>Full Flat Packing &amp; Lobby Staging</video:title>
+      <video:description>Corrugated furniture, wrapped mattresses, chairs, and defence trunks prepared for loading.</video:description>
+      <video:content_loc>https://www.satokiacargopackersandmovers.in/assets/videos/naval-quarters-packing.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T07:00:00+05:30</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.satokiacargopackersandmovers.in/assets/images/poster-innova-carrier.webp</video:thumbnail_loc>
+      <video:title>Enclosed Car Carrier Loading</video:title>
+      <video:description>Hydraulic ramp loading for family SUVs with careful marshalling.</video:description>
+      <video:content_loc>https://www.satokiacargopackersandmovers.in/assets/videos/innova-carrier.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T07:00:00+05:30</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.satokiacargopackersandmovers.in/assets/images/poster-household-packing.webp</video:thumbnail_loc>
+      <video:title>Multi-Layer Household Packing Walkthrough</video:title>
+      <video:description>Corrugated carton cushioning, refrigerator stretch wrap &amp; defence move labelling.</video:description>
+      <video:content_loc>https://www.satokiacargopackersandmovers.in/assets/videos/household-packing.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T07:00:00+05:30</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.satokiacargopackersandmovers.in/assets/images/poster-sedan-carrier.webp</video:thumbnail_loc>
+      <video:title>Double-Deck Car Carrier Transit</video:title>
+      <video:description>Multi-vehicle carrier bay alignment and safe ramp clearance.</video:description>
+      <video:content_loc>https://www.satokiacargopackersandmovers.in/assets/videos/sedan-carrier.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T07:00:00+05:30</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.satokiacargopackersandmovers.in/assets/images/poster-pickup-ramp.webp</video:thumbnail_loc>
+      <video:title>Heavy SUV &amp; Pickup Carrier Loading</video:title>
+      <video:description>Guided hydraulic ramp climb into weather-shielded container bay.</video:description>
+      <video:content_loc>https://www.satokiacargopackersandmovers.in/assets/videos/pickup-ramp.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T07:00:00+05:30</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.satokiacargopackersandmovers.in/assets/images/poster-ev-carrier.webp</video:thumbnail_loc>
+      <video:title>EV &amp; Highway Carrier Operations</video:title>
+      <video:description>Safe low-clearance hydraulic ramp loading along national highway corridors.</video:description>
+      <video:content_loc>https://www.satokiacargopackersandmovers.in/assets/videos/ev-carrier.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T07:00:00+05:30</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://www.satokiacargopackersandmovers.in/privacy-policy.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/reviews.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/service-areas.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/services.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.satokiacargopackersandmovers.in/terms.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/services/all-india-transportation.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/services/bike-transportation.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/services/car-transportation.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/services/domestic-relocation.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/services/household-shifting.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/services/loading-and-unloading.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/services/local-and-domestic.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/services/local-shifting.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/services/office-relocation.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/services/packing-and-moving.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/blog/1bhk-2bhk-shifting-cost-vizag.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/blog/bike-transportation-cost-and-process.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/blog/car-transportation-from-visakhapatnam.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/blog/complete-household-shifting-checklist.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/blog/government-employee-transfer-relocation-guide.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/blog/how-to-choose-reliable-packers-and-movers.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/blog/local-vs-interstate-shifting.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/blog/moving-from-visakhapatnam-to-agra.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/blog/moving-from-visakhapatnam-to-delhi.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/blog/moving-from-visakhapatnam-to-mumbai.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/blog/navy-personnel-household-relocation-guide.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.satokiacargopackersandmovers.in/blog/packers-and-movers-charges-visakhapatnam.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.satokiacargopackersandmovers.in/assets/images/logo.webp</image:loc>
+    </image:image>
   </url>
 </urlset>

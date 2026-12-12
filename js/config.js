@@ -46,6 +46,7 @@ window.SATOKIA_CONFIG = {
     confirmedSiteUrl: "https://www.satokiacargopackersandmovers.in",
     googleSiteVerification: "",
     googleAnalyticsId: "",
+    googleTagManagerId: "",
     googleBusinessProfileUrl: "",
   },
 
@@ -73,6 +74,7 @@ window.SATOKIA_CONFIG = {
     "BSF",
     "Indian Coast Guard",
     "Government Employee",
+    "Corporate Customer",
     "Other",
   ],
 

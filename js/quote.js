@@ -399,12 +399,42 @@
     const itemsPanel = itemBuilder?.querySelector("[data-items-panel]");
     const itemsCountBadge = itemBuilder?.querySelector("[data-items-count]");
     const itemSelect = itemBuilder?.querySelector("[data-item-select]");
+    const itemSearch = itemBuilder?.querySelector("[data-item-search]");
     const customItemWrap = itemBuilder?.querySelector("[data-custom-item-wrap]");
     const customItemInput = itemBuilder?.querySelector("[data-custom-item-input]");
     const itemQtySelect = itemBuilder?.querySelector("[data-item-qty]");
     const addItemBtn = itemBuilder?.querySelector("[data-add-item-btn]");
     const itemChipsWrap = itemBuilder?.querySelector("[data-item-chips]");
     const selectedItemsList = [];
+
+    if (itemSearch && itemSelect) {
+      const baseOptions = Array.from(itemSelect.options).map((o) => ({
+        value: o.value,
+        text: o.textContent || o.value,
+      }));
+      itemSearch.addEventListener("input", () => {
+        const q = itemSearch.value.trim().toLowerCase();
+        const prev = itemSelect.value;
+        itemSelect.innerHTML = "";
+        baseOptions
+          .filter(
+            (opt) =>
+              !q ||
+              opt.value === "" ||
+              opt.value === "Other / Custom Item" ||
+              opt.text.toLowerCase().includes(q)
+          )
+          .forEach((opt) => {
+            const optionEl = document.createElement("option");
+            optionEl.value = opt.value;
+            optionEl.textContent = opt.text;
+            itemSelect.appendChild(optionEl);
+          });
+        if (prev && Array.from(itemSelect.options).some((o) => o.value === prev)) {
+          itemSelect.value = prev;
+        }
+      });
+    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -532,6 +562,10 @@
           selectedItemsList.push({ item, qty });
         }
         itemSelect.value = "";
+        if (itemSearch) {
+          itemSearch.value = "";
+          itemSearch.dispatchEvent(new Event("input"));
+        }
         if (customItemInput) customItemInput.value = "";
         if (customItemWrap) customItemWrap.hidden = true;
         itemQtySelect.value = "1";
@@ -681,6 +715,12 @@
       } catch {
         // Ignore storage restrictions
       }
+
+      window.SatokiaTrack?.("quote_form_submit", {
+        form_source: data.source || "Website Form",
+        customer_category: data.customerCategory || "General Customer",
+        service_selection: data.serviceType || "Relocation Enquiry",
+      });
 
       setTimeout(() => {
         isSubmitting = false;
