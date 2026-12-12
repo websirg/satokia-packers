@@ -3,5 +3,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-# Replace https://YOUR-DOMAIN.com with your confirmed HTTPS production domain and uncomment before publishing
-# Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
+Sitemap: https://www.satokiacargopackersandmovers.in/sitemap.xml

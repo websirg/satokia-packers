@@ -11,13 +11,14 @@
   --color-orange-dark: #C64A00;
   --color-orange-light: #FFF2E7;
   --color-white: #FFFFFF;
-  --color-bg-soft: #F7FAF9;
+  --color-bg-soft: #F0F6F3;
   --color-text: #102822;
   --color-text-muted: #475569;
-  --color-border: #E2E8E5;
+  --color-border: #D9E4DF;
 
   /* Semantic Accents */
-  --color-whatsapp: #25D366;
+  --color-whatsapp: #0E7C55;
+  --color-whatsapp-dark: #0A5E40;
   --color-star: #F59E0B;
   --color-alert-bg: #FFF2E7;
   --color-alert-text: #C64A00;
@@ -27,9 +28,9 @@
   --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Layout & Spacing */
-  --container-max: 1200px;
-  --container-pad: clamp(1rem, 2.5vw, 1.75rem);
-  --section-pad-y: clamp(2rem, 3.4vw, 3rem);
+  --container-max: 1640px;
+  --container-pad: clamp(16px, 2vw, 32px);
+  --section-pad-y: clamp(1.85rem, 3vw, 2.75rem);
 
   /* Radii & Shadows */
   --radius-sm: 8px;

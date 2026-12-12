@@ -243,8 +243,12 @@
     }
 
     function isAnyOverlayVisible() {
+      const playingVideo = Array.from(document.querySelectorAll("video")).some(
+        (v) => !v.paused && !v.ended
+      );
       return Boolean(
-        document.querySelector(".modal.is-open, .mobile-drawer.is-open, .lightbox:not([hidden])")
+        playingVideo ||
+          document.querySelector(".modal.is-open, .mobile-drawer.is-open, .lightbox:not([hidden])")
       );
     }
 
@@ -384,8 +388,67 @@
     }
   }
 
+  function buildUnifiedMediaItems() {
+    const photos = (cfg.gallery || []).map((item, idx) => ({
+      ...item,
+      mediaType: "photo",
+      id: item.id || `photo-${idx}`,
+    }));
+    const videos = (cfg.videos || []).map((v, idx) => ({
+      mediaType: "video",
+      id: v.id || `video-${idx}`,
+      category: v.category || "Operations Video",
+      tag: v.category || "Video Clip",
+      title: v.title || `Operations Video ${idx + 1}`,
+      caption: v.sub || "Satokia Cargo real field operations footage.",
+      src: v.poster || "assets/images/poster-naval-loading.webp",
+      smSrc: v.poster || "assets/images/poster-naval-loading.webp",
+      videoSrc: v.src,
+      alt: `${v.title || "Satokia Cargo operations video"} preview thumbnail`,
+    }));
+    return [...photos, ...videos];
+  }
+
+  function matchesMediaFilter(item, filter) {
+    if (!filter || filter === "All") return true;
+    if (filter === "Photos") return item.mediaType === "photo";
+    if (filter === "Videos") return item.mediaType === "video";
+    return (
+      item.category === filter ||
+      item.tag === filter ||
+      (filter === "Household Shifting" && item.tag === "Loading & Unloading") ||
+      (filter === "Vehicle Transportation" && item.tag === "Car Transportation") ||
+      (filter === "Packing & Moving" &&
+        (item.tag === "Office Shifting" || item.tag === "Packing Materials"))
+    );
+  }
+
+  function attachSwipe(el, onPrev, onNext) {
+    if (!el) return;
+    let startX = 0;
+    el.addEventListener(
+      "touchstart",
+      (e) => {
+        startX = e.changedTouches[0]?.clientX || 0;
+      },
+      { passive: true }
+    );
+    el.addEventListener(
+      "touchend",
+      (e) => {
+        const dx = (e.changedTouches[0]?.clientX || 0) - startX;
+        if (Math.abs(dx) > 40) {
+          if (dx < 0) onNext();
+          else onPrev();
+        }
+      },
+      { passive: true }
+    );
+  }
+
   function initGalleryCarouselAndLightbox() {
     const track = document.getElementById("galleryTrack");
+    const filterWrap = document.getElementById("galleryFilters");
     const prevArrow = document.getElementById("galleryPrevBtn");
     const nextArrow = document.getElementById("galleryNextBtn");
     const lightbox = document.getElementById("galleryLightbox");
@@ -397,7 +460,10 @@
     const lbNext = document.getElementById("lightboxNextBtn");
 
     if (!track) return;
-    const items = cfg.gallery || [];
+    const allItems = buildUnifiedMediaItems();
+    let activeFilter = "All";
+    let filtered = [...allItems];
+    let photoItems = filtered.filter((x) => x.mediaType === "photo");
     let offset = 0;
     let lightboxIdx = 0;
     let lastVisibleCount = -1;
@@ -409,45 +475,69 @@
       return 6;
     }
 
+    function applyGalleryFilter(nextFilter) {
+      activeFilter = nextFilter || "All";
+      filtered = allItems.filter((item) => matchesMediaFilter(item, activeFilter));
+      photoItems = filtered.filter((item) => item.mediaType === "photo");
+      offset = 0;
+      renderTrack(true);
+    }
+
     function renderTrack(force) {
       const visible = getVisibleCount();
       if (!force && visible === lastVisibleCount) return;
       lastVisibleCount = visible;
 
+      const sliceCount = Math.min(visible, filtered.length);
       const cards = [];
-      for (let i = 0; i < Math.min(visible, items.length); i++) {
-        const idx = (offset + i) % items.length;
-        const item = items[idx];
+      for (let i = 0; i < sliceCount; i++) {
+        const idx = (offset + i) % filtered.length;
+        const item = filtered[idx];
         const sm = item.smSrc || item.src;
+        const isVideo = item.mediaType === "video";
+        const badgeHtml = isVideo
+          ? `<span class="gallery-thumb__badge gallery-thumb__badge--video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg> Video</span>`
+          : "";
         cards.push(`
-          <button type="button" class="gallery-thumb" data-gallery-idx="${idx}" aria-label="Preview ${item.title}">
-            <img src="${item.src}" srcset="${sm} 460w, ${item.src} 860w" sizes="(max-width: 639px) 46vw, 210px" alt="${item.alt}" loading="lazy" decoding="async" width="400" height="300" />
+          <button type="button" class="gallery-thumb${isVideo ? " is-video" : ""}" data-gallery-idx="${idx}" aria-label="Preview ${item.title}">
+            <img src="${item.src}" srcset="${sm} 460w, ${item.src} 860w" sizes="(max-width: 639px) 46vw, 230px" alt="${item.alt}" loading="lazy" decoding="async" width="400" height="300" />
+            ${badgeHtml}
           </button>
         `);
       }
       track.innerHTML = cards.join("");
 
       track.querySelectorAll("[data-gallery-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => openLightbox(Number(btn.dataset.galleryIdx)));
+        btn.addEventListener("click", () => {
+          const item = filtered[Number(btn.dataset.galleryIdx)];
+          if (!item) return;
+          if (item.mediaType === "video" && item.videoSrc) {
+            window.SatokiaOpenVideo?.(item.videoSrc);
+            return;
+          }
+          const photoIdx = photoItems.indexOf(item);
+          openLightbox(photoIdx >= 0 ? photoIdx : 0);
+        });
       });
     }
 
     function stepGallery(delta) {
-      offset = (offset + delta + items.length) % items.length;
+      if (!filtered.length) return;
+      offset = (offset + delta + filtered.length) % filtered.length;
       renderTrack(true);
     }
 
     function updateLightbox() {
-      const item = items[lightboxIdx];
+      const item = photoItems[lightboxIdx];
       if (!item || !lbImg) return;
       lbImg.src = item.src;
       lbImg.alt = item.alt;
-      if (lbTitle) lbTitle.textContent = `${item.title} (${lightboxIdx + 1} / ${items.length})`;
-      if (lbCaption) lbCaption.textContent = `${item.category} — ${item.caption}`;
+      if (lbTitle) lbTitle.textContent = `${item.title} (${lightboxIdx + 1} / ${photoItems.length})`;
+      if (lbCaption) lbCaption.textContent = `${item.tag || item.category} — ${item.caption}`;
     }
 
     function openLightbox(idx) {
-      if (!lightbox || !items.length) return;
+      if (!lightbox || !photoItems.length) return;
       lightboxIdx = idx;
       updateLightbox();
       lightbox.hidden = false;
@@ -465,33 +555,48 @@
       syncOverlayBodyState();
     }
 
+    if (filterWrap) {
+      const btns = Array.from(filterWrap.querySelectorAll(".gallery-filter-btn"));
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btns.forEach((b) => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-pressed", "true");
+          applyGalleryFilter(btn.dataset.filter || "All");
+        });
+      });
+    }
+
     prevArrow?.addEventListener("click", () => stepGallery(-1));
     nextArrow?.addEventListener("click", () => stepGallery(1));
 
-    let touchStartX = 0;
-    track.addEventListener(
-      "touchstart",
-      (e) => {
-        touchStartX = e.changedTouches[0]?.clientX || 0;
+    attachSwipe(track, () => stepGallery(-1), () => stepGallery(1));
+    attachSwipe(
+      lightbox,
+      () => {
+        if (!photoItems.length) return;
+        lightboxIdx = (lightboxIdx - 1 + photoItems.length) % photoItems.length;
+        updateLightbox();
       },
-      { passive: true }
-    );
-    track.addEventListener(
-      "touchend",
-      (e) => {
-        const dx = (e.changedTouches[0]?.clientX || 0) - touchStartX;
-        if (Math.abs(dx) > 40) stepGallery(dx < 0 ? 1 : -1);
-      },
-      { passive: true }
+      () => {
+        if (!photoItems.length) return;
+        lightboxIdx = (lightboxIdx + 1) % photoItems.length;
+        updateLightbox();
+      }
     );
 
     lbClose?.addEventListener("click", closeLightbox);
     lbPrev?.addEventListener("click", () => {
-      lightboxIdx = (lightboxIdx - 1 + items.length) % items.length;
+      if (!photoItems.length) return;
+      lightboxIdx = (lightboxIdx - 1 + photoItems.length) % photoItems.length;
       updateLightbox();
     });
     lbNext?.addEventListener("click", () => {
-      lightboxIdx = (lightboxIdx + 1) % items.length;
+      if (!photoItems.length) return;
+      lightboxIdx = (lightboxIdx + 1) % photoItems.length;
       updateLightbox();
     });
     lightbox?.addEventListener("click", (e) => {
@@ -668,12 +773,20 @@
 
     if (!triggers.length) return;
 
+    function updateMuteButton() {
+      const unmuteBtn = document.getElementById("videoUnmuteBtn");
+      if (!unmuteBtn || !player) return;
+      unmuteBtn.setAttribute("aria-pressed", String(!player.muted));
+      unmuteBtn.textContent = player.muted ? "Unmute Audio" : "Mute Audio";
+    }
+
     function loadVideoItem(item) {
       if (!player || !item) return;
       const src = typeof item === "string" ? item : item.src;
-      const poster = typeof item === "object" && item.poster ? item.poster : "assets/images/op-car-carrier.webp";
+      const poster = typeof item === "object" && item.poster ? item.poster : "assets/images/poster-naval-loading.webp";
       if (!src) return;
       player.muted = true;
+      updateMuteButton();
       player.poster = poster;
       player.src = src;
       if (titleEl) titleEl.textContent = (typeof item === "object" && item.title) || "Satokia Cargo Operations Video";
@@ -685,6 +798,20 @@
       }
       player.play().catch(() => {});
     }
+
+    const unmuteBtn = document.getElementById("videoUnmuteBtn");
+    unmuteBtn?.addEventListener("click", () => {
+      if (!player) return;
+      player.muted = !player.muted;
+      updateMuteButton();
+    });
+
+    window.SatokiaOpenVideo = function (targetSrc) {
+      const match =
+        videoList.find((v) => (typeof v === "string" ? v : v.src) === targetSrc) ||
+        videoList[0];
+      if (match) openVideoModal(match);
+    };
 
     function renderPlaylist() {
       if (!playlistEl || videoList.length <= 1) {
@@ -811,38 +938,50 @@
     const lbNext = document.getElementById("lightboxNextBtn");
     if (!grid) return;
 
-    const allItems = cfg.gallery || [];
+    const allItems = buildUnifiedMediaItems();
     let filtered = [...allItems];
+    let photoItems = filtered.filter((x) => x.mediaType === "photo");
     let currentIdx = 0;
 
     function render(category) {
-      filtered =
-        category === "All"
-          ? [...allItems]
-          : allItems.filter((item) => item.category === category);
+      filtered = allItems.filter((item) => matchesMediaFilter(item, category));
+      photoItems = filtered.filter((item) => item.mediaType === "photo");
 
       grid.innerHTML = filtered
         .map((item, idx) => {
           const sm = item.smSrc || item.src;
+          const isVideo = item.mediaType === "video";
+          const actionBtn = isVideo
+            ? `<button type="button" class="btn btn--orange" data-full-video-src="${item.videoSrc}" style="align-self:flex-start; padding:0.5rem 1rem; font-size:0.82rem;">Play Operations Video</button>`
+            : `<button type="button" class="btn btn--green" data-full-gallery-idx="${idx}" style="align-self:flex-start; padding:0.5rem 1rem; font-size:0.82rem;">View Full Photo</button>`;
           return `
           <article class="service-detail-card">
             <div class="service-detail-card__media">
               <img src="${item.src}" srcset="${sm} 460w, ${item.src} 860w" sizes="(max-width: 767px) 92vw, 390px" alt="${item.alt}" loading="lazy" decoding="async" width="800" height="500" />
+              ${isVideo ? '<span class="gallery-thumb__badge gallery-thumb__badge--video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg> Video Clip</span>' : ""}
             </div>
             <div class="service-detail-card__body" style="padding-top:1.1rem;">
-              <span style="font-size:0.74rem; font-weight:700; color:var(--color-orange); text-transform:uppercase; letter-spacing:0.05em;">${item.category}</span>
+              <span style="font-size:0.74rem; font-weight:700; color:var(--color-orange); text-transform:uppercase; letter-spacing:0.05em;">${item.tag || item.category}</span>
               <h3>${item.title}</h3>
               <p>${item.caption}</p>
-              <button type="button" class="btn btn--green" data-full-gallery-idx="${idx}" style="align-self:flex-start; padding:0.5rem 1rem; font-size:0.82rem;">View Photo</button>
+              ${actionBtn}
             </div>
           </article>`;
         })
         .join("");
 
+      grid.querySelectorAll("[data-full-video-src]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          window.SatokiaOpenVideo?.(btn.getAttribute("data-full-video-src"));
+        });
+      });
+
       grid.querySelectorAll("[data-full-gallery-idx]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          if (!lightbox || !filtered.length) return;
-          currentIdx = Number(btn.dataset.fullGalleryIdx);
+          if (!lightbox || !photoItems.length) return;
+          const item = filtered[Number(btn.dataset.fullGalleryIdx)];
+          const pIdx = photoItems.indexOf(item);
+          currentIdx = pIdx >= 0 ? pIdx : 0;
           updateLb();
           lightbox.hidden = false;
           syncOverlayBodyState();
@@ -852,12 +991,12 @@
     }
 
     function updateLb() {
-      const item = filtered[currentIdx];
+      const item = photoItems[currentIdx];
       if (!item || !lbImg) return;
       lbImg.src = item.src;
       lbImg.alt = item.alt;
-      if (lbTitle) lbTitle.textContent = `${item.title} (${currentIdx + 1} / ${filtered.length})`;
-      if (lbCaption) lbCaption.textContent = `${item.category} — ${item.caption}`;
+      if (lbTitle) lbTitle.textContent = `${item.title} (${currentIdx + 1} / ${photoItems.length})`;
+      if (lbCaption) lbCaption.textContent = `${item.tag || item.category} — ${item.caption}`;
     }
 
     filterBtns.forEach((btn) => {
@@ -877,14 +1016,26 @@
       syncOverlayBodyState();
     });
     lbPrev?.addEventListener("click", () => {
-      if (!filtered.length) return;
-      currentIdx = (currentIdx - 1 + filtered.length) % filtered.length;
+      if (!photoItems.length) return;
+      currentIdx = (currentIdx - 1 + photoItems.length) % photoItems.length;
       updateLb();
     });
     lbNext?.addEventListener("click", () => {
-      if (!filtered.length) return;
-      currentIdx = (currentIdx + 1) % filtered.length;
+      if (!photoItems.length) return;
+      currentIdx = (currentIdx + 1) % photoItems.length;
       updateLb();
+    });
+    attachSwipe(
+      lightbox,
+      () => lbPrev?.click(),
+      () => lbNext?.click()
+    );
+    document.addEventListener("keydown", (e) => {
+      if (lightbox && !lightbox.hidden) {
+        if (e.key === "Escape") lbClose?.click();
+        if (e.key === "ArrowLeft") lbPrev?.click();
+        if (e.key === "ArrowRight") lbNext?.click();
+      }
     });
     lightbox?.addEventListener("click", (e) => {
       if (e.target === lightbox) lbClose?.click();

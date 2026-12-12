@@ -504,9 +504,13 @@
   }
 
   async function initAll() {
+    if (!document.querySelector("#testimonialsCarousel, #reviewsPageGrid, #heroRatingBadge, #trustBanner")) {
+      return;
+    }
     let data = { summary: { verified: false, averageRating: null }, categories: [], locations: [], reviews: [] };
     try {
-      const res = await fetch("./reviews.json", { cache: "no-cache" });
+      const prefix = window.location.pathname.includes("/services/") ? "../" : "./";
+      const res = await fetch(`${prefix}reviews.json`, { cache: "no-cache" });
       if (res.ok) {
         data = await res.json();
       }

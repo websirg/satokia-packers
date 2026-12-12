@@ -43,11 +43,22 @@ window.SATOKIA_CONFIG = {
    * Populate only when verified URLs / Search Console / Analytics IDs are confirmed.
    */
   seo: {
-    confirmedSiteUrl: "",
+    confirmedSiteUrl: "https://www.satokiacargopackersandmovers.in",
     googleSiteVerification: "",
     googleAnalyticsId: "",
     googleBusinessProfileUrl: "",
   },
+
+  propertySizeOptions: [
+    "1 RK",
+    "1 BHK",
+    "2 BHK",
+    "3 BHK",
+    "4 BHK+",
+    "Independent House",
+    "Office / Commercial",
+    "Vehicle Only",
+  ],
 
   /**
    * Populate only when verified social media URLs are confirmed.
@@ -125,7 +136,26 @@ window.SATOKIA_CONFIG = {
 
   gallery: [
     {
-      category: "Car Transportation",
+      category: "Vehicle Transportation",
+      tag: "Car Transportation",
+      title: "Hyundai Creta SUV Delivery Handover",
+      caption: "Safe customer car delivery handover following enclosed interstate vehicle transport.",
+      src: "assets/images/op-creta-delivery.webp",
+      smSrc: "assets/images/op-creta-delivery-sm.webp",
+      alt: "Customer receiving transported black Hyundai Creta SUV in covered parking bay",
+    },
+    {
+      category: "Vehicle Transportation",
+      tag: "Car Transportation",
+      title: "Visakhapatnam Customer Ertiga Handover",
+      caption: "Doorstep delivery of transported family MPV in Visakhapatnam by Satokia Cargo team.",
+      src: "assets/images/op-ertiga-delivery.webp",
+      smSrc: "assets/images/op-ertiga-delivery-sm.webp",
+      alt: "Customer standing beside white Maruti Ertiga after safe delivery in Visakhapatnam",
+    },
+    {
+      category: "Vehicle Transportation",
+      tag: "Car Transportation",
       title: "Double-Deck Car Carrier Loading",
       caption: "Hydraulic enclosed carrier container transporting SUVs and passenger EVs safely.",
       src: "assets/images/op-car-carrier.webp",
@@ -134,6 +164,7 @@ window.SATOKIA_CONFIG = {
     },
     {
       category: "Household Shifting",
+      tag: "Household Shifting",
       title: "Container Packed Home & Two-Wheeler",
       caption: "Corrugated furniture wrapping, steel trunk, luggage, and cushioned two-wheeler inside closed container.",
       src: "assets/images/op-household-load.webp",
@@ -141,7 +172,8 @@ window.SATOKIA_CONFIG = {
       alt: "Packed household boxes, wrapped sofa, and scooter secured inside container truck",
     },
     {
-      category: "Car Transportation",
+      category: "Vehicle Transportation",
+      tag: "Car Transportation",
       title: "Hydraulic Ramp Pickup Carrier",
       caption: "Wide hydraulic ramp loading for heavy pickup trucks and family SUVs on highway routes.",
       src: "assets/images/op-hilux-carrier.webp",
@@ -149,7 +181,8 @@ window.SATOKIA_CONFIG = {
       alt: "Pickup truck loaded carefully onto yellow hydraulic car carrier ramp",
     },
     {
-      category: "Loading & Unloading",
+      category: "Household Shifting",
+      tag: "Loading & Unloading",
       title: "Visakhapatnam Container Household Load",
       caption: "Systematic container stacking for wrapped mattresses, labelled cartons, bicycles, and home plants.",
       src: "assets/images/op-vizag-loading.webp",
@@ -157,7 +190,8 @@ window.SATOKIA_CONFIG = {
       alt: "Relocation crew loading household cartons, plants, and bicycle in Visakhapatnam",
     },
     {
-      category: "Car Transportation",
+      category: "Vehicle Transportation",
+      tag: "Car Transportation",
       title: "Luxury SUV Two-Level Carrier",
       caption: "Multi-tier carrier loading for SUVs with careful wheel strapping and enclosed transit.",
       src: "assets/images/op-suv-carrier.webp",
@@ -165,7 +199,8 @@ window.SATOKIA_CONFIG = {
       alt: "Luxury SUVs secured inside two-level enclosed car carrier truck",
     },
     {
-      category: "Household Shifting",
+      category: "Packing & Moving",
+      tag: "Household Shifting",
       title: "Sofa & Furniture Stretch Wrapping",
       caption: "Multi-layer wrapping and protective cushioning for residential furniture and appliances.",
       src: "assets/images/about.webp",
@@ -173,7 +208,8 @@ window.SATOKIA_CONFIG = {
       alt: "Household furniture packing and sofa stretch wrapping",
     },
     {
-      category: "Office Shifting",
+      category: "Packing & Moving",
+      tag: "Office Shifting",
       title: "Office Relocation Packing",
       caption: "Anti-static foam cushioning and labelled crates for monitors and office furniture.",
       src: "assets/images/office.webp",
@@ -181,7 +217,8 @@ window.SATOKIA_CONFIG = {
       alt: "Relocation crew packing computer monitors and office chairs",
     },
     {
-      category: "Packing Materials",
+      category: "Packing & Moving",
+      tag: "Packing Materials",
       title: "Packing Materials Preparation",
       caption: "Sturdy sealed corrugated boxes, bubble rolls, and edge protectors ready for dispatch.",
       src: "assets/images/packing.webp",
@@ -192,44 +229,67 @@ window.SATOKIA_CONFIG = {
 
   videos: [
     {
+      id: "naval-household-loading",
+      category: "Household Shifting",
+      title: "Residential & Quarters Container Loading",
+      label: "Watch Operations Videos (7 Clips)",
+      sub: "Crew carrying wrapped cartons, steel trunks & mattresses into enclosed truck.",
+      src: "assets/videos/naval-household-loading.mp4",
+      poster: "assets/images/poster-naval-loading.webp",
+    },
+    {
+      id: "naval-quarters-packing",
+      category: "Packing & Moving",
+      title: "Full Flat Packing & Lobby Staging",
+      label: "Wrapped Furniture & Cartons",
+      sub: "Corrugated furniture, wrapped mattresses, chairs, and defence trunks prepared for loading.",
+      src: "assets/videos/naval-quarters-packing.mp4",
+      poster: "assets/images/poster-naval-packing.webp",
+    },
+    {
       id: "innova-carrier",
+      category: "Vehicle Transportation",
       title: "Enclosed Car Carrier Loading",
-      label: "Watch Car Carrier Operations (5 Clips)",
+      label: "SUV Carrier Ramp Loading",
       sub: "Hydraulic ramp loading for family SUVs with careful marshalling.",
       src: "assets/videos/innova-carrier.mp4",
-      poster: "assets/images/op-car-carrier.webp",
+      poster: "assets/images/poster-innova-carrier.webp",
     },
     {
       id: "household-packing",
+      category: "Packing & Moving",
       title: "Multi-Layer Household Packing Walkthrough",
       label: "Home & Appliance Packing",
       sub: "Corrugated carton cushioning, refrigerator stretch wrap & defence move labelling.",
       src: "assets/videos/household-packing.mp4",
-      poster: "assets/images/op-household-load.webp",
+      poster: "assets/images/poster-household-packing.webp",
     },
     {
       id: "sedan-carrier",
+      category: "Vehicle Transportation",
       title: "Double-Deck Car Carrier Transit",
       label: "Sedan Carrier Loading",
       sub: "Multi-vehicle carrier bay alignment and safe ramp clearance.",
       src: "assets/videos/sedan-carrier.mp4",
-      poster: "assets/images/op-suv-carrier.webp",
+      poster: "assets/images/poster-sedan-carrier.webp",
     },
     {
       id: "pickup-ramp",
+      category: "Vehicle Transportation",
       title: "Heavy SUV & Pickup Carrier Loading",
       label: "Pickup Ramp Loading",
       sub: "Guided hydraulic ramp climb into weather-shielded container bay.",
       src: "assets/videos/pickup-ramp.mp4",
-      poster: "assets/images/op-hilux-carrier.webp",
+      poster: "assets/images/poster-pickup-ramp.webp",
     },
     {
       id: "ev-carrier",
+      category: "Vehicle Transportation",
       title: "EV & Highway Carrier Operations",
       label: "EV Carrier Loading",
       sub: "Safe low-clearance hydraulic ramp loading along national highway corridors.",
       src: "assets/videos/ev-carrier.mp4",
-      poster: "assets/images/op-vizag-loading.webp",
+      poster: "assets/images/poster-ev-carrier.webp",
     },
   ],
 

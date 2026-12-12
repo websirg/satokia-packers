@@ -35,6 +35,9 @@
       `Drop Location: ${data.drop || "-"}`,
       `Shifting Date: ${data.shiftingDate || "Flexible / To be discussed"}`,
     ];
+    if (data.propertySize) {
+      lines.push(`Property Size: ${data.propertySize}`);
+    }
     if (data.selectedItems) {
       lines.push(`Household Items & Qty: ${data.selectedItems}`);
     }
@@ -305,6 +308,60 @@
       syncMultiServiceUI();
     }
 
+    // Sunrise-style Selectable Multi-Service Chip Cards
+    const svcCardsWrap = form.querySelector("[data-service-cards]");
+    const svcCards = svcCardsWrap ? Array.from(svcCardsWrap.querySelectorAll("[data-service-card]")) : [];
+    const svcCardsHidden = svcCardsWrap?.querySelector('input[name="serviceType"]');
+
+    function syncServiceCardsUI() {
+      if (!svcCardsWrap) return;
+      const active = svcCards
+        .filter((btn) => btn.classList.contains("is-selected"))
+        .map((btn) => btn.getAttribute("data-service-card") || "");
+      if (svcCardsHidden) svcCardsHidden.value = active.join(", ");
+      svcCards.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.classList.contains("is-selected")));
+      });
+      if (active.length) {
+        const err = form.querySelector('[data-error-for="serviceType"]');
+        if (err) err.textContent = "";
+      }
+    }
+
+    if (svcCardsWrap && svcCards.length) {
+      svcCards.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const isOn = btn.classList.contains("is-selected");
+          const activeCount = svcCards.filter((b) => b.classList.contains("is-selected")).length;
+          if (isOn && activeCount <= 1) return;
+          btn.classList.toggle("is-selected");
+          syncServiceCardsUI();
+        });
+      });
+      syncServiceCardsUI();
+    }
+
+    // Collapsible Additional Moving Details section (Hero Form)
+    const extraWrap = form.querySelector("[data-extra-details]");
+    const extraToggle = extraWrap?.querySelector("[data-extra-details-toggle]");
+    const extraPanel = extraWrap?.querySelector("[data-extra-details-panel]");
+    const extraClose = extraWrap?.querySelector("[data-extra-details-close]");
+
+    function setExtraDetailsOpen(open) {
+      if (!extraWrap || !extraToggle || !extraPanel) return;
+      extraPanel.hidden = !open;
+      extraToggle.setAttribute("aria-expanded", String(open));
+      extraWrap.classList.toggle("is-expanded", open);
+    }
+
+    if (extraWrap && extraToggle && extraPanel) {
+      extraToggle.addEventListener("click", () => setExtraDetailsOpen(extraPanel.hidden));
+      extraClose?.addEventListener("click", () => {
+        setExtraDetailsOpen(false);
+        extraToggle.focus();
+      });
+    }
+
     // Expose helper for quick-service clicks to select/toggle service cleanly
     const serviceAliases = {
       "Household Shifting": "Home Shifting",
@@ -313,7 +370,16 @@
 
     form._setSelectedService = function (svcName) {
       const normalized = serviceAliases[svcName] || svcName;
-      if (multiSvcWrap) {
+      if (svcCardsWrap && svcCards.length) {
+        const matchBtn = svcCards.find((b) => {
+          const v = b.getAttribute("data-service-card") || "";
+          return v === svcName || v === normalized;
+        });
+        if (matchBtn) {
+          matchBtn.classList.add("is-selected");
+          syncServiceCardsUI();
+        }
+      } else if (multiSvcWrap) {
         const match = multiSvcCheckboxes.find(
           (cb) => cb.value === svcName || cb.value === normalized
         );
@@ -426,6 +492,26 @@
     }
 
     if (itemBuilder && itemSelect && itemQtySelect && addItemBtn) {
+      const qtyMinusBtn = itemBuilder.querySelector("[data-qty-minus]");
+      const qtyPlusBtn = itemBuilder.querySelector("[data-qty-plus]");
+
+      function adjustPendingQty(delta) {
+        if (!itemQtySelect) return;
+        const curr = parseInt(itemQtySelect.value, 10) || 1;
+        const next = Math.max(1, Math.min(99, curr + delta));
+        if (itemQtySelect.tagName === "SELECT") {
+          const matchOpt = Array.from(itemQtySelect.options).find((o) => parseInt(o.value, 10) === next);
+          if (matchOpt) itemQtySelect.value = matchOpt.value;
+          else if (delta > 0) itemQtySelect.value = itemQtySelect.options[itemQtySelect.options.length - 1].value;
+          else itemQtySelect.value = "1";
+        } else {
+          itemQtySelect.value = String(next);
+        }
+      }
+
+      qtyMinusBtn?.addEventListener("click", () => adjustPendingQty(-1));
+      qtyPlusBtn?.addEventListener("click", () => adjustPendingQty(1));
+
       itemSelect.addEventListener("change", toggleCustomItemVisibility);
 
       addItemBtn.addEventListener("click", () => {
@@ -527,6 +613,7 @@
         pickup: (form.elements.pickup?.value || "").trim(),
         drop: (form.elements.drop?.value || "").trim(),
         shiftingDate: (form.elements.shiftingDate?.value || "").trim(),
+        propertySize: (form.elements.propertySize?.value || "").trim(),
         selectedItems: formattedItems,
         requirements: (form.elements.requirements?.value || "").trim(),
         source: form.dataset.formSource || document.title,

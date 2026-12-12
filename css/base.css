@@ -103,14 +103,20 @@ h4 {
 
 .container {
   width: 100%;
-  max-width: var(--container-max);
+  max-width: min(1640px, calc(100% - 32px));
   margin-inline: auto;
-  padding-inline: var(--container-pad);
+  padding-inline: 0;
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: min(1640px, calc(100% - 56px));
+  }
 }
 
 @media (min-width: 1280px) {
   .container {
-    max-width: min(1180px, calc(100% - 152px));
+    max-width: min(1640px, calc(100% - 64px));
   }
 }
 
@@ -184,6 +190,17 @@ h4 {
 
 .btn--green:hover {
   background-color: var(--color-green-mid);
+  transform: translateY(-1px);
+}
+
+.btn--whatsapp {
+  background: linear-gradient(90deg, var(--color-whatsapp-dark) 0%, var(--color-whatsapp) 100%);
+  color: var(--color-white);
+  box-shadow: 0 8px 18px rgba(14, 124, 85, 0.25);
+}
+
+.btn--whatsapp:hover {
+  background: var(--color-whatsapp-dark);
   transform: translateY(-1px);
 }
 
