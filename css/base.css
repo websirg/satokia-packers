@@ -125,6 +125,10 @@ h4 {
   position: relative;
 }
 
+section[id] {
+  scroll-margin-top: 86px;
+}
+
 .section--white {
   background-color: var(--color-white);
 }
@@ -214,6 +218,32 @@ h4 {
 .btn--white-outline:hover {
   border-color: var(--color-orange);
   color: var(--color-orange);
+}
+
+.btn--hero-call {
+  background-color: var(--color-white);
+  color: var(--color-green);
+  border-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--hero-call:hover {
+  background-color: var(--color-orange-light);
+  border-color: var(--color-orange);
+  color: var(--color-orange-dark);
+  transform: translateY(-1px);
+}
+
+.btn--hero-ghost {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.btn--hero-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  border-color: var(--color-white);
+  transform: translateY(-1px);
 }
 
 .btn--white-outline[aria-disabled="true"] {

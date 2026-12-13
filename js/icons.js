@@ -282,6 +282,32 @@
       <path d="M16 31.5L32 18L48 31.5" stroke="#FF8736" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
 
+    /* Pet Relocation — ventilated travel carrier crate with paw badge */
+    pet: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ptT-__UID__" x1="10" y1="14" x2="54" y2="34" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#096B59"/><stop offset="100%" stop-color="#002C25"/>
+        </linearGradient>
+        <linearGradient id="ptP-__UID__" x1="34" y1="30" x2="58" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FF8938"/><stop offset="100%" stop-color="#C64A00"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="30" cy="56" rx="24" ry="3" fill="#003D32" fill-opacity="0.14"/>
+      <path d="M23 15.5V12.5C23 10.8 24.4 9.5 26.2 9.5H35.8C37.6 9.5 39 10.8 39 12.5V15.5" stroke="#002C25" stroke-width="3" stroke-linecap="round"/>
+      <path d="M9.5 32.5L13.5 18.5C14.2 16.5 16 15.5 18.2 15.5H43.8C46 15.5 47.8 16.5 48.5 18.5L52.5 32.5H9.5Z" fill="url(#ptT-__UID__)" stroke="#002C25" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M9.5 32.5H52.5L49 49.5C48.5 51.5 46.8 52.8 44.6 52.8H17.4C15.2 52.8 13.5 51.5 13 49.5L9.5 32.5Z" fill="#EDF4F2" stroke="#002C25" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect x="8" y="30" width="46" height="4.5" rx="2.2" fill="#E65C00" stroke="#002C25" stroke-width="1.6"/>
+      <rect x="17" y="21.5" width="4" height="5.5" rx="1.2" fill="#FFFFFF" fill-opacity="0.88"/>
+      <rect x="23.5" y="21.5" width="4" height="5.5" rx="1.2" fill="#FFFFFF" fill-opacity="0.88"/>
+      <rect x="18.5" y="37" width="16" height="12.5" rx="2.2" fill="#FFF2E7" stroke="#003D32" stroke-width="1.9"/>
+      <path d="M23.8 37V49.5M29.2 37V49.5M18.5 43.2H34.5" stroke="#075447" stroke-width="1.6"/>
+      <circle cx="46" cy="43.5" r="12" fill="url(#ptP-__UID__)" stroke="#FFFFFF" stroke-width="2.2"/>
+      <circle cx="41.4" cy="39.5" r="1.8" fill="#FFFFFF"/>
+      <circle cx="46" cy="37.4" r="1.9" fill="#FFFFFF"/>
+      <circle cx="50.6" cy="39.5" r="1.8" fill="#FFFFFF"/>
+      <path d="M41.5 46.2C41.5 43.8 43.6 42.3 46 42.3C48.4 42.3 50.5 43.8 50.5 46.2C50.5 47.9 49.2 49 47.6 48.7C46.5 48.5 45.5 48.5 44.4 48.7C42.8 49 41.5 47.9 41.5 46.2Z" fill="#FFFFFF"/>
+    </svg>`,
+
     materials: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <rect x="10" y="25" width="22" height="27" rx="3" fill="#FFF2E7" stroke="#003D32" stroke-width="2.4"/>
       <rect x="30" y="13" width="23" height="39" rx="3" fill="#EDF4F2" stroke="#003D32" stroke-width="2.4"/>
@@ -453,13 +479,21 @@
     </svg>`,
 
     "ui-bike": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="5.5" cy="17" r="3"/>
-      <circle cx="18.5" cy="17" r="3"/>
-      <path d="M5.5 14a4.2 4.2 0 0 1 3.7 2.2H14l2.2-4.2"/>
-      <path d="M8.5 11.5h4.2l1.8 2.5"/>
-      <path d="M13 8.5c1.5 0 2.8.8 3.5 2l2 6.5"/>
-      <path d="M15.5 6.5H18l1 2.2"/>
-      <path d="M4.5 10.5h3.2l1 1"/>
+      <circle cx="5.5" cy="17" r="3.2"/>
+      <circle cx="18.5" cy="17" r="3.2"/>
+      <path d="M14.5 6.5h2.5l1.5 10.5"/>
+      <path d="M13 6.5h2"/>
+      <path d="M4.5 12h4.2l2.6-2.5h4.2l-1.5 4.5H9.5l-4 3"/>
+      <path d="M10.5 14v3h3.2"/>
+      <path d="M3.5 16.5h4.5"/>
+    </svg>`,
+
+    "ui-pet": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="4" r="2"/>
+      <circle cx="18" cy="8" r="2"/>
+      <circle cx="20" cy="16" r="2"/>
+      <circle cx="5" cy="8" r="2"/>
+      <path d="M9 11a4 4 0 0 1 6.6-.4l2.2 3.1a3 3 0 0 1-2.5 4.7c-1 0-1.9-.3-2.9-.3s-1.9.3-2.9.3a3 3 0 0 1-2.4-4.8Z"/>
     </svg>`,
 
     "ui-package": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

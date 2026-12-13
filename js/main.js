@@ -246,7 +246,10 @@
         "pickup",
         "drop",
         "shiftingDate",
+        "propertySize",
         "requirements",
+        "petType",
+        "petCrate",
       ];
       fields.forEach((field) => {
         if (popupForm.elements[field]) {
@@ -274,6 +277,10 @@
           popupForm.elements[field].value = val;
         }
       });
+      const petQuick = popupForm.querySelector("[data-popup-pet-quick]");
+      if (petQuick) {
+        petQuick.hidden = !/pet/i.test(String(popupForm.elements.serviceType?.value || ""));
+      }
     }
 
     popupForm.addEventListener("input", saveDraft);
@@ -338,6 +345,10 @@
       const catSelect = popupForm.elements.customerCategory;
       if (preselectService && svcSelect) svcSelect.value = preselectService;
       if (preselectCategory && catSelect) catSelect.value = preselectCategory;
+      const petQuick = popupForm.querySelector("[data-popup-pet-quick]");
+      if (petQuick && svcSelect) {
+        petQuick.hidden = !/pet/i.test(String(svcSelect.value || ""));
+      }
 
       popupModal.classList.add("is-open");
       popupModal.setAttribute("aria-hidden", "false");
@@ -360,9 +371,103 @@
       }
     }
 
+    function scrollToQuoteTarget(targetEl, preselectService, preselectCategory) {
+      if (!targetEl) return;
+      const targetForm =
+        targetEl.querySelector("[data-quote-form]") ||
+        document.getElementById("mainQuoteForm") ||
+        document.getElementById("servicePageQuoteForm");
+
+      if (targetForm) {
+        if (preselectService && typeof targetForm._setSelectedService === "function") {
+          targetForm._setSelectedService(preselectService, { exclusive: true });
+        }
+        if (preselectCategory && targetForm.elements.customerCategory) {
+          targetForm.elements.customerCategory.value = preselectCategory;
+        }
+      }
+
+      const headerH = document.getElementById("siteHeader")?.offsetHeight || 76;
+      const topY = targetEl.getBoundingClientRect().top + window.scrollY - headerH - 14;
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({
+        top: Math.max(0, topY),
+        behavior: prefersReduced ? "auto" : "smooth",
+      });
+
+      const focusTarget =
+        (targetForm && targetForm.querySelector('input[name="name"]:not([disabled])')) || targetEl;
+      if (focusTarget && typeof focusTarget.focus === "function") {
+        setTimeout(() => {
+          try {
+            focusTarget.focus({ preventScroll: true });
+          } catch {
+            // Focus optional on scroll
+          }
+        }, prefersReduced ? 20 : 420);
+      }
+    }
+
+    document.querySelectorAll("[data-scroll-quote]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const targetId = btn.dataset.scrollTarget || "quote-section";
+        const targetEl =
+          document.getElementById(targetId) || document.getElementById("quote-section");
+        if (!targetEl) {
+          e.preventDefault();
+          openQuotePopup(btn.dataset.service || "", btn.dataset.category || "", btn);
+          return;
+        }
+        e.preventDefault();
+        window.SatokiaTrack?.("quote_cta_click", {
+          cta_location: btn.closest("section")?.id || "page",
+          target_service: btn.dataset.service || "General",
+        });
+        scrollToQuoteTarget(targetEl, btn.dataset.service || "", btn.dataset.category || "");
+      });
+    });
+
+    document.querySelectorAll("[data-continue-detailed-quote]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        saveDraft();
+        const fullDraft = { ...popupDraft };
+        if (!fullDraft.serviceType) fullDraft.serviceType = "Pet Relocation";
+        const localMainTarget =
+          document.getElementById("quote-section") ||
+          document.querySelector('[data-pet-section]')?.closest("section, .content-card");
+
+        if (localMainTarget) {
+          const targetForm =
+            localMainTarget.querySelector("[data-quote-form]") ||
+            document.getElementById("mainQuoteForm");
+          if (targetForm && typeof targetForm._applyDraftData === "function") {
+            targetForm._applyDraftData(fullDraft);
+          }
+          popupModal.classList.remove("is-open");
+          popupModal.setAttribute("aria-hidden", "true");
+          syncOverlayBodyState();
+          triggerElBeforeOpen = null;
+          scrollToQuoteTarget(localMainTarget, fullDraft.serviceType, fullDraft.customerCategory);
+          return;
+        }
+
+        try {
+          sessionStorage.setItem("satokia_pending_detailed_quote", JSON.stringify(fullDraft));
+        } catch {
+          // Ignore storage restrictions
+        }
+        const inSubdir = /\/(services|blog)\//.test(window.location.pathname);
+        window.location.href = `${inSubdir ? "../" : ""}index.html#quote-section`;
+      });
+    });
+
     document.querySelectorAll("[data-open-quote]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
+        window.SatokiaTrack?.("quote_cta_click", {
+          cta_location: btn.closest("section,nav,div")?.id || "popup_trigger",
+          target_service: btn.dataset.service || "General",
+        });
         openQuotePopup(btn.dataset.service || "", btn.dataset.category || "", btn);
       });
     });
@@ -411,7 +516,7 @@
       }
     });
 
-    const heroQuoteForm = document.getElementById("heroQuoteForm");
+    const mainQuoteForm = document.getElementById("mainQuoteForm");
     document.querySelectorAll("[data-select-service]").forEach((el) => {
       el.addEventListener("click", () => {
         const svc = el.dataset.selectService;
@@ -419,11 +524,8 @@
         document.querySelectorAll(".quick-service-item").forEach((item) => {
           item.classList.toggle("is-selected", item.dataset.selectService === svc);
         });
-        if (heroQuoteForm && typeof heroQuoteForm._setSelectedService === "function") {
-          heroQuoteForm._setSelectedService(svc);
-        } else {
-          const heroSvcSelect = document.querySelector('#heroQuoteForm select[name="serviceType"]');
-          if (heroSvcSelect) heroSvcSelect.value = svc;
+        if (mainQuoteForm && typeof mainQuoteForm._setSelectedService === "function") {
+          mainQuoteForm._setSelectedService(svc, { exclusive: true });
         }
       });
     });
@@ -766,8 +868,8 @@
 
     if (!fabWrap) return;
 
-    // Avoid synchronous getBoundingClientRect() during scroll/clicks using IntersectionObserver on .quote-card
-    const heroQuoteCard = document.querySelector(".hero .quote-card");
+    // Avoid synchronous getBoundingClientRect() during scroll/clicks using IntersectionObserver on primary quote section
+    const mainQuoteSection = document.getElementById("quote-section");
     let heroCardInView = false;
 
     function updateNarrowViewportTuck() {
@@ -775,15 +877,15 @@
       fabWrap.classList.toggle("is-tucked", shouldTuck);
     }
 
-    if (heroQuoteCard && "IntersectionObserver" in window) {
+    if (mainQuoteSection && "IntersectionObserver" in window) {
       const quoteObs = new IntersectionObserver(
         (entries) => {
           heroCardInView = Boolean(entries[0]?.isIntersecting);
           updateNarrowViewportTuck();
         },
-        { threshold: 0.3 }
+        { threshold: 0.25 }
       );
-      quoteObs.observe(heroQuoteCard);
+      quoteObs.observe(mainQuoteSection);
     }
 
     window.addEventListener("resize", updateNarrowViewportTuck, { passive: true });
@@ -843,6 +945,9 @@
         });
       }
       window.SatokiaTrack?.("video_play", { video_id: (typeof item === "object" && item.id) || "video", video_title: (typeof item === "object" && item.title) || "Video" });
+      if (typeof item === "object" && item.isPromotional) {
+        window.SatokiaTrack?.("promotional_video_play", { video_id: item.id || "promo" });
+      }
       player.play().catch(() => {});
     }
 

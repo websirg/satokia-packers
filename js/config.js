@@ -85,6 +85,7 @@ window.SATOKIA_CONFIG = {
     "Bike Transportation",
     "Packing & Moving",
     "Loading & Unloading",
+    "Pet Relocation",
     "Local Shifting",
     "Domestic Relocation",
     "All India Transportation",

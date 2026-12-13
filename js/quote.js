@@ -21,7 +21,74 @@
     return /^[6-9]\d{9}$/.test(normalizeIndianMobile(raw));
   }
 
+  const HOUSEHOLD_RELEVANT_SERVICES = new Set([
+    "Household Shifting",
+    "Home Shifting",
+    "Office Relocation",
+    "Packing and Moving",
+    "Packing & Moving",
+    "Loading and Unloading",
+    "Loading & Unloading",
+    "Local Shifting",
+    "Domestic Relocation",
+    "All India Transportation",
+    "Other Requirements",
+  ]);
+
+  function isPetServiceName(svc) {
+    return /pet/i.test(String(svc || ""));
+  }
+
   function buildWhatsAppMessage(data) {
+    const selectedList = String(data.serviceType || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const isPetMove = selectedList.some(isPetServiceName);
+
+    if (isPetMove) {
+      const lines = [
+        "Hello Satokia Cargo Packers & Movers,",
+        "I would like to request a free relocation quotation.",
+        "",
+        `Customer Name: ${data.name || "-"}`,
+        `Mobile Number: ${data.mobile || "-"}`,
+        `Customer Category: ${data.customerCategory || "General Customer"}`,
+        `Selected Services: ${data.serviceType || "Pet Relocation"}`,
+        `Pickup Location: ${data.pickup || "-"}`,
+        `Drop Location: ${data.drop || "-"}`,
+        `Expected Moving Date: ${data.shiftingDate || "Flexible / To be discussed"}`,
+      ];
+      if (data.propertySize) {
+        lines.push(`Property Size: ${data.propertySize}`);
+      }
+      if (data.selectedItems) {
+        lines.push(`Household Items & Qty: ${data.selectedItems}`);
+      }
+      lines.push(
+        "",
+        "Pet Details:",
+        `Pet Type: ${data.petType || "Not specified"}`,
+        `Breed: ${data.petBreed || "Not specified"}`,
+        `Number of Pets: ${data.petCount || "1"}`,
+        `Age: ${data.petAge || "Not specified"}`,
+        `Approximate Weight: ${data.petWeight || "Not specified"}`,
+        `Travel Crate Available: ${data.petCrate || "Not Sure"}`,
+        `Special Requirements: ${data.petCareNotes || "None"}`
+      );
+      if (data.extraPetsDetails) {
+        lines.push(`Additional Pets Details: ${data.extraPetsDetails}`);
+      }
+      lines.push(
+        "",
+        `Additional Requirements: ${data.requirements || "None"}`,
+        `Enquiry Source: ${data.source || document.title || "Website Enquiry"}`,
+        "",
+        "Please share the available transportation arrangements and quotation."
+      );
+      return lines.join("\n");
+    }
+
     const lines = [
       "*NEW WEBSITE ENQUIRY*",
       "",
@@ -228,13 +295,27 @@
     if (!form) return;
 
     let isSubmitting = false;
+    let formStartTracked = false;
+    let manualServiceToggled = false;
     const defaultService = form.dataset.defaultService || "";
     const defaultCategory = form.dataset.defaultCategory || "";
     const requireDate = form.dataset.requireDate === "true";
+    const formSource = form.dataset.formSource || document.title || "Website Form";
 
     const serviceSelect = form.querySelector('select[name="serviceType"]');
     const categorySelect = form.querySelector('select[name="customerCategory"]');
     const dateInput = form.querySelector('input[name="shiftingDate"]');
+
+    form.addEventListener(
+      "focusin",
+      () => {
+        if (!formStartTracked) {
+          formStartTracked = true;
+          window.SatokiaTrack?.("quote_form_start", { form_source: formSource });
+        }
+      },
+      { passive: true }
+    );
 
     // Multi-Service Selector Controller (Hero Main Enquiry Form)
     const multiSvcWrap = form.querySelector("[data-multi-service]");
@@ -308,12 +389,67 @@
       syncMultiServiceUI();
     }
 
-    // Sunrise-style Selectable Multi-Service Chip Cards
+    // Sunrise-style Selectable Multi-Service Chip Cards + Conditional Sections (Pet & Household)
     const svcCardsWrap = form.querySelector("[data-service-cards]");
     const svcCards = svcCardsWrap ? Array.from(svcCardsWrap.querySelectorAll("[data-service-card]")) : [];
     const svcCardsHidden = svcCardsWrap?.querySelector('input[name="serviceType"]');
 
-    function syncServiceCardsUI() {
+    const petSection = form.querySelector("[data-pet-section]");
+    const popupPetQuick = form.querySelector("[data-popup-pet-quick]");
+    const householdOnlyNodes = Array.from(form.querySelectorAll("[data-household-only]"));
+    const petCountEl = form.querySelector('select[name="petCount"]');
+    const extraPetsWrap = form.querySelector("[data-extra-pets-wrap]");
+    let wasPetActive = false;
+
+    function getSelectedServicesArray() {
+      if (svcCardsWrap && svcCards.length) {
+        return svcCards
+          .filter((btn) => btn.classList.contains("is-selected"))
+          .map((btn) => btn.getAttribute("data-service-card") || "")
+          .filter(Boolean);
+      }
+      if (multiSvcWrap) {
+        return multiSvcCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+      }
+      if (serviceSelect && serviceSelect.value) {
+        return [serviceSelect.value];
+      }
+      return [];
+    }
+
+    function syncExtraPetsRow() {
+      if (!extraPetsWrap || !petCountEl) return;
+      const val = String(petCountEl.value || "1");
+      const multi = val === "4+" || (parseInt(val, 10) || 1) > 1;
+      extraPetsWrap.hidden = !multi;
+    }
+
+    function syncConditionalSections(emitAnalytics) {
+      const selected = getSelectedServicesArray();
+      const hasPet = selected.some(isPetServiceName);
+      const hasHouseholdService =
+        selected.length === 0 || selected.some((s) => HOUSEHOLD_RELEVANT_SERVICES.has(s));
+
+      if (petSection) {
+        petSection.hidden = !hasPet;
+      }
+      if (popupPetQuick) {
+        popupPetQuick.hidden = !hasPet;
+      }
+      householdOnlyNodes.forEach((node) => {
+        node.hidden = !hasHouseholdService;
+      });
+      syncExtraPetsRow();
+
+      if (emitAnalytics && hasPet && !wasPetActive) {
+        window.SatokiaTrack?.("pet_relocation_select", { source: formSource });
+      }
+      wasPetActive = hasPet;
+    }
+
+    petCountEl?.addEventListener("change", syncExtraPetsRow);
+
+    function syncServiceCardsUI(emitAnalytics) {
       if (!svcCardsWrap) return;
       const active = svcCards
         .filter((btn) => btn.classList.contains("is-selected"))
@@ -326,6 +462,7 @@
         const err = form.querySelector('[data-error-for="serviceType"]');
         if (err) err.textContent = "";
       }
+      syncConditionalSections(Boolean(emitAnalytics));
     }
 
     if (svcCardsWrap && svcCards.length) {
@@ -334,14 +471,31 @@
           const isOn = btn.classList.contains("is-selected");
           const activeCount = svcCards.filter((b) => b.classList.contains("is-selected")).length;
           if (isOn && activeCount <= 1) return;
+          manualServiceToggled = true;
           btn.classList.toggle("is-selected");
-          syncServiceCardsUI();
+          syncServiceCardsUI(true);
+          window.SatokiaTrack?.("service_select", {
+            service_name: btn.getAttribute("data-service-card") || "Service",
+            selected: String(btn.classList.contains("is-selected")),
+          });
         });
       });
-      syncServiceCardsUI();
+      syncServiceCardsUI(false);
     }
 
-    // Collapsible Additional Moving Details section (Hero Form)
+    if (serviceSelect) {
+      serviceSelect.addEventListener("change", () => {
+        syncConditionalSections(true);
+        if (serviceSelect.value) {
+          window.SatokiaTrack?.("service_select", {
+            service_name: serviceSelect.value,
+            selected: "true",
+          });
+        }
+      });
+    }
+
+    // Collapsible Additional Moving Details section
     const extraWrap = form.querySelector("[data-extra-details]");
     const extraToggle = extraWrap?.querySelector("[data-extra-details-toggle]");
     const extraPanel = extraWrap?.querySelector("[data-extra-details-panel]");
@@ -362,22 +516,34 @@
       });
     }
 
-    // Expose helper for quick-service clicks to select/toggle service cleanly
+    // Expose helper for smooth-scroll CTA preselection & popup draft transfer
     const serviceAliases = {
       "Household Shifting": "Home Shifting",
       "Packing & Moving": "Packing and Moving",
+      "Loading & Unloading": "Loading and Unloading",
+      "Local & All India Relocation": "Household Shifting",
+      "All India Transportation": "Household Shifting",
     };
 
-    form._setSelectedService = function (svcName) {
+    form._setSelectedService = function (svcName, opts) {
+      if (!svcName) return;
+      const options = opts || {};
       const normalized = serviceAliases[svcName] || svcName;
       if (svcCardsWrap && svcCards.length) {
         const matchBtn = svcCards.find((b) => {
           const v = b.getAttribute("data-service-card") || "";
-          return v === svcName || v === normalized;
+          return (
+            v.toLowerCase() === svcName.toLowerCase() ||
+            v.toLowerCase() === normalized.toLowerCase() ||
+            (svcName === "Home Shifting" && v === "Household Shifting")
+          );
         });
         if (matchBtn) {
+          if (options.exclusive || !manualServiceToggled) {
+            svcCards.forEach((b) => b.classList.remove("is-selected"));
+          }
           matchBtn.classList.add("is-selected");
-          syncServiceCardsUI();
+          syncServiceCardsUI(true);
         }
       } else if (multiSvcWrap) {
         const match = multiSvcCheckboxes.find(
@@ -388,9 +554,40 @@
           syncMultiServiceUI();
         }
       } else if (serviceSelect) {
-        const hasExact = Array.from(serviceSelect.options).some((o) => o.value === svcName);
-        serviceSelect.value = hasExact ? svcName : normalized;
+        const matchOpt = Array.from(serviceSelect.options).find(
+          (o) =>
+            o.value.toLowerCase() === svcName.toLowerCase() ||
+            o.value.toLowerCase() === normalized.toLowerCase()
+        );
+        if (matchOpt) serviceSelect.value = matchOpt.value;
       }
+      syncConditionalSections(false);
+    };
+
+    form._applyDraftData = function (draft) {
+      if (!draft || typeof draft !== "object") return;
+      [
+        "name",
+        "mobile",
+        "customerCategory",
+        "pickup",
+        "drop",
+        "shiftingDate",
+        "propertySize",
+        "requirements",
+        "petType",
+        "petCrate",
+      ].forEach((field) => {
+        if (draft[field] && form.elements[field] && !form.elements[field].value) {
+          form.elements[field].value = draft[field];
+        } else if (draft[field] && field === "customerCategory" && form.elements[field]) {
+          form.elements[field].value = draft[field];
+        }
+      });
+      if (draft.serviceType) {
+        form._setSelectedService(draft.serviceType, { exclusive: true });
+      }
+      syncConditionalSections(false);
     };
 
     // Expandable Household Item & Quantity Builder (Collapsed by default)
@@ -580,6 +777,20 @@
       categorySelect.value = defaultCategory;
     }
     setMinDateToday(dateInput);
+    syncConditionalSections(false);
+
+    // Restore pending draft if transferred from popup to detailed main form
+    if (form.id === "mainQuoteForm") {
+      try {
+        const rawPendingDraft = sessionStorage.getItem("satokia_pending_detailed_quote");
+        if (rawPendingDraft) {
+          sessionStorage.removeItem("satokia_pending_detailed_quote");
+          form._applyDraftData(JSON.parse(rawPendingDraft));
+        }
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
 
     form.querySelectorAll("[data-autocomplete-field]").forEach((wrapper) => {
       attachLocationAutocomplete(
@@ -629,6 +840,11 @@
       if (isSubmitting) return;
       clearErrors();
 
+      const selectedArr = getSelectedServicesArray();
+      const petActive = selectedArr.some(isPetServiceName) && (!petSection || !petSection.hidden);
+      const householdActive =
+        selectedArr.length === 0 || selectedArr.some((s) => HOUSEHOLD_RELEVANT_SERVICES.has(s));
+
       const rawPending = (itemSelect?.value || "").trim();
       const pendingIsCustom = rawPending === "Other / Custom Item" || rawPending === "Custom Item";
       const pendingItem = pendingIsCustom ? (customItemInput?.value || "").trim() : rawPending;
@@ -637,7 +853,9 @@
       if (pendingItem && !combinedItems.some((x) => x.item.toLowerCase() === pendingItem.toLowerCase())) {
         combinedItems.push({ item: pendingItem, qty: pendingQty });
       }
-      const formattedItems = combinedItems.map((x) => `${x.item} (Qty: ${x.qty})`).join(", ");
+      const formattedItems = householdActive
+        ? combinedItems.map((x) => `${x.item} (Qty: ${x.qty})`).join(", ")
+        : "";
 
       const data = {
         name: (form.elements.name?.value || "").trim(),
@@ -647,11 +865,25 @@
         pickup: (form.elements.pickup?.value || "").trim(),
         drop: (form.elements.drop?.value || "").trim(),
         shiftingDate: (form.elements.shiftingDate?.value || "").trim(),
-        propertySize: (form.elements.propertySize?.value || "").trim(),
+        propertySize: householdActive ? (form.elements.propertySize?.value || "").trim() : "",
         selectedItems: formattedItems,
         requirements: (form.elements.requirements?.value || "").trim(),
         source: form.dataset.formSource || document.title,
       };
+
+      if (petActive) {
+        data.petType = (form.elements.petType?.value || "").trim();
+        data.petBreed = (form.elements.petBreed?.value || "").trim();
+        data.petCount = (form.elements.petCount?.value || "1").trim();
+        data.petAge = (form.elements.petAge?.value || "").trim();
+        data.petWeight = (form.elements.petWeight?.value || "").trim();
+        data.petCrate = (form.elements.petCrate?.value || "Not Sure").trim();
+        data.petCareNotes = (form.elements.petCareNotes?.value || "").trim();
+        data.extraPetsDetails =
+          extraPetsWrap && !extraPetsWrap.hidden
+            ? (form.elements.extraPetsDetails?.value || "").trim()
+            : "";
+      }
 
       let hasErrors = false;
       if (data.name.length < 2) {
@@ -686,6 +918,10 @@
       }
       if (requireDate && form.elements.shiftingDate && !data.shiftingDate) {
         showFieldError("shiftingDate", "Please select your expected shifting date.");
+        hasErrors = true;
+      }
+      if (petActive && form.elements.petType && !data.petType) {
+        showFieldError("petType", "Please select pet type (Dog, Cat, or Other).");
         hasErrors = true;
       }
 

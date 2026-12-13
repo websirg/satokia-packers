@@ -99,3 +99,9 @@ The photographs displayed across the Special Defence & Government Services secti
 
 - **Satokia Cargo Fleet Operations Photos & Videos (`assets/images/op-*.webp`, `assets/videos/*.mp4`)**
   - Genuine company loading, household carton packing, and enclosed hydraulic car carrier photographs and clips supplied by the owner (privacy-masked where customer labels or license plates were visible).
+
+- **Hero Branded Truck Showcase Composite (`assets/images/hero-cinematic.webp`, `hero-cinematic-sm.webp`)**
+  - Promotional commercial showcase composite combining a high-resolution apartment truck scene with the original Satokia Cargo Packers & Movers logo applied via perspective transform. Presented strictly as a branded visual showcase banner rather than a documentary license-plate photo of an operating fleet truck.
+
+- **Pet Relocation Travel Crate Showcase (`assets/images/pet-relocation.webp`, `pet-relocation-sm.webp`, `svc-pet.webp`)**
+  - Illustrative domestic dog travel carrier showcase visual depicting ventilated hard-shell crate preparation alongside home moving cartons. Presented strictly for service guidance and enquiry orientation, never as evidence of a completed customer pet relocation.
