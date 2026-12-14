@@ -416,9 +416,44 @@
         </linearGradient>
       </defs>
       <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#dCg-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
-      <path d="M17.5 25.5L21 16H27L30.5 25.5H17.5Z" fill="#FFFFFF"/>
-      <rect x="22.5" y="12.5" width="3" height="3.5" rx="0.8" fill="#FF7E26"/>
-      <path d="M13.5 29C16.5 26.8 19.5 26.8 22.5 29C25.5 31.2 28.5 31.2 34.5 29" stroke="#FF7E26" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M16 25.5L20 15.5H28L32 25.5H16Z" fill="#FFFFFF" stroke="#002C25" stroke-width="1.2" stroke-linejoin="round"/>
+      <rect x="22" y="11.8" width="4" height="3.7" rx="0.9" fill="#FF7E26"/>
+      <circle cx="24" cy="20.5" r="2.2" fill="#075447"/>
+      <path d="M13 29.2C16.2 27 19.4 27 22.4 29.2C25.6 31.4 28.8 31.4 35 29.2" stroke="#FF7E26" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M15 33.4C18.2 31.7 21 31.7 24 33.4C27 35.1 29.8 35.1 33 33.4" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>`,
+
+    "defence-airforce": `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="dAf-__UID__" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#086051"/><stop offset="100%" stop-color="#002C25"/>
+        </linearGradient>
+      </defs>
+      <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#dAf-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
+      <path d="M24 12L27 20.5L35.5 24L27 26.2L26.2 32.5L24 30.8L21.8 32.5L21 26.2L12.5 24L21 20.5L24 12Z" fill="#FFFFFF" stroke="#002C25" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="24" cy="22.5" r="2.5" fill="#FF7E26"/>
+    </svg>`,
+
+    "defence-crpf": `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="dCr-__UID__" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#086051"/><stop offset="100%" stop-color="#002C25"/>
+        </linearGradient>
+      </defs>
+      <path d="M24 5.5L39 11.2V22.5C39 32 32.5 39.5 24 42.5C15.5 39.5 9 32 9 22.5V11.2L24 5.5Z" fill="url(#dCr-__UID__)" stroke="#FF9B4A" stroke-width="1.6"/>
+      <polygon points="24 12.8 32 17.4 32 26.6 24 31.2 16 26.6 16 17.4" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M19 21.8L24 17.5L29 21.8M20.5 26L24 22.8L27.5 26" stroke="#FF8736" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+
+    "pet-carrier": `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="11" y="20" width="42" height="31" rx="8" fill="#EDF4F2" stroke="#003D32" stroke-width="2.6"/>
+      <path d="M22 20V14.5C22 12.8 23.3 11.5 25 11.5H39C40.7 11.5 42 12.8 42 14.5V20" stroke="#E65C00" stroke-width="3" stroke-linecap="round"/>
+      <rect x="24" y="27" width="22" height="17" rx="3" fill="#FFFFFF" stroke="#003D32" stroke-width="2"/>
+      <line x1="30" y1="27" x2="30" y2="44" stroke="#075447" stroke-width="2"/>
+      <line x1="36" y1="27" x2="36" y2="44" stroke="#075447" stroke-width="2"/>
+      <line x1="24" y1="35.5" x2="46" y2="35.5" stroke="#075447" stroke-width="2"/>
+      <circle cx="17.5" cy="31" r="2.2" fill="#E65C00"/>
+      <circle cx="17.5" cy="39" r="2.2" fill="#E65C00"/>
     </svg>`,
 
     "defence-govt": `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -602,6 +637,29 @@
 
     "ui-support": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+    </svg>`,
+
+    "ui-swap": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 16V4M7 4L3 8M7 4L11 8"/>
+      <path d="M17 8V20M17 20L13 16M17 20L21 16"/>
+    </svg>`,
+
+    "ui-map": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/>
+      <line x1="9" y1="3" x2="9" y2="18"/>
+      <line x1="15" y1="6" x2="15" y2="21"/>
+    </svg>`,
+
+    "ui-pan-india": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M3.6 9h16.8M3.6 15h16.8"/>
+      <path d="M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/>
+    </svg>`,
+
+    "ui-handover": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10.5L12 3l9 7.5"/>
+      <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+      <path d="m9.5 14.5 2 2 4-4"/>
     </svg>`,
 
     "ui-whatsapp": `<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">

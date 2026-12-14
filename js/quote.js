@@ -32,11 +32,18 @@
     "Local Shifting",
     "Domestic Relocation",
     "All India Transportation",
+    "Defence & Government Relocation",
+    "Coast Guard Relocation",
     "Other Requirements",
   ]);
 
   function isPetServiceName(svc) {
     return /pet/i.test(String(svc || ""));
+  }
+
+  function buildMapPinLink(coords) {
+    if (!coords || !/^-?\d+\.\d+,\s*-?\d+\.\d+$/.test(String(coords).trim())) return "";
+    return `https://www.google.com/maps?q=${encodeURIComponent(String(coords).replace(/\s+/g, ""))}`;
   }
 
   function buildWhatsAppMessage(data) {
@@ -45,6 +52,8 @@
       .map((s) => s.trim())
       .filter(Boolean);
     const isPetMove = selectedList.some(isPetServiceName);
+    const pickupMap = buildMapPinLink(data.pickupCoords);
+    const dropMap = buildMapPinLink(data.dropCoords);
 
     if (isPetMove) {
       const lines = [
@@ -56,9 +65,11 @@
         `Customer Category: ${data.customerCategory || "General Customer"}`,
         `Selected Services: ${data.serviceType || "Pet Relocation"}`,
         `Pickup Location: ${data.pickup || "-"}`,
-        `Drop Location: ${data.drop || "-"}`,
-        `Expected Moving Date: ${data.shiftingDate || "Flexible / To be discussed"}`,
       ];
+      if (pickupMap) lines.push(`Pickup Map Pin: ${pickupMap}`);
+      lines.push(`Drop Location: ${data.drop || "-"}`);
+      if (dropMap) lines.push(`Drop Map Pin: ${dropMap}`);
+      lines.push(`Expected Moving Date: ${data.shiftingDate || "Flexible / To be discussed"}`);
       if (data.propertySize) {
         lines.push(`Property Size: ${data.propertySize}`);
       }
@@ -99,9 +110,11 @@
       `Customer Type: ${data.customerCategory || "General Customer"}`,
       `Shifting Services: ${data.serviceType || "-"}`,
       `Pickup Location: ${data.pickup || "-"}`,
-      `Drop Location: ${data.drop || "-"}`,
-      `Shifting Date: ${data.shiftingDate || "Flexible / To be discussed"}`,
     ];
+    if (pickupMap) lines.push(`Pickup Map Pin: ${pickupMap}`);
+    lines.push(`Drop Location: ${data.drop || "-"}`);
+    if (dropMap) lines.push(`Drop Map Pin: ${dropMap}`);
+    lines.push(`Shifting Date: ${data.shiftingDate || "Flexible / To be discussed"}`);
     if (data.propertySize) {
       lines.push(`Property Size: ${data.propertySize}`);
     }
@@ -123,34 +136,50 @@
   }
 
   async function fetchLocationSuggestions(query) {
-    const clean = query.trim();
+    if (window.SatokiaMaps?.searchIndiaNominatim) {
+      return window.SatokiaMaps.searchIndiaNominatim(query);
+    }
+    const clean = String(query || "").trim();
     if (clean.length < 2) return [];
-
-    const localMatches = (cfg.locationProvider.localSuggestions || []).filter((item) =>
-      item.toLowerCase().includes(clean.toLowerCase())
-    );
+    const localMatches = (cfg.locationProvider?.localSuggestions || [])
+      .filter((item) => item.toLowerCase().includes(clean.toLowerCase()))
+      .map((item) => ({ displayName: item }));
 
     try {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 3000);
-      const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=${encodeURIComponent(
-        cfg.locationProvider.countryCode || "in"
-      )}&limit=5&addressdetails=1&q=${encodeURIComponent(clean)}`;
-
+      const timer = setTimeout(() => controller.abort(), 3200);
+      const isPin = /^\d{6}$/.test(clean);
+      const url = isPin
+        ? `https://nominatim.openstreetmap.org/search?format=json&countrycodes=in&postalcode=${encodeURIComponent(
+            clean
+          )}&limit=6&addressdetails=1`
+        : `https://nominatim.openstreetmap.org/search?format=json&countrycodes=in&limit=6&addressdetails=1&q=${encodeURIComponent(
+            clean
+          )}`;
       const res = await fetch(url, {
         signal: controller.signal,
         headers: { Accept: "application/json" },
       });
       clearTimeout(timer);
-
       if (!res.ok) return localMatches.slice(0, 6);
       const results = await res.json();
-      const apiNames = Array.isArray(results)
-        ? results.map((r) => r.display_name).filter(Boolean)
+      const apiItems = Array.isArray(results)
+        ? results
+            .filter((r) => r.display_name)
+            .map((r) => ({
+              displayName: r.display_name,
+              lat: Number(r.lat),
+              lng: Number(r.lon),
+            }))
         : [];
-
-      return [...localMatches, ...apiNames]
-        .filter((val, idx, arr) => arr.indexOf(val) === idx)
+      const seen = new Set();
+      return [...localMatches, ...apiItems]
+        .filter((it) => {
+          const k = it.displayName.toLowerCase();
+          if (seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        })
         .slice(0, 6);
     } catch {
       return localMatches.slice(0, 6);
@@ -188,14 +217,25 @@
         return;
       }
       listEl.innerHTML = "";
-      items.forEach((place) => {
+      items.forEach((rawItem) => {
+        const isObj = typeof rawItem === "object" && rawItem !== null;
+        const label = isObj ? rawItem.displayName : String(rawItem || "");
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "autocomplete-item";
         btn.setAttribute("role", "option");
-        btn.textContent = place;
+        btn.textContent = label;
         btn.addEventListener("click", () => {
-          inputEl.value = place;
+          inputEl.value = label;
+          if (isObj && Number.isFinite(rawItem.lat) && Number.isFinite(rawItem.lng)) {
+            inputEl.dataset.lat = String(Number(rawItem.lat).toFixed(5));
+            inputEl.dataset.lng = String(Number(rawItem.lng).toFixed(5));
+            inputEl.dataset.pinnedAddress = label;
+          } else {
+            delete inputEl.dataset.lat;
+            delete inputEl.dataset.lng;
+            delete inputEl.dataset.pinnedAddress;
+          }
           inputEl.closest(".icon-input-wrap")?.classList.remove("has-error");
           closeList();
           inputEl.dispatchEvent(new Event("input", { bubbles: true }));
@@ -207,6 +247,11 @@
     }
 
     inputEl.addEventListener("input", () => {
+      if (inputEl.dataset.pinnedAddress && inputEl.value.trim() !== inputEl.dataset.pinnedAddress) {
+        delete inputEl.dataset.lat;
+        delete inputEl.dataset.lng;
+        delete inputEl.dataset.pinnedAddress;
+      }
       clearTimeout(debounceTimer);
       const q = inputEl.value.trim();
       if (q.length < 2) {
@@ -255,16 +300,25 @@
                 addr.suburb || addr.neighbourhood || addr.road,
                 addr.city || addr.town || addr.village || addr.state_district,
                 addr.state,
+                addr.postcode,
               ].filter(Boolean);
-              inputEl.value = parts.length ? parts.join(", ") : json.display_name || "";
+              const resolved = parts.length ? parts.join(", ") : json.display_name || "";
+              inputEl.value = resolved;
+              inputEl.dataset.lat = latitude.toFixed(5);
+              inputEl.dataset.lng = longitude.toFixed(5);
+              inputEl.dataset.pinnedAddress = resolved;
               inputEl.closest(".icon-input-wrap")?.classList.remove("has-error");
-              if (statusEl) statusEl.textContent = "Pickup location updated.";
+              if (statusEl) statusEl.textContent = `Current location pinned (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`;
             } else {
               throw new Error("Reverse geocode error");
             }
           } catch {
-            inputEl.value = `Visakhapatnam / ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
-            if (statusEl) statusEl.textContent = "Coordinates filled — refine locality if needed.";
+            const fallbackLabel = `Location (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`;
+            inputEl.value = fallbackLabel;
+            inputEl.dataset.lat = latitude.toFixed(5);
+            inputEl.dataset.lng = longitude.toFixed(5);
+            inputEl.dataset.pinnedAddress = fallbackLabel;
+            if (statusEl) statusEl.textContent = "Coordinates filled — refine city or locality if needed.";
           } finally {
             btnEl.classList.remove("is-loading");
             btnEl.disabled = false;
@@ -584,6 +638,16 @@
           form.elements[field].value = draft[field];
         }
       });
+      if (draft.pickupLat && draft.pickupLng && form.elements.pickup) {
+        form.elements.pickup.dataset.lat = draft.pickupLat;
+        form.elements.pickup.dataset.lng = draft.pickupLng;
+        form.elements.pickup.dataset.pinnedAddress = draft.pickup || "";
+      }
+      if (draft.dropLat && draft.dropLng && form.elements.drop) {
+        form.elements.drop.dataset.lat = draft.dropLat;
+        form.elements.drop.dataset.lng = draft.dropLng;
+        form.elements.drop.dataset.pinnedAddress = draft.drop || "";
+      }
       if (draft.serviceType) {
         form._setSelectedService(draft.serviceType, { exclusive: true });
       }
@@ -799,9 +863,101 @@
       );
     });
 
+    const pickupInput = form.querySelector('input[name="pickup"]');
+    const dropInput = form.querySelector('input[name="drop"]');
+    if (pickupInput && (!pickupInput.placeholder || pickupInput.placeholder === "Pickup Location" || pickupInput.placeholder === "Pickup Area / City")) {
+      pickupInput.placeholder = "Pickup City, State, Locality or PIN (All India)";
+    }
+    if (dropInput && (!dropInput.placeholder || dropInput.placeholder === "Drop Location" || dropInput.placeholder === "Destination Area / City")) {
+      dropInput.placeholder = "Drop City, State, Locality or PIN (All India)";
+    }
+
+    function ensureFieldMapControls(inputEl, mode) {
+      if (!inputEl) return;
+      const fieldWrap = inputEl.closest(".form-field");
+      if (!fieldWrap) return;
+      let existingBtn = fieldWrap.querySelector(`[data-map-pick="${mode}"]`);
+      if (!existingBtn) {
+        const bar = document.createElement("div");
+        bar.className = "loc-inline-tools";
+        bar.innerHTML = `<button type="button" class="loc-mini-btn" data-map-pick="${mode}" title="Select ${mode} location on interactive India map"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg><span>Select on Map</span></button>`;
+        if (mode === "drop" && !fieldWrap.querySelector("[data-gps-hint]")) {
+          const hintSpan = document.createElement("span");
+          hintSpan.className = "field-hint";
+          hintSpan.setAttribute("data-gps-hint", "");
+          bar.appendChild(hintSpan);
+        }
+        const errNode = fieldWrap.querySelector(".field-error");
+        if (errNode) fieldWrap.insertBefore(bar, errNode);
+        else fieldWrap.appendChild(bar);
+        existingBtn = bar.querySelector(`[data-map-pick="${mode}"]`);
+      }
+      if (existingBtn && !existingBtn.dataset.boundMap) {
+        existingBtn.dataset.boundMap = "1";
+        existingBtn.addEventListener("click", () => {
+          window.SatokiaMaps?.openLocationPicker(inputEl, mode, existingBtn);
+        });
+      }
+    }
+
+    ensureFieldMapControls(pickupInput, "pickup");
+    ensureFieldMapControls(dropInput, "drop");
+
+    const dropField = dropInput?.closest(".form-field");
+    if (pickupInput && dropInput && dropField && !form.querySelector("[data-swap-locations]")) {
+      const swapWrap = document.createElement("div");
+      swapWrap.className = "swap-row-tool";
+      swapWrap.innerHTML = `<button type="button" class="swap-locations-btn" data-swap-locations title="Swap Pickup and Drop Locations"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4M7 4L3 8M7 4L11 8"/><path d="M17 8V20M17 20L13 16M17 20L21 16"/></svg><span>Swap Pickup &amp; Drop</span></button>`;
+      const targetBar = dropField.querySelector(".loc-inline-tools");
+      if (targetBar) targetBar.prepend(swapWrap.firstElementChild);
+    }
+
+    form.querySelectorAll("[data-swap-locations]").forEach((swapBtn) => {
+      if (swapBtn.dataset.boundSwap) return;
+      swapBtn.dataset.boundSwap = "1";
+      swapBtn.addEventListener("click", () => {
+        if (!pickupInput || !dropInput) return;
+        const pVal = pickupInput.value;
+        const pLat = pickupInput.dataset.lat || "";
+        const pLng = pickupInput.dataset.lng || "";
+        const pPin = pickupInput.dataset.pinnedAddress || "";
+
+        pickupInput.value = dropInput.value;
+        if (dropInput.dataset.lat && dropInput.dataset.lng) {
+          pickupInput.dataset.lat = dropInput.dataset.lat;
+          pickupInput.dataset.lng = dropInput.dataset.lng;
+          pickupInput.dataset.pinnedAddress = dropInput.dataset.pinnedAddress || pickupInput.value;
+        } else {
+          delete pickupInput.dataset.lat;
+          delete pickupInput.dataset.lng;
+          delete pickupInput.dataset.pinnedAddress;
+        }
+
+        dropInput.value = pVal;
+        if (pLat && pLng) {
+          dropInput.dataset.lat = pLat;
+          dropInput.dataset.lng = pLng;
+          dropInput.dataset.pinnedAddress = pPin || dropInput.value;
+        } else {
+          delete dropInput.dataset.lat;
+          delete dropInput.dataset.lng;
+          delete dropInput.dataset.pinnedAddress;
+        }
+
+        const pHint = pickupInput.closest(".form-field")?.querySelector("[data-gps-hint]");
+        const dHint = dropInput.closest(".form-field")?.querySelector("[data-gps-hint]");
+        if (pHint || dHint) {
+          const t = pHint ? pHint.textContent : "";
+          if (pHint) pHint.textContent = dHint ? dHint.textContent : "";
+          if (dHint) dHint.textContent = t;
+        }
+        window.SatokiaTrack?.("locations_swap", { form_source: formSource });
+      });
+    });
+
     attachCurrentLocationButton(
       form.querySelector("[data-gps-btn]"),
-      form.querySelector('input[name="pickup"]'),
+      pickupInput,
       form.querySelector("[data-gps-hint]")
     );
 
@@ -857,13 +1013,20 @@
         ? combinedItems.map((x) => `${x.item} (Qty: ${x.qty})`).join(", ")
         : "";
 
+      const pLat = form.elements.pickup?.dataset?.lat || "";
+      const pLng = form.elements.pickup?.dataset?.lng || "";
+      const dLat = form.elements.drop?.dataset?.lat || "";
+      const dLng = form.elements.drop?.dataset?.lng || "";
+
       const data = {
         name: (form.elements.name?.value || "").trim(),
         mobile: (form.elements.mobile?.value || "").trim(),
         customerCategory: (form.elements.customerCategory?.value || "General Customer").trim(),
         serviceType: (form.elements.serviceType?.value || "").trim(),
         pickup: (form.elements.pickup?.value || "").trim(),
+        pickupCoords: pLat && pLng ? `${pLat}, ${pLng}` : "",
         drop: (form.elements.drop?.value || "").trim(),
+        dropCoords: dLat && dLng ? `${dLat}, ${dLng}` : "",
         shiftingDate: (form.elements.shiftingDate?.value || "").trim(),
         propertySize: householdActive ? (form.elements.propertySize?.value || "").trim() : "",
         selectedItems: formattedItems,

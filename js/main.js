@@ -264,6 +264,14 @@
           popupDraft[field] = popupForm.elements[field].value;
         }
       });
+      if (popupForm.elements.pickup?.dataset?.lat && popupForm.elements.pickup?.dataset?.lng) {
+        popupDraft.pickupLat = popupForm.elements.pickup.dataset.lat;
+        popupDraft.pickupLng = popupForm.elements.pickup.dataset.lng;
+      }
+      if (popupForm.elements.drop?.dataset?.lat && popupForm.elements.drop?.dataset?.lng) {
+        popupDraft.dropLat = popupForm.elements.drop.dataset.lat;
+        popupDraft.dropLng = popupForm.elements.drop.dataset.lng;
+      }
       try {
         sessionStorage.setItem(draftKey, JSON.stringify(popupDraft));
       } catch {
@@ -285,6 +293,16 @@
           popupForm.elements[field].value = val;
         }
       });
+      if (merged.pickupLat && merged.pickupLng && popupForm.elements.pickup) {
+        popupForm.elements.pickup.dataset.lat = merged.pickupLat;
+        popupForm.elements.pickup.dataset.lng = merged.pickupLng;
+        popupForm.elements.pickup.dataset.pinnedAddress = merged.pickup || "";
+      }
+      if (merged.dropLat && merged.dropLng && popupForm.elements.drop) {
+        popupForm.elements.drop.dataset.lat = merged.dropLat;
+        popupForm.elements.drop.dataset.lng = merged.dropLng;
+        popupForm.elements.drop.dataset.pinnedAddress = merged.drop || "";
+      }
       const petQuick = popupForm.querySelector("[data-popup-pet-quick]");
       if (petQuick) {
         petQuick.hidden = !/pet/i.test(String(popupForm.elements.serviceType?.value || ""));
@@ -1300,6 +1318,7 @@
     initExpandables();
     initScrollReveal();
     initLazyVideos();
+    window.SatokiaMaps?.initAll();
     window.SatokiaQuote?.initAll();
     initFloatingActions();
   });
