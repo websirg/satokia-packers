@@ -72,11 +72,10 @@
         (d) =>
           d.name.toLowerCase().includes(qLower) ||
           d.state.toLowerCase().includes(qLower) ||
-          d.region.toLowerCase().includes(qLower) ||
-          (d.pin && d.pin.includes(clean))
+          d.region.toLowerCase().includes(qLower)
       )
       .map((d) => ({
-        displayName: `${d.name}, ${d.state} (${d.pin})`,
+        displayName: `${d.name}, ${d.state}`,
         lat: d.lat,
         lng: d.lng,
         state: d.state,
@@ -327,7 +326,7 @@
           (d) => d.name.toLowerCase().includes(city) || d.label.toLowerCase().includes(city)
         );
         if (found) {
-          const full = `${found.name}, ${found.state} (${found.pin})`;
+          const full = `${found.name}, ${found.state}`;
           searchInput.value = full;
           focusPointOnMap(found.lat, found.lng, full, 12);
         }
@@ -485,116 +484,282 @@
     }
   }
 
-  // Pan-India Service Coverage Map Controller
-  function fetchIndiaPaths() {
+  // Pan-India Service Coverage Map Controller (All 28 States + 8 UTs, 102+ Cities, Zoom/Pan, Pickup & Drop Selection)
+  const SVG_W = 960;
+  const SVG_H = 1060;
+  const ISLAND_BOXES = [
+    { x: 109.7, y: 817.4, w: 136, h: 146 },
+    { x: 707.1, y: 749.2, w: 132, h: 214 },
+  ];
+
+  function fetchIndiaGeoData() {
     if (indiaPathsPromise) return indiaPathsPromise;
     indiaPathsPromise = fetch(withBase("assets/images/india-coverage.svg"))
       .then((res) => (res.ok ? res.text() : ""))
       .then((svgText) => {
-        if (!svgText || typeof DOMParser === "undefined") return [];
+        if (!svgText || typeof DOMParser === "undefined") return { states: [], leaders: [] };
         const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
-        return Array.from(doc.querySelectorAll('path[id^="IN"]')).map((p) => ({
+        const states = Array.from(doc.querySelectorAll('#indiaStatesLayer path[id], path[id^="IN"]')).map((p) => ({
           id: p.getAttribute("id") || "",
           d: p.getAttribute("d") || "",
+          name: p.getAttribute("data-state-name") || "",
+          type: p.getAttribute("data-state-type") || "State",
+          region: p.getAttribute("data-region") || "",
+          label: p.getAttribute("data-label") || p.getAttribute("data-state-name") || "",
+          lx: Number(p.getAttribute("data-lx")) || 0,
+          ly: Number(p.getAttribute("data-ly")) || 0,
         }));
+        const leaders = Array.from(doc.querySelectorAll("#indiaLeaderLines line")).map((ln) => ({
+          x1: Number(ln.getAttribute("x1")) || 0,
+          y1: Number(ln.getAttribute("y1")) || 0,
+          x2: Number(ln.getAttribute("x2")) || 0,
+          y2: Number(ln.getAttribute("y2")) || 0,
+        }));
+        return { states, leaders };
       })
-      .catch(() => []);
+      .catch(() => ({ states: [], leaders: [] }));
     return indiaPathsPromise;
   }
 
-  function prefillDestinationQuote(dest) {
-    if (!dest) return;
-    const dropLabel = dest.isHeadOffice ? "Visakhapatnam, Andhra Pradesh (530011)" : `${dest.name}, ${dest.state} (${dest.pin})`;
-    const targetForm =
+  function applyInputLocationValue(inputEl, destObj, hintLabel) {
+    if (!inputEl || !destObj) return;
+    const textVal = destObj.customAddress || `${destObj.name}, ${destObj.state}`;
+    inputEl.value = textVal;
+    if (Number.isFinite(destObj.lat) && Number.isFinite(destObj.lng)) {
+      inputEl.dataset.lat = String(destObj.lat);
+      inputEl.dataset.lng = String(destObj.lng);
+    } else {
+      delete inputEl.dataset.lat;
+      delete inputEl.dataset.lng;
+    }
+    inputEl.dataset.pinnedAddress = textVal;
+    inputEl.closest(".icon-input-wrap")?.classList.remove("has-error");
+    const field = inputEl.closest(".form-field");
+    const err = field?.querySelector(".field-error");
+    if (err) err.textContent = "";
+    const hint = field?.querySelector("[data-gps-hint]");
+    if (hint) hint.textContent = hintLabel ? `${hintLabel}: ${textVal}` : "";
+    inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  function findPrimaryQuoteForm() {
+    return (
       document.getElementById("mainQuoteForm") ||
       document.getElementById("areasPageQuoteForm") ||
       document.getElementById("servicePageQuoteForm") ||
       document.getElementById("contactPageQuoteForm") ||
-      document.getElementById("defencePageQuoteForm");
+      document.getElementById("defencePageQuoteForm")
+    );
+  }
 
-    if (targetForm && targetForm.elements.drop) {
-      const dropInput = targetForm.elements.drop;
-      dropInput.value = dropLabel;
-      dropInput.dataset.lat = String(dest.lat);
-      dropInput.dataset.lng = String(dest.lng);
-      dropInput.dataset.pinnedAddress = dropLabel;
-      const hint = dropInput.closest(".form-field")?.querySelector("[data-gps-hint]");
-      if (hint) hint.textContent = `Destination set: ${dest.name}, ${dest.state}`;
+  function prefillRouteQuote(pickupDest, dropDest, fallbackDest) {
+    const chosenPickup = pickupDest || null;
+    const chosenDrop = dropDest || (!chosenPickup ? fallbackDest || null : null);
+    if (!chosenPickup && !chosenDrop) return;
 
-      const scrollSection = targetForm.closest("section") || document.getElementById("quote-section") || targetForm;
+    const targetForm = findPrimaryQuoteForm();
+    if (targetForm) {
+      if (chosenPickup && targetForm.elements.pickup) {
+        applyInputLocationValue(targetForm.elements.pickup, chosenPickup, "Pickup selected");
+      }
+      if (chosenDrop && targetForm.elements.drop) {
+        applyInputLocationValue(targetForm.elements.drop, chosenDrop, "Drop selected");
+      }
+
+      const scrollSection =
+        targetForm.closest("section") || document.getElementById("quote-section") || targetForm;
       const headerH = document.getElementById("siteHeader")?.offsetHeight || 76;
       const topY = scrollSection.getBoundingClientRect().top + window.scrollY - headerH - 12;
       window.scrollTo({
         top: Math.max(0, topY),
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       });
-      setTimeout(() => dropInput.focus({ preventScroll: true }), 350);
-      window.SatokiaTrack?.("coverage_quote_prefill", { destination: dest.name, state: dest.state });
+      const focusTarget =
+        (chosenDrop && !chosenPickup && targetForm.elements.pickup) ||
+        targetForm.elements.name ||
+        targetForm.elements.drop ||
+        targetForm.elements.pickup;
+      setTimeout(() => focusTarget?.focus({ preventScroll: true }), 340);
+
+      window.SatokiaTrack?.("coverage_quote_prefill", {
+        pickup: chosenPickup ? chosenPickup.name : "not_set",
+        drop: chosenDrop ? chosenDrop.name : "not_set",
+      });
       return;
     }
 
     const openBtn = document.querySelector("[data-open-quote]");
     if (openBtn) openBtn.click();
     const popupForm = document.getElementById("popupQuoteForm");
-    if (popupForm?.elements?.drop) {
-      popupForm.elements.drop.value = dropLabel;
-      popupForm.elements.drop.dataset.lat = String(dest.lat);
-      popupForm.elements.drop.dataset.lng = String(dest.lng);
+    if (popupForm) {
+      if (chosenPickup && popupForm.elements.pickup) {
+        applyInputLocationValue(popupForm.elements.pickup, chosenPickup, "Pickup selected");
+      }
+      if (chosenDrop && popupForm.elements.drop) {
+        applyInputLocationValue(popupForm.elements.drop, chosenDrop, "Drop selected");
+      }
     }
+  }
+
+  function prefillDestinationQuote(dest) {
+    prefillRouteQuote(null, dest, dest);
   }
 
   function initCoverageMapInstance(container) {
     if (!container || container.dataset.hydrated === "1") return;
     container.dataset.hydrated = "1";
 
-    const regions = ["All India", "South India", "West India", "East India", "Northeast India", "North India", "Central India"];
-    const states = Array.from(new Set(destinations.map((d) => d.state))).sort();
+    const cfgStates = Array.isArray(cfg.allStatesAndUTs) ? cfg.allStatesAndUTs : [];
+    const regions = [
+      "All India",
+      "South India",
+      "West India",
+      "East India",
+      "Northeast India",
+      "North India",
+      "Central India",
+    ];
+    const stateOptions = cfgStates.length
+      ? [...cfgStates].sort((a, b) => a.name.localeCompare(b.name))
+      : Array.from(new Set(destinations.map((d) => d.state)))
+          .sort()
+          .map((nm) => ({ name: nm, type: "State" }));
+
     let activeRegion = "All India";
     let activeState = "All";
     let searchQuery = "";
-    let selectedId = "visakhapatnam";
+    let pickMode = "drop"; // "pickup" or "drop"
+    let inspectedId = "visakhapatnam";
+    let pickupSelected = null; // Starts empty (NO forced Visakhapatnam pickup default)
+    let dropSelected = null;
+    let showStateLabels = true;
+
+    // Interactive zoom & pan state (SVG coordinates 960x1060)
+    let zoom = 1.0;
+    let centerX = SVG_W / 2;
+    let centerY = SVG_H / 2;
     let osmMode = false;
     let osmMap = null;
     let osmLayerGroup = null;
+    let cachedGeo = { states: [], leaders: [] };
+    let pointerDragging = false;
+    let didDrag = false;
+    let dragStartClient = { x: 0, y: 0 };
+    let dragStartCenter = { x: SVG_W / 2, y: SVG_H / 2 };
+
+    const ALIAS_MAP = {
+      cochin: "kochi",
+      trivandrum: "thiruvananthapuram",
+      vizag: "visakhapatnam",
+      baroda: "vadodara",
+      calcutta: "kolkata",
+      pondicherry: "puducherry",
+      poona: "pune",
+      gurgaon: "gurugram",
+      allahabad: "prayagraj",
+      andaman: "port blair",
+      lakshadweep: "kavaratti",
+    };
+
+    const escapeH = (s) =>
+      String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    function notifyMapActivity() {
+      window.SatokiaPauseAutoPopup?.();
+    }
 
     container.innerHTML = `
       <div class="pan-map-card">
+        <div class="pan-map-topbar">
+          <div class="pan-mode-switch" role="group" aria-label="Interactive map click mode">
+            <span class="pan-mode-switch__label">Tap map / list to set:</span>
+            <button type="button" class="pan-mode-btn pan-mode-btn--pickup" data-pick-mode="pickup" aria-pressed="false">
+              <span class="pan-dot pan-dot--pickup" aria-hidden="true"></span>
+              <span>Select Pickup Location</span>
+            </button>
+            <button type="button" class="pan-mode-btn pan-mode-btn--drop is-active" data-pick-mode="drop" aria-pressed="true">
+              <span class="pan-dot pan-dot--drop" aria-hidden="true"></span>
+              <span>Select Drop Location</span>
+            </button>
+          </div>
+
+          <div class="pan-route-bar" data-route-bar>
+            <div class="pan-route-slot pan-route-slot--pickup">
+              <span class="pan-route-tag">Pickup</span>
+              <strong data-route-pickup-label>Any Indian Location (Click map or select)</strong>
+              <button type="button" class="pan-clear-btn" data-clear-pickup hidden aria-label="Clear selected pickup location">&times;</button>
+            </div>
+            <button type="button" class="swap-locations-btn" data-route-swap title="Swap Pickup and Drop Locations">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4M7 4L3 8M7 4L11 8"/><path d="M17 8V20M17 20L13 16M17 20L21 16"/></svg>
+              <span>Swap Locations</span>
+            </button>
+            <div class="pan-route-slot pan-route-slot--drop">
+              <span class="pan-route-tag">Drop</span>
+              <strong data-route-drop-label>Any Indian Location (Click map or select)</strong>
+              <button type="button" class="pan-clear-btn" data-clear-drop hidden aria-label="Clear selected drop location">&times;</button>
+            </div>
+            <button type="button" class="btn btn--orange btn--sm" data-route-quote>Get Free Quote</button>
+          </div>
+        </div>
+
         <div class="pan-map-controls">
           <div class="pan-map-regions" role="tablist" aria-label="Filter destinations by Indian region">
             ${regions
               .map(
                 (r) =>
-                  `<button type="button" class="pan-region-btn${r === activeRegion ? " is-active" : ""}" data-map-region="${r}" role="tab" aria-selected="${
+                  `<button type="button" class="pan-region-btn${r === activeRegion ? " is-active" : ""}" data-map-region="${escapeH(r)}" role="tab" aria-selected="${
                     r === activeRegion ? "true" : "false"
-                  }">${r}</button>`
+                  }">${escapeH(r)}</button>`
               )
               .join("")}
           </div>
           <div class="pan-map-filters-row">
-            <input type="search" class="sunrise-input pan-map-search" data-map-search placeholder="Search Kochi, Gujarat, Goa, Kolkata, Guwahati, Dehradun, PIN..." aria-label="Search Pan India service destinations" />
-            <select class="sunrise-input pan-map-state" data-map-state aria-label="Filter service destinations by State">
-              <option value="All">All Indian States (${states.length})</option>
-              ${states.map((s) => `<option value="${s}">${s}</option>`).join("")}
+            <input type="search" class="sunrise-input pan-map-search" data-map-search placeholder="Search state, UT, city, district, or PIN code (All India)..." aria-label="Search Pan India states, cities, or PIN codes" />
+            <select class="sunrise-input pan-map-state" data-map-state aria-label="Filter by Indian State or Union Territory">
+              <option value="All">All 28 States &amp; 8 Union Territories (36)</option>
+              ${stateOptions
+                .map(
+                  (s) =>
+                    `<option value="${escapeH(s.name)}">${escapeH(s.name)}${s.type === "UT" ? " (UT)" : ""}</option>`
+                )
+                .join("")}
             </select>
-            <button type="button" class="btn btn--outline-green btn--sm" data-toggle-osm>Live Street Map</button>
+            <div class="pan-map-action-btns">
+              <button type="button" class="btn btn--outline-green btn--sm" data-toggle-state-labels aria-pressed="true">State Names: On</button>
+              <button type="button" class="btn btn--outline-green btn--sm" data-toggle-osm>Live Street Map</button>
+            </div>
           </div>
         </div>
 
         <div class="pan-map-layout">
           <div class="pan-map-stage">
-            <div class="pan-map-svg-wrap" data-svg-stage>
-              <img src="${withBase("assets/images/india-coverage.svg")}" alt="Interactive India Pan-India Relocation Map" width="920" height="1045" loading="lazy" />
+            <div class="pan-map-zoom-toolbar" data-zoom-toolbar role="group" aria-label="India map zoom controls">
+              <button type="button" class="pan-zoom-btn" data-zoom-in title="Zoom In" aria-label="Zoom In India Map">+</button>
+              <span class="pan-zoom-level" data-zoom-readout>1.0x</span>
+              <button type="button" class="pan-zoom-btn" data-zoom-out title="Zoom Out" aria-label="Zoom Out India Map">&minus;</button>
+              <button type="button" class="pan-zoom-btn pan-zoom-btn--reset" data-zoom-reset title="Reset Zoom &amp; Filters">Reset Map</button>
             </div>
-            <div class="pan-map-osm-wrap" data-osm-stage hidden aria-label="Interactive OpenStreetMap Service Coverage"></div>
+            <div class="pan-map-svg-wrap" data-svg-stage>
+              <img src="${withBase("assets/images/india-coverage.svg")}" alt="Complete 36-State and Union Territory Pan India Relocation Map" width="960" height="1060" loading="lazy" />
+            </div>
+            <div class="pan-map-osm-wrap" data-osm-stage hidden aria-label="Interactive OpenStreetMap India Service Map"></div>
+            <div class="pan-map-svg-caption" data-map-caption>
+              All 28 States &amp; 8 Union Territories &bull; Pickup = Deep Emerald Green &bull; Drop = Burnt Orange &bull; Boundaries: India Maps GeoJSON
+            </div>
           </div>
 
           <div class="pan-map-sidebar">
             <div class="pan-dest-detail" data-dest-detail></div>
             <div class="pan-dest-chips-head">
-              <strong>Filtered Locations (<span data-dest-count>${destinations.length}</span>)</strong>
-              <span>Click any city to highlight &amp; quote</span>
+              <strong>Matching Cities (<span data-dest-count>${destinations.length}</span> of ${destinations.length})</strong>
+              <span data-zoom-hint-text>Zoom in on map for more cities</span>
             </div>
             <div class="pan-dest-chips" data-dest-chips></div>
+            <div class="pan-custom-fallback" data-custom-fallback hidden></div>
           </div>
         </div>
       </div>
@@ -605,107 +770,413 @@
     const detailEl = container.querySelector("[data-dest-detail]");
     const chipsEl = container.querySelector("[data-dest-chips]");
     const countEl = container.querySelector("[data-dest-count]");
+    const zoomHintEl = container.querySelector("[data-zoom-hint-text]");
+    const customFallbackEl = container.querySelector("[data-custom-fallback]");
     const osmBtn = container.querySelector("[data-toggle-osm]");
+    const stateLabelsBtn = container.querySelector("[data-toggle-state-labels]");
+    const zoomToolbar = container.querySelector("[data-zoom-toolbar]");
+    const zoomReadout = container.querySelector("[data-zoom-readout]");
     const searchEl = container.querySelector("[data-map-search]");
     const stateEl = container.querySelector("[data-map-state]");
+    const routePickupLbl = container.querySelector("[data-route-pickup-label]");
+    const routeDropLbl = container.querySelector("[data-route-drop-label]");
+    const clearPickupBtn = container.querySelector("[data-clear-pickup]");
+    const clearDropBtn = container.querySelector("[data-clear-drop]");
+    const captionEl = container.querySelector("[data-map-caption]");
 
-    let cachedPaths = [];
+    function clampViewBox() {
+      zoom = Math.max(1.0, Math.min(4.2, zoom));
+      const vw = SVG_W / zoom;
+      const vh = SVG_H / zoom;
+      if (zoom <= 1.01) {
+        centerX = SVG_W / 2;
+        centerY = SVG_H / 2;
+        return { x: 0, y: 0, w: SVG_W, h: SVG_H };
+      }
+      const halfW = vw / 2;
+      const halfH = vh / 2;
+      centerX = Math.max(halfW, Math.min(SVG_W - halfW, centerX));
+      centerY = Math.max(halfH, Math.min(SVG_H - halfH, centerY));
+      return {
+        x: Number((centerX - halfW).toFixed(1)),
+        y: Number((centerY - halfH).toFixed(1)),
+        w: Number(vw.toFixed(1)),
+        h: Number(vh.toFixed(1)),
+      };
+    }
+
+    function updateRouteBarUI() {
+      if (routePickupLbl) {
+        routePickupLbl.textContent = pickupSelected
+          ? pickupSelected.customAddress || `${pickupSelected.name}, ${pickupSelected.state}`
+          : "Any Indian Location (Click map or Set as Pickup)";
+      }
+      if (routeDropLbl) {
+        routeDropLbl.textContent = dropSelected
+          ? dropSelected.customAddress || `${dropSelected.name}, ${dropSelected.state}`
+          : "Any Indian Location (Click map or Set as Drop)";
+      }
+      if (clearPickupBtn) clearPickupBtn.hidden = !pickupSelected;
+      if (clearDropBtn) clearDropBtn.hidden = !dropSelected;
+
+      container.querySelectorAll("[data-pick-mode]").forEach((btn) => {
+        const active = btn.getAttribute("data-pick-mode") === pickMode;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    function selectLocationAs(cityObj, targetMode) {
+      if (!cityObj) return;
+      inspectedId = cityObj.id;
+      if (targetMode === "pickup") {
+        pickupSelected = cityObj;
+      } else {
+        dropSelected = cityObj;
+      }
+      updateRouteBarUI();
+      renderAll();
+    }
 
     function getFiltered() {
-      const q = searchQuery.trim().toLowerCase();
+      const rawQ = searchQuery.trim().toLowerCase();
+      const mappedQ = ALIAS_MAP[rawQ] || rawQ;
       return destinations.filter((d) => {
         const regOk = activeRegion === "All India" || d.region === activeRegion;
         const stOk = activeState === "All" || d.state === activeState;
         const qOk =
-          !q ||
-          d.name.toLowerCase().includes(q) ||
-          d.state.toLowerCase().includes(q) ||
-          d.region.toLowerCase().includes(q) ||
-          d.pin.includes(q);
+          !mappedQ ||
+          d.name.toLowerCase().includes(mappedQ) ||
+          d.state.toLowerCase().includes(mappedQ) ||
+          d.region.toLowerCase().includes(mappedQ);
         return regOk && stOk && qOk;
       });
     }
 
     function renderDetail(dest) {
       if (!dest) {
-        detailEl.innerHTML = `<p>No matching destination in list. Select any location on the map or use custom Pan-India enquiry in the quote form.</p>`;
+        const stateLabel = activeState !== "All" ? activeState : "All India";
+        detailEl.innerHTML = `
+          <span class="pan-badge pan-badge--dest">Custom Pan India Location Enquiry</span>
+          <h3>${escapeH(searchQuery.trim() || stateLabel)}</h3>
+          <p>Enquire relocation from or to any town, district, locality, or 6-digit PIN across India (subject to route confirmation). Visakhapatnam is our verified Head Office.</p>
+          <div class="pan-detail-actions">
+            <button type="button" class="btn btn--outline-green btn--sm" data-open-custom-picker="pickup">Find Pickup on Map</button>
+            <button type="button" class="btn btn--orange btn--sm" data-open-custom-picker="drop">Find Drop on Map</button>
+          </div>
+        `;
+        detailEl.querySelectorAll("[data-open-custom-picker]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            notifyMapActivity();
+            const m = btn.getAttribute("data-open-custom-picker") || "drop";
+            const form = findPrimaryQuoteForm();
+            const targetInp = form?.elements?.[m];
+            if (targetInp) {
+              openLocationPicker(targetInp, m, btn);
+            } else {
+              prefillRouteQuote(
+                m === "pickup" ? { name: searchQuery.trim() || stateLabel, state: stateLabel, customAddress: searchQuery.trim() } : pickupSelected,
+                m === "drop" ? { name: searchQuery.trim() || stateLabel, state: stateLabel, customAddress: searchQuery.trim() } : dropSelected
+              );
+            }
+          });
+        });
         return;
       }
-      const badgeCls = dest.isHeadOffice ? "pan-badge--office" : "pan-badge--dest";
-      const badgeTxt = dest.isHeadOffice
-        ? "Verified Head Office"
-        : "Pan-India Service Destination (Not a Branch Office)";
+
+      const isHO = Boolean(dest.isHeadOffice);
+      const isUT = dest.stateType === "UT";
+      const badgeCls = isHO ? "pan-badge--office" : "pan-badge--dest";
+      const badgeTxt = isHO
+        ? "Verified Head Office • Malkapuram, Visakhapatnam – 530011"
+        : "Pan India Pickup & Delivery Enquiry (Not a Branch Office)";
+      const isPickup = pickupSelected && pickupSelected.id === dest.id;
+      const isDrop = dropSelected && dropSelected.id === dest.id;
+
       detailEl.innerHTML = `
         <span class="pan-badge ${badgeCls}">${badgeTxt}</span>
-        <h3>${dest.label}</h3>
-        <p class="pan-dest-meta">${dest.state} &bull; ${dest.region} &bull; Sample PIN: ${dest.pin} &bull; Coords: ${dest.lat.toFixed(
-        4
-      )}, ${dest.lng.toFixed(4)}</p>
-        <p>${dest.summary}</p>
-        <button type="button" class="btn btn--orange btn--full" data-dest-quote-btn="${dest.id}">Get Free Quote for ${dest.name} &rarr;</button>
+        <h3>${escapeH(dest.name)}, ${escapeH(dest.state)}${isUT ? " (UT)" : ""}</h3>
+        <p class="pan-dest-meta">${escapeH(dest.region)} &bull; ${
+        isHO ? "Registered Head Office" : "Route confirmed prior to booking"
+      }</p>
+        <p>${escapeH(dest.summary)}</p>
+        <div class="pan-cat-pills" aria-label="Available relocation enquiry categories">
+          <span>Household</span>
+          <span>Office</span>
+          <span>Car &amp; Bike</span>
+          <span>Pet Relocation</span>
+          <span>Coast Guard &amp; Defence</span>
+        </div>
+        <div class="pan-detail-actions">
+          <button type="button" class="btn ${isPickup ? "btn--green" : "btn--outline-green"} btn--sm" data-card-set-pickup>
+            ${isPickup ? "Selected as Pickup" : "Set as Pickup"}
+          </button>
+          <button type="button" class="btn ${isDrop ? "btn--orange" : "btn--outline-orange"} btn--sm" data-card-set-drop>
+            ${isDrop ? "Selected as Drop" : "Set as Drop"}
+          </button>
+          <button type="button" class="btn btn--orange btn--sm" data-card-quote>Get Free Quote &rarr;</button>
+        </div>
       `;
-      detailEl.querySelector("[data-dest-quote-btn]")?.addEventListener("click", () => prefillDestinationQuote(dest));
+
+      detailEl.querySelector("[data-card-set-pickup]")?.addEventListener("click", () => {
+        notifyMapActivity();
+        pickMode = "pickup";
+        selectLocationAs(dest, "pickup");
+      });
+      detailEl.querySelector("[data-card-set-drop]")?.addEventListener("click", () => {
+        notifyMapActivity();
+        pickMode = "drop";
+        selectLocationAs(dest, "drop");
+      });
+      detailEl.querySelector("[data-card-quote]")?.addEventListener("click", () => {
+        notifyMapActivity();
+        if (pickupSelected || dropSelected) {
+          prefillRouteQuote(pickupSelected, dropSelected, dest);
+        } else {
+          prefillRouteQuote(null, dest, dest);
+        }
+      });
+    }
+
+    function boxesOverlap(a, b) {
+      return !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
     }
 
     function renderInteractiveSvg(filtered) {
-      if (!cachedPaths.length) return;
-      const head = destinations.find((d) => d.isHeadOffice) || destinations[0];
-      const highlightIds = new Set(filtered.map((d) => d.id));
-      highlightIds.add("visakhapatnam");
+      if (!cachedGeo.states.length) return;
+      const vb = clampViewBox();
+      if (zoomReadout) zoomReadout.textContent = `${zoom.toFixed(1)}x`;
+      if (zoomHintEl) {
+        if (zoom >= 2.2) zoomHintEl.textContent = "Zoom level shows all major & local cities";
+        else if (zoom >= 1.45) zoomHintEl.textContent = "Zoom in further for denser city labels";
+        else zoomHintEl.textContent = "Use + / - Zoom or click any state / city";
+      }
 
-      const statesMarkup = cachedPaths
-        .map((p) => {
-          const isAP = p.id === "INAP";
-          const fill = isAP ? "#FFE7D4" : "#F3FAF8";
-          const stroke = isAP ? "#E65C00" : "#003D32";
-          const sw = isAP ? "1.6" : "1.05";
-          return `<path id="m-${p.id}" d="${p.d}" fill="${fill}" stroke="${stroke}" stroke-opacity="0.58" stroke-width="${sw}"/>`;
+      const islandMarkup = ISLAND_BOXES.map(
+        (b) =>
+          `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="12" fill="#FFFFFF" fill-opacity="0.45" stroke="#003D32" stroke-opacity="0.32" stroke-dasharray="4 3" stroke-width="${(
+            1.1 / Math.sqrt(zoom)
+          ).toFixed(2)}" />`
+      ).join("");
+
+      const statesMarkup = cachedGeo.states
+        .map((st) => {
+          const isSelectedSt = activeState !== "All" && st.name === activeState;
+          const isAP = st.id === "INAP";
+          const fill = isSelectedSt ? "#DCEEE7" : isAP ? "#FFEBD9" : "#F1F8F5";
+          const stroke = isSelectedSt || isAP ? "#E65C00" : "#003D32";
+          const sw = ((isSelectedSt || isAP ? 1.55 : 0.95) / Math.sqrt(zoom)).toFixed(2);
+          return `<path id="m-${st.id}" data-state-click="${escapeH(st.name)}" class="pan-state-poly" d="${st.d}" fill="${fill}" stroke="${stroke}" stroke-opacity="${
+            isSelectedSt || isAP ? "0.88" : "0.52"
+          }" stroke-width="${sw}"/>`;
         })
         .join("");
 
-      const routesMarkup = filtered
-        .filter((d) => !d.isHeadOffice)
-        .map((d) => {
-          const mx = (head.svgX + d.svgX) / 2 + (d.svgX < head.svgX ? -22 : 22);
-          const my = (head.svgY + d.svgY) / 2 - 24;
-          const isSel = d.id === selectedId;
-          return `<path d="M${head.svgX} ${head.svgY} Q${mx.toFixed(1)} ${my.toFixed(1)} ${d.svgX} ${d.svgY}" fill="none" stroke="${
-            isSel ? "#E65C00" : "#075447"
-          }" stroke-width="${isSel ? "2.6" : "1.5"}" stroke-dasharray="${isSel ? "6 3" : "5 5"}" stroke-opacity="${
-            isSel ? "0.95" : "0.42"
-          }"/>`;
-        })
-        .join("");
+      const leaderMarkup = showStateLabels
+        ? cachedGeo.leaders
+            .map(
+              (ln) =>
+                `<line x1="${ln.x1}" y1="${ln.y1}" x2="${ln.x2}" y2="${ln.y2}" stroke="#075447" stroke-opacity="0.45" stroke-width="${(
+                  0.9 / Math.sqrt(zoom)
+                ).toFixed(2)}" stroke-dasharray="2.5 2.5" />`
+            )
+            .join("")
+        : "";
 
-      const markersMarkup = destinations
-        .filter((d) => highlightIds.has(d.id))
-        .map((d) => {
-          const isSel = d.id === selectedId;
-          const isHO = d.isHeadOffice;
-          const r = isHO ? 9.5 : isSel ? 8.2 : 5.8;
-          const fill = isHO || isSel ? "#E65C00" : "#003D32";
-          return `<g class="pan-svg-pin${isSel ? " is-selected" : ""}" data-pin-id="${d.id}" role="button" tabindex="0" aria-label="${d.label} (${d.state})">
-            ${isHO || isSel ? `<circle cx="${d.svgX}" cy="${d.svgY}" r="15" fill="#E65C00" fill-opacity="0.24"/>` : ""}
-            <circle cx="${d.svgX}" cy="${d.svgY}" r="${r}" fill="${fill}" stroke="#FFFFFF" stroke-width="2.2"/>
-            ${isSel || isHO || filtered.length <= 12 ? `<text x="${d.svgX}" y="${d.svgY - 12}" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="11.5" font-weight="800" fill="#002C25" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">${d.name}</text>` : ""}
-          </g>`;
-        })
-        .join("");
+      const stFontSize = Math.max(3.6, 8.2 / Math.pow(zoom, 0.72));
+      const stateLabelsMarkup = showStateLabels
+        ? cachedGeo.states
+            .map((st) => {
+              const isSel = activeState !== "All" && st.name === activeState;
+              return `<text x="${st.lx}" y="${st.ly}" text-anchor="middle" pointer-events="none" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="${stFontSize.toFixed(
+                2
+              )}" font-weight="${isSel ? "800" : "700"}" fill="${isSel ? "#C64A00" : "#1F4A41"}" fill-opacity="${
+                isSel ? "0.96" : "0.78"
+              }" stroke="#FFFFFF" stroke-width="${(2.2 / Math.pow(zoom, 0.72)).toFixed(
+                2
+              )}" paint-order="stroke">${escapeH(st.label)}</text>`;
+            })
+            .join("")
+        : "";
+
+      // NO radiating Visakhapatnam lines! Draw ONLY selected Pickup <-> Drop illustrative curve when BOTH selected
+      let routeMarkup = "";
+      if (pickupSelected && dropSelected && pickupSelected.id !== dropSelected.id) {
+        const mx = (pickupSelected.svgX + dropSelected.svgX) / 2;
+        const my = (pickupSelected.svgY + dropSelected.svgY) / 2 - 42 / Math.sqrt(zoom);
+        routeMarkup = `<path d="M${pickupSelected.svgX} ${pickupSelected.svgY} Q${mx.toFixed(1)} ${my.toFixed(
+          1
+        )} ${dropSelected.svgX} ${dropSelected.svgY}" fill="none" stroke="#E65C00" stroke-width="${(
+          2.8 / Math.sqrt(zoom)
+        ).toFixed(2)}" stroke-dasharray="${(6 / Math.sqrt(zoom)).toFixed(1)} ${(4 / Math.sqrt(zoom)).toFixed(
+          1
+        )}" stroke-linecap="round" />`;
+      }
+
+      // Zoom-dependent label tier threshold + overlap prevention
+      const showTierMax = zoom >= 2.2 || (activeState !== "All" && filtered.length <= 12) ? 3 : zoom >= 1.45 || filtered.length <= 18 ? 2 : 1;
+      const visibleCities = destinations.filter((d) => {
+        const isSel =
+          d.id === inspectedId ||
+          (pickupSelected && d.id === pickupSelected.id) ||
+          (dropSelected && d.id === dropSelected.id) ||
+          d.isHeadOffice;
+        if (isSel) return true;
+        return filtered.some((f) => f.id === d.id);
+      });
+
+      // Sort priority for label placement: Pickup/Drop/HO/Inspected first, then Tier 1, Tier 2, Tier 3
+      const sortedForPins = [...visibleCities].sort((a, b) => {
+        const score = (c) =>
+          (pickupSelected?.id === c.id ? 100 : 0) +
+          (dropSelected?.id === c.id ? 95 : 0) +
+          (c.isHeadOffice ? 90 : 0) +
+          (c.id === inspectedId ? 85 : 0) +
+          (4 - (c.tier || 3)) * 10;
+        return score(b) - score(a);
+      });
+
+      const occupied = [];
+      const invZoomScale = 1 / Math.pow(zoom, 0.72);
+      const pinFontSize = Math.max(4.4, 9.6 * invZoomScale);
+
+      const pinsSvg = [];
+      const labelsSvg = [];
+
+      sortedForPins.forEach((d) => {
+        const isPickup = pickupSelected && pickupSelected.id === d.id;
+        const isDrop = dropSelected && dropSelected.id === d.id;
+        const isHO = Boolean(d.isHeadOffice);
+        const isInsp = d.id === inspectedId;
+
+        const baseR = isPickup || isDrop ? 6.8 : isHO ? 6.2 : d.tier === 1 ? 4.5 : d.tier === 2 ? 3.7 : 3.2;
+        const r = Math.max(1.8, baseR * invZoomScale);
+        const sw = Math.max(0.7, 1.8 * invZoomScale);
+        const fill = isDrop ? "#E65C00" : isPickup ? "#003D32" : isHO ? "#C64A00" : isInsp ? "#0E7C55" : "#075447";
+
+        let halo = "";
+        if (isPickup || isDrop || isHO || isInsp) {
+          const haloCol = isDrop || isHO ? "#E65C00" : "#003D32";
+          halo = `<circle cx="${d.svgX}" cy="${d.svgY}" r="${(r * 1.9).toFixed(2)}" fill="${haloCol}" fill-opacity="0.22"/>`;
+        }
+
+        pinsSvg.push(
+          `<g class="pan-svg-pin${isInsp ? " is-selected" : ""}" data-pin-id="${d.id}" role="button" tabindex="0" aria-label="${escapeH(
+            d.label
+          )}">
+            ${halo}
+            <circle cx="${d.svgX}" cy="${d.svgY}" r="${r.toFixed(2)}" fill="${fill}" stroke="#FFFFFF" stroke-width="${sw.toFixed(
+            2
+          )}"/>
+          </g>`
+        );
+
+        const eligibleByTier = (d.tier || 3) <= showTierMax;
+        if (isPickup || isDrop || isHO || isInsp || eligibleByTier) {
+          let labelTxt = d.name.replace(" (Cochin)", "").replace(" (Goa)", "");
+          if (isPickup && isDrop) labelTxt = `P/D: ${labelTxt}`;
+          else if (isPickup) labelTxt = `Pickup: ${labelTxt}`;
+          else if (isDrop) labelTxt = `Drop: ${labelTxt}`;
+          else if (isHO) labelTxt = `${labelTxt} (HO)`;
+
+          const approxW = labelTxt.length * pinFontSize * 0.56 + 6 * invZoomScale;
+          const approxH = pinFontSize * 1.25;
+          const ly = d.svgY - r - 4 * invZoomScale;
+          const box = {
+            x1: d.svgX - approxW / 2,
+            y1: ly - approxH,
+            x2: d.svgX + approxW / 2,
+            y2: ly + 2 * invZoomScale,
+          };
+
+          const mustRender = isPickup || isDrop || isHO || isInsp;
+          const clashes = occupied.some((b) => boxesOverlap(box, b));
+          if (mustRender || !clashes) {
+            occupied.push(box);
+            const txtColor = isDrop ? "#C64A00" : isPickup ? "#002C25" : isHO ? "#C64A00" : "#0B322A";
+            labelsSvg.push(
+              `<text x="${d.svgX}" y="${ly.toFixed(2)}" text-anchor="middle" pointer-events="none" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="${(
+                mustRender ? pinFontSize * 1.08 : pinFontSize
+              ).toFixed(2)}" font-weight="${mustRender ? "800" : "700"}" fill="${txtColor}" stroke="#FFFFFF" stroke-width="${(
+                2.6 * invZoomScale
+              ).toFixed(2)}" paint-order="stroke">${escapeH(labelTxt)}</text>`
+            );
+          }
+        }
+      });
 
       svgStage.innerHTML = `
-        <svg viewBox="45 80 860 895" class="pan-india-svg" role="img" aria-label="Interactive Pan India Relocation Coverage Map">
-          <rect x="45" y="80" width="860" height="895" rx="18" fill="#F7FAF9"/>
+        <svg viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" class="pan-india-svg${zoom > 1.02 ? " is-zoomed" : ""}" role="img" aria-label="Interactive 36-State and Union Territory Pan India Map">
+          <rect x="0" y="0" width="${SVG_W}" height="${SVG_H}" rx="18" fill="#F7FAF9"/>
+          ${islandMarkup}
           ${statesMarkup}
-          ${routesMarkup}
-          ${markersMarkup}
+          ${leaderMarkup}
+          ${stateLabelsMarkup}
+          ${routeMarkup}
+          ${pinsSvg.join("")}
+          ${labelsSvg.join("")}
         </svg>
-        <div class="pan-map-svg-caption">Visakhapatnam = Verified Head Office &bull; Green/Orange Dots = Pan India Delivery Destinations &bull; Boundary: Simplemaps</div>
       `;
+
+      const svgEl = svgStage.querySelector("svg.pan-india-svg");
+      if (svgEl) {
+        svgEl.addEventListener("pointerdown", (e) => {
+          notifyMapActivity();
+          if (e.target.closest?.("[data-pin-id]")) return;
+          if (zoom <= 1.02) return;
+          pointerDragging = true;
+          didDrag = false;
+          dragStartClient = { x: e.clientX, y: e.clientY };
+          dragStartCenter = { x: centerX, y: centerY };
+          svgEl.setPointerCapture?.(e.pointerId);
+        });
+        svgEl.addEventListener("pointermove", (e) => {
+          if (!pointerDragging) return;
+          const dxPx = e.clientX - dragStartClient.x;
+          const dyPx = e.clientY - dragStartClient.y;
+          if (Math.hypot(dxPx, dyPx) > 4) didDrag = true;
+          const rect = svgEl.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const vbCurr = clampViewBox();
+          centerX = dragStartCenter.x - (dxPx / rect.width) * vbCurr.w;
+          centerY = dragStartCenter.y - (dyPx / rect.height) * vbCurr.h;
+          const nextVb = clampViewBox();
+          svgEl.setAttribute("viewBox", `${nextVb.x} ${nextVb.y} ${nextVb.w} ${nextVb.h}`);
+        });
+        const stopDrag = () => {
+          pointerDragging = false;
+        };
+        svgEl.addEventListener("pointerup", stopDrag);
+        svgEl.addEventListener("pointercancel", stopDrag);
+
+        svgEl.querySelectorAll("[data-state-click]").forEach((poly) => {
+          poly.addEventListener("click", () => {
+            if (didDrag) {
+              didDrag = false;
+              return;
+            }
+            const clickedState = poly.getAttribute("data-state-click");
+            if (!clickedState) return;
+            notifyMapActivity();
+            activeState = activeState === clickedState ? "All" : clickedState;
+            if (stateEl) stateEl.value = activeState;
+            const firstMatch = destinations.find((d) => d.state === clickedState);
+            if (firstMatch) inspectedId = firstMatch.id;
+            renderAll();
+          });
+        });
+      }
 
       svgStage.querySelectorAll("[data-pin-id]").forEach((g) => {
         const selectPin = () => {
-          selectedId = g.getAttribute("data-pin-id") || "visakhapatnam";
-          renderAll();
+          if (didDrag) {
+            didDrag = false;
+            return;
+          }
+          notifyMapActivity();
+          const id = g.getAttribute("data-pin-id") || "";
+          const found = destinations.find((d) => d.id === id);
+          if (found) selectLocationAs(found, pickMode);
         };
         g.addEventListener("click", selectPin);
         g.addEventListener("keydown", (e) => {
@@ -715,14 +1186,21 @@
           }
         });
       });
+
+      if (captionEl) {
+        captionEl.textContent =
+          pickupSelected && dropSelected
+            ? "Illustrative connection between selected Pickup (Green) and Drop (Orange) — route feasibility confirmed before booking."
+            : "All 28 States & 8 Union Territories • Pickup = Deep Emerald Green • Drop = Burnt Orange • Boundaries: India Maps GeoJSON";
+      }
     }
 
     async function renderOsmLayer(filtered) {
       if (!osmMode) return;
-      osmStage.innerHTML = `<div class="map-picker__loading">Loading interactive OpenStreetMap coverage...</div>`;
+      osmStage.innerHTML = `<div class="map-picker__loading">Loading interactive OpenStreetMap Pan India coverage...</div>`;
       try {
         const L = await ensureLeaflet();
-        osmStage.innerHTML = `<div class="pan-osm-canvas" style="width:100%;height:100%;min-height:400px;"></div>`;
+        osmStage.innerHTML = `<div class="pan-osm-canvas" style="width:100%;height:100%;min-height:430px;"></div>`;
         const el = osmStage.querySelector(".pan-osm-canvas");
         osmMap = L.map(el, { center: [22.2, 79.2], zoom: 4.5, zoomControl: true });
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -731,84 +1209,235 @@
         }).addTo(osmMap);
         osmLayerGroup = L.layerGroup().addTo(osmMap);
 
-        const list = filtered.length ? filtered : destinations;
-        const pts = [];
-        list.forEach((d) => {
-          pts.push([d.lat, d.lng]);
-          const marker = L.circleMarker([d.lat, d.lng], {
-            radius: d.isHeadOffice ? 9 : d.id === selectedId ? 8 : 6,
-            color: "#FFFFFF",
-            weight: 2,
-            fillColor: d.isHeadOffice || d.id === selectedId ? "#E65C00" : "#003D32",
-            fillOpacity: 0.95,
-          }).addTo(osmLayerGroup);
-          marker.bindTooltip(`${d.label}${d.isHeadOffice ? " (Head Office)" : ""}`);
-          marker.on("click", () => {
-            selectedId = d.id;
-            renderAll();
+        const updateOsmMarkers = () => {
+          osmLayerGroup.clearLayers();
+          const list = filtered.length ? filtered : destinations;
+          const pts = [];
+          list.forEach((d) => {
+            const isPickup = pickupSelected?.id === d.id;
+            const isDrop = dropSelected?.id === d.id;
+            pts.push([d.lat, d.lng]);
+            const marker = L.circleMarker([d.lat, d.lng], {
+              radius: isPickup || isDrop ? 9 : d.isHeadOffice ? 8 : 5.5,
+              color: "#FFFFFF",
+              weight: 2,
+              fillColor: isDrop ? "#E65C00" : isPickup ? "#003D32" : d.isHeadOffice ? "#C64A00" : "#075447",
+              fillOpacity: 0.94,
+            }).addTo(osmLayerGroup);
+            marker.bindTooltip(`${d.name}, ${d.state}${d.isHeadOffice ? " (Head Office)" : ""}`);
+            marker.on("click", () => {
+              notifyMapActivity();
+              selectLocationAs(d, pickMode);
+            });
           });
-        });
-        if (pts.length > 1) {
-          osmMap.fitBounds(pts, { padding: [26, 26], maxZoom: 7 });
-        }
+          if (pickupSelected && dropSelected) {
+            L.polyline(
+              [
+                [pickupSelected.lat, pickupSelected.lng],
+                [dropSelected.lat, dropSelected.lng],
+              ],
+              { color: "#E65C00", weight: 2.5, dashArray: "6 5", opacity: 0.85 }
+            ).addTo(osmLayerGroup);
+          }
+          if (pts.length > 1) {
+            osmMap.fitBounds(pts, { padding: [24, 24], maxZoom: 6 });
+          }
+        };
+        updateOsmMarkers();
       } catch {
         osmMode = false;
         osmStage.hidden = true;
         svgStage.hidden = false;
+        if (zoomToolbar) zoomToolbar.hidden = false;
         osmBtn.textContent = "Live Street Map";
       }
     }
 
     function renderAll() {
       const filtered = getFiltered();
-      if (!filtered.some((d) => d.id === selectedId) && filtered.length) {
-        selectedId = filtered[0].id;
+      if (!filtered.some((d) => d.id === inspectedId) && filtered.length) {
+        inspectedId = filtered[0].id;
       }
-      const chosen = destinations.find((d) => d.id === selectedId) || filtered[0];
+      const chosen = filtered.length
+        ? destinations.find((d) => d.id === inspectedId) || filtered[0]
+        : null;
 
       if (countEl) countEl.textContent = String(filtered.length);
       renderDetail(chosen);
 
       chipsEl.innerHTML = filtered
-        .map(
-          (d) =>
-            `<button type="button" class="pan-chip${d.id === selectedId ? " is-active" : ""}${
-              d.isHeadOffice ? " is-head-office" : ""
-            }" data-chip-id="${d.id}">${d.name}${d.isHeadOffice ? " ★" : ""}</button>`
-        )
+        .map((d) => {
+          const isP = pickupSelected?.id === d.id;
+          const isD = dropSelected?.id === d.id;
+          const isA = d.id === inspectedId;
+          return `<button type="button" class="pan-chip${isA ? " is-active" : ""}${isP ? " is-pickup" : ""}${
+            isD ? " is-drop" : ""
+          }${d.isHeadOffice ? " is-head-office" : ""}" data-chip-id="${d.id}">${escapeH(d.name)}${
+            d.isHeadOffice ? " ★" : ""
+          }</button>`;
+        })
         .join("");
+
       chipsEl.querySelectorAll("[data-chip-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          selectedId = btn.getAttribute("data-chip-id") || "visakhapatnam";
-          renderAll();
+          notifyMapActivity();
+          const id = btn.getAttribute("data-chip-id") || "visakhapatnam";
+          const found = destinations.find((d) => d.id === id);
+          if (found) selectLocationAs(found, pickMode);
         });
       });
+
+      if (customFallbackEl) {
+        const qClean = searchQuery.trim();
+        if (qClean.length >= 2 && filtered.length <= 3) {
+          customFallbackEl.hidden = false;
+          customFallbackEl.innerHTML = `
+            <p style="margin:0 0 0.45rem; font-size:0.79rem; color:var(--color-text-muted);">
+              Searching for a specific locality, small town, or PIN like <strong>${escapeH(qClean)}</strong>? Pick any Indian address on the live street map or request directly:
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+              <button type="button" class="btn btn--outline-green btn--sm" data-custom-use="pickup">Use as Pickup</button>
+              <button type="button" class="btn btn--orange btn--sm" data-custom-use="drop">Use as Drop</button>
+            </div>
+          `;
+          customFallbackEl.querySelectorAll("[data-custom-use]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              notifyMapActivity();
+              const mode = btn.getAttribute("data-custom-use") || "drop";
+              const customObj = {
+                id: `custom-${mode}`,
+                name: qClean,
+                state: activeState !== "All" ? activeState : "India",
+                customAddress: qClean,
+              };
+              if (mode === "pickup") pickupSelected = customObj;
+              else dropSelected = customObj;
+              updateRouteBarUI();
+              const form = findPrimaryQuoteForm();
+              if (form?.elements?.[mode]) {
+                openLocationPicker(form.elements[mode], mode, btn);
+              }
+            });
+          });
+        } else {
+          customFallbackEl.hidden = true;
+        }
+      }
 
       renderInteractiveSvg(filtered);
       if (osmMode && osmMap && osmLayerGroup) {
         osmLayerGroup.clearLayers();
         const L = window.L;
         if (L) {
-          filtered.forEach((d) => {
+          const list = filtered.length ? filtered : destinations;
+          list.forEach((d) => {
+            const isPickup = pickupSelected?.id === d.id;
+            const isDrop = dropSelected?.id === d.id;
             const marker = L.circleMarker([d.lat, d.lng], {
-              radius: d.isHeadOffice ? 9 : d.id === selectedId ? 8 : 6,
+              radius: isPickup || isDrop ? 9 : d.isHeadOffice ? 8 : 5.5,
               color: "#FFFFFF",
               weight: 2,
-              fillColor: d.isHeadOffice || d.id === selectedId ? "#E65C00" : "#003D32",
-              fillOpacity: 0.95,
+              fillColor: isDrop ? "#E65C00" : isPickup ? "#003D32" : d.isHeadOffice ? "#C64A00" : "#075447",
+              fillOpacity: 0.94,
             }).addTo(osmLayerGroup);
-            marker.bindTooltip(`${d.label}${d.isHeadOffice ? " (Head Office)" : ""}`);
+            marker.bindTooltip(`${d.name}, ${d.state}${d.isHeadOffice ? " (Head Office)" : ""}`);
             marker.on("click", () => {
-              selectedId = d.id;
-              renderAll();
+              notifyMapActivity();
+              selectLocationAs(d, pickMode);
             });
           });
+          if (pickupSelected && dropSelected) {
+            L.polyline(
+              [
+                [pickupSelected.lat, pickupSelected.lng],
+                [dropSelected.lat, dropSelected.lng],
+              ],
+              { color: "#E65C00", weight: 2.5, dashArray: "6 5", opacity: 0.85 }
+            ).addTo(osmLayerGroup);
+          }
         }
       }
     }
 
+    container.querySelectorAll("[data-pick-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        notifyMapActivity();
+        pickMode = btn.getAttribute("data-pick-mode") === "pickup" ? "pickup" : "drop";
+        updateRouteBarUI();
+      });
+    });
+
+    container.querySelector("[data-route-swap]")?.addEventListener("click", () => {
+      notifyMapActivity();
+      const tmp = pickupSelected;
+      pickupSelected = dropSelected;
+      dropSelected = tmp;
+      updateRouteBarUI();
+      renderAll();
+      window.SatokiaTrack?.("locations_swap", { form_source: "Coverage Map" });
+    });
+
+    clearPickupBtn?.addEventListener("click", () => {
+      notifyMapActivity();
+      pickupSelected = null;
+      updateRouteBarUI();
+      renderAll();
+    });
+
+    clearDropBtn?.addEventListener("click", () => {
+      notifyMapActivity();
+      dropSelected = null;
+      updateRouteBarUI();
+      renderAll();
+    });
+
+    container.querySelector("[data-route-quote]")?.addEventListener("click", () => {
+      notifyMapActivity();
+      const fallback = destinations.find((d) => d.id === inspectedId) || null;
+      prefillRouteQuote(pickupSelected, dropSelected, fallback);
+    });
+
+    container.querySelector("[data-zoom-in]")?.addEventListener("click", () => {
+      notifyMapActivity();
+      zoom = Math.min(4.2, zoom * 1.45);
+      renderInteractiveSvg(getFiltered());
+    });
+
+    container.querySelector("[data-zoom-out]")?.addEventListener("click", () => {
+      notifyMapActivity();
+      zoom = Math.max(1.0, zoom / 1.45);
+      renderInteractiveSvg(getFiltered());
+    });
+
+    container.querySelector("[data-zoom-reset]")?.addEventListener("click", () => {
+      notifyMapActivity();
+      zoom = 1.0;
+      centerX = SVG_W / 2;
+      centerY = SVG_H / 2;
+      activeRegion = "All India";
+      activeState = "All";
+      searchQuery = "";
+      if (stateEl) stateEl.value = "All";
+      if (searchEl) searchEl.value = "";
+      container.querySelectorAll("[data-map-region]").forEach((b) => {
+        const isAll = b.getAttribute("data-map-region") === "All India";
+        b.classList.toggle("is-active", isAll);
+        b.setAttribute("aria-selected", String(isAll));
+      });
+      renderAll();
+    });
+
+    stateLabelsBtn?.addEventListener("click", () => {
+      notifyMapActivity();
+      showStateLabels = !showStateLabels;
+      stateLabelsBtn.textContent = showStateLabels ? "State Names: On" : "State Names: Off";
+      stateLabelsBtn.setAttribute("aria-pressed", String(showStateLabels));
+      renderInteractiveSvg(getFiltered());
+    });
+
     container.querySelectorAll("[data-map-region]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        notifyMapActivity();
         activeRegion = btn.getAttribute("data-map-region") || "All India";
         container.querySelectorAll("[data-map-region]").forEach((b) => {
           const on = b === btn;
@@ -820,27 +1449,46 @@
     });
 
     stateEl.addEventListener("change", () => {
+      notifyMapActivity();
       activeState = stateEl.value || "All";
+      if (activeState === "All") {
+        zoom = 1.0;
+        centerX = SVG_W / 2;
+        centerY = SVG_H / 2;
+      } else {
+        const stObj = cachedGeo.states.find((s) => s.name === activeState);
+        const firstCity = destinations.find((d) => d.state === activeState);
+        if (firstCity || stObj) {
+          centerX = firstCity ? firstCity.svgX : stObj.lx;
+          centerY = firstCity ? firstCity.svgY : stObj.ly;
+          zoom = 2.1;
+        }
+      }
       renderAll();
     });
 
     searchEl.addEventListener("input", () => {
+      notifyMapActivity();
       searchQuery = searchEl.value || "";
       renderAll();
     });
 
     osmBtn.addEventListener("click", () => {
+      notifyMapActivity();
       osmMode = !osmMode;
       svgStage.hidden = osmMode;
       osmStage.hidden = !osmMode;
+      if (zoomToolbar) zoomToolbar.hidden = osmMode;
       osmBtn.textContent = osmMode ? "Geographic Map" : "Live Street Map";
       if (osmMode) renderOsmLayer(getFiltered());
     });
 
+    container.addEventListener("pointerdown", notifyMapActivity, { passive: true });
+
     const loadPathsOnce = () => {
-      fetchIndiaPaths().then((paths) => {
-        if (paths.length) {
-          cachedPaths = paths;
+      fetchIndiaGeoData().then((geo) => {
+        if (geo.states.length) {
+          cachedGeo = geo;
           renderAll();
         }
       });
@@ -854,13 +1502,14 @@
             io.disconnect();
           }
         },
-        { rootMargin: "200px" }
+        { rootMargin: "240px" }
       );
       io.observe(container);
     } else {
       loadPathsOnce();
     }
 
+    updateRouteBarUI();
     renderAll();
   }
 
@@ -869,6 +1518,7 @@
     searchIndiaNominatim,
     reverseGeocodeIndia,
     prefillDestinationQuote,
+    prefillRouteQuote,
     initAll() {
       document.querySelectorAll("[data-india-coverage-map]").forEach(initCoverageMapInstance);
     },

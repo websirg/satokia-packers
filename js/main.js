@@ -317,9 +317,9 @@
       if (active && active.closest) {
         const activeForm = active.closest("[data-quote-form]");
         if (activeForm && activeForm !== popupForm) return true;
-        if (active.closest("[data-pet-section]")) return true;
+        if (active.closest("[data-pet-section], [data-india-coverage-map], #locationPickerModal")) return true;
       }
-      return Date.now() - lastOtherFormActivityAt < 15000;
+      return Date.now() - lastOtherFormActivityAt < 18000;
     }
 
     function isAnyOverlayVisible() {
@@ -538,8 +538,16 @@
     });
 
     const markOtherFormBusy = (e) => {
-      const form = e.target?.closest?.("[data-quote-form]");
-      if (form && form !== popupForm && !isHandoffCompleted()) {
+      const inQuote = e.target?.closest?.("[data-quote-form]");
+      const inMap = e.target?.closest?.("[data-india-coverage-map], #locationPickerModal");
+      if (((inQuote && inQuote !== popupForm) || inMap) && !isHandoffCompleted()) {
+        lastOtherFormActivityAt = Date.now();
+        schedulePopup(true);
+      }
+    };
+
+    window.SatokiaPauseAutoPopup = () => {
+      if (!isHandoffCompleted()) {
         lastOtherFormActivityAt = Date.now();
         schedulePopup(true);
       }
@@ -548,6 +556,7 @@
     document.addEventListener("focusin", markOtherFormBusy);
     document.addEventListener("input", markOtherFormBusy, { passive: true });
     document.addEventListener("change", markOtherFormBusy, { passive: true });
+    document.addEventListener("pointerdown", markOtherFormBusy, { passive: true });
 
     const mainQuoteForm = document.getElementById("mainQuoteForm");
     document.querySelectorAll("[data-select-service]").forEach((el) => {
