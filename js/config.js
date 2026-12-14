@@ -1,4 +1,21 @@
 /**
+ * Compute root prefix ("", "../", "../../", or "/") reliably across any URL depth.
+ */
+window.SATOKIA_BASE_PREFIX = (function () {
+  try {
+    const el = document.querySelector(
+      'link[href*="css/site.min.css"], link[href*="css/tokens.css"], script[src*="js/site.min.js"], script[src*="js/config.js"]'
+    );
+    const raw = el ? el.getAttribute("href") || el.getAttribute("src") || "" : "";
+    if (raw.startsWith("/")) return "/";
+    const m = raw.match(/^((?:\.\.\/)+)/);
+    return m ? m[1] : "";
+  } catch {
+    return "";
+  }
+})();
+
+/**
  * Centralized Business Configuration for Satokia Cargo Packers & Movers
  */
 window.SATOKIA_CONFIG = {
@@ -239,6 +256,9 @@ window.SATOKIA_CONFIG = {
       sub: "Crew carrying wrapped cartons, steel trunks & mattresses into enclosed truck.",
       src: "assets/videos/naval-household-loading.mp4",
       poster: "assets/images/poster-naval-loading.webp",
+      watchPath: "videos/residential-container-loading/",
+      durationSec: 15,
+      durationIso: "PT15S",
     },
     {
       id: "naval-quarters-packing",
@@ -248,6 +268,9 @@ window.SATOKIA_CONFIG = {
       sub: "Corrugated furniture, wrapped mattresses, chairs, and defence trunks prepared for loading.",
       src: "assets/videos/naval-quarters-packing.mp4",
       poster: "assets/images/poster-naval-packing.webp",
+      watchPath: "videos/full-flat-packing/",
+      durationSec: 42,
+      durationIso: "PT42S",
     },
     {
       id: "innova-carrier",
@@ -257,6 +280,9 @@ window.SATOKIA_CONFIG = {
       sub: "Hydraulic ramp loading for family SUVs with careful marshalling.",
       src: "assets/videos/innova-carrier.mp4",
       poster: "assets/images/poster-innova-carrier.webp",
+      watchPath: "videos/enclosed-car-carrier/",
+      durationSec: 28,
+      durationIso: "PT28S",
     },
     {
       id: "household-packing",
@@ -266,6 +292,9 @@ window.SATOKIA_CONFIG = {
       sub: "Corrugated carton cushioning, refrigerator stretch wrap & defence move labelling.",
       src: "assets/videos/household-packing.mp4",
       poster: "assets/images/poster-household-packing.webp",
+      watchPath: "videos/household-packing-walkthrough/",
+      durationSec: 30,
+      durationIso: "PT30S",
     },
     {
       id: "sedan-carrier",
@@ -275,6 +304,9 @@ window.SATOKIA_CONFIG = {
       sub: "Multi-vehicle carrier bay alignment and safe ramp clearance.",
       src: "assets/videos/sedan-carrier.mp4",
       poster: "assets/images/poster-sedan-carrier.webp",
+      watchPath: "videos/double-deck-car-carrier/",
+      durationSec: 24,
+      durationIso: "PT24S",
     },
     {
       id: "pickup-ramp",
@@ -284,6 +316,9 @@ window.SATOKIA_CONFIG = {
       sub: "Guided hydraulic ramp climb into weather-shielded container bay.",
       src: "assets/videos/pickup-ramp.mp4",
       poster: "assets/images/poster-pickup-ramp.webp",
+      watchPath: "videos/pickup-ramp-loading/",
+      durationSec: 13,
+      durationIso: "PT13S",
     },
     {
       id: "ev-carrier",
@@ -293,6 +328,9 @@ window.SATOKIA_CONFIG = {
       sub: "Safe low-clearance hydraulic ramp loading along national highway corridors.",
       src: "assets/videos/ev-carrier.mp4",
       poster: "assets/images/poster-ev-carrier.webp",
+      watchPath: "videos/ev-carrier-operations/",
+      durationSec: 20,
+      durationIso: "PT20S",
     },
   ],
 

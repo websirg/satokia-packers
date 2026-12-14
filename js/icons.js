@@ -308,6 +308,19 @@
       <path d="M41.5 46.2C41.5 43.8 43.6 42.3 46 42.3C48.4 42.3 50.5 43.8 50.5 46.2C50.5 47.9 49.2 49 47.6 48.7C46.5 48.5 45.5 48.5 44.4 48.7C42.8 49 41.5 47.9 41.5 46.2Z" fill="#FFFFFF"/>
     </svg>`,
 
+    /* Pet Dog & Cat Companion Badge — household dog + cat silhouettes for Pet Relocation sections */
+    "pet-companion": `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="26" fill="#F0F6F3" stroke="#003D32" stroke-width="2"/>
+      <path d="M16 47V34C16 28 19 23 23 22L21 15L27 20C29 19.5 31.5 19.5 33.5 20L38.5 15L36.8 22.2C40.5 23.6 43 28 43 34V47H16Z" fill="#075447" stroke="#002C25" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="25" cy="30" r="1.7" fill="#FFFFFF"/>
+      <circle cx="33.5" cy="30" r="1.7" fill="#FFFFFF"/>
+      <path d="M27.5 34.5L29.2 36L31 34.5" stroke="#FF8C3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M37 47V38.5C37 33.8 40 31 44 31C48 31 51 33.8 51 38.5V47H37Z" fill="#E65C00" stroke="#002C25" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M38 33L37 28L41.5 31.2M50 33L51 28L46.5 31.2" stroke="#002C25" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="#E65C00"/>
+      <circle cx="42" cy="37.5" r="1.2" fill="#FFFFFF"/>
+      <circle cx="46" cy="37.5" r="1.2" fill="#FFFFFF"/>
+    </svg>`,
+
     materials: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <rect x="10" y="25" width="22" height="27" rx="3" fill="#FFF2E7" stroke="#003D32" stroke-width="2.4"/>
       <rect x="30" y="13" width="23" height="39" rx="3" fill="#EDF4F2" stroke="#003D32" stroke-width="2.4"/>
@@ -585,6 +598,10 @@
 
     "ui-book": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>
+    </svg>`,
+
+    "ui-support": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
     </svg>`,
 
     "ui-whatsapp": `<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">

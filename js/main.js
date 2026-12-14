@@ -7,6 +7,12 @@
   "use strict";
 
   const cfg = window.SATOKIA_CONFIG || {};
+  const basePrefix = typeof window.SATOKIA_BASE_PREFIX === "string" ? window.SATOKIA_BASE_PREFIX : "";
+
+  function withBase(path) {
+    if (!path || /^(https?:|mailto:|tel:|data:|#|\/|\.\.\/)/.test(path)) return path;
+    return `${basePrefix}${path}`;
+  }
 
   function syncOverlayBodyState() {
     const anyOverlay = Boolean(
@@ -221,6 +227,7 @@
 
     const delayMs = cfg.popup?.delayMs || 30000;
     const completedKey = cfg.popup?.completedSessionKey || "satokia_quote_handoff_done";
+    const dismissedKey = "satokia_popup_dismissed";
     const draftKey = cfg.popup?.draftStorageKey || "satokia_popup_draft";
     const popupDraft = {};
 
@@ -228,10 +235,11 @@
     let lastTickStart = null;
     let timerId = null;
     let triggerElBeforeOpen = null;
+    let lastOtherFormActivityAt = 0;
 
     function isHandoffCompleted() {
       try {
-        return sessionStorage.getItem(completedKey) === "1";
+        return sessionStorage.getItem(completedKey) === "1" || sessionStorage.getItem(dismissedKey) === "1";
       } catch {
         return false;
       }
@@ -291,8 +299,9 @@
       if (active && active.closest) {
         const activeForm = active.closest("[data-quote-form]");
         if (activeForm && activeForm !== popupForm) return true;
+        if (active.closest("[data-pet-section]")) return true;
       }
-      return false;
+      return Date.now() - lastOtherFormActivityAt < 15000;
     }
 
     function isAnyOverlayVisible() {
@@ -359,6 +368,11 @@
     function closeQuotePopup() {
       if (!popupModal.classList.contains("is-open")) return;
       saveDraft();
+      try {
+        sessionStorage.setItem(dismissedKey, "1");
+      } catch {
+        // Ignore storage restrictions
+      }
       popupModal.classList.remove("is-open");
       popupModal.setAttribute("aria-hidden", "true");
       syncOverlayBodyState();
@@ -366,9 +380,6 @@
         triggerElBeforeOpen.focus();
       }
       triggerElBeforeOpen = null;
-      if (!isHandoffCompleted()) {
-        schedulePopup(true);
-      }
     }
 
     function scrollToQuoteTarget(targetEl, preselectService, preselectCategory) {
@@ -456,8 +467,7 @@
         } catch {
           // Ignore storage restrictions
         }
-        const inSubdir = /\/(services|blog)\//.test(window.location.pathname);
-        window.location.href = `${inSubdir ? "../" : ""}index.html#quote-section`;
+        window.location.href = `${basePrefix || "./"}#quote-section`;
       });
     });
 
@@ -509,12 +519,17 @@
       }
     });
 
-    document.addEventListener("focusin", (e) => {
+    const markOtherFormBusy = (e) => {
       const form = e.target?.closest?.("[data-quote-form]");
       if (form && form !== popupForm && !isHandoffCompleted()) {
+        lastOtherFormActivityAt = Date.now();
         schedulePopup(true);
       }
-    });
+    };
+
+    document.addEventListener("focusin", markOtherFormBusy);
+    document.addEventListener("input", markOtherFormBusy, { passive: true });
+    document.addEventListener("change", markOtherFormBusy, { passive: true });
 
     const mainQuoteForm = document.getElementById("mainQuoteForm");
     document.querySelectorAll("[data-select-service]").forEach((el) => {
@@ -539,6 +554,8 @@
   function buildUnifiedMediaItems() {
     const photos = (cfg.gallery || []).map((item, idx) => ({
       ...item,
+      src: withBase(item.src),
+      smSrc: withBase(item.smSrc || item.src),
       mediaType: "photo",
       id: item.id || `photo-${idx}`,
     }));
@@ -549,9 +566,10 @@
       tag: v.category || "Video Clip",
       title: v.title || `Operations Video ${idx + 1}`,
       caption: v.sub || "Satokia Cargo real field operations footage.",
-      src: v.poster || "assets/images/poster-naval-loading.webp",
-      smSrc: v.poster || "assets/images/poster-naval-loading.webp",
-      videoSrc: v.src,
+      src: withBase(v.poster || "assets/images/poster-naval-loading.webp"),
+      smSrc: withBase(v.poster || "assets/images/poster-naval-loading.webp"),
+      videoSrc: withBase(v.src),
+      watchPath: v.watchPath ? withBase(v.watchPath) : "",
       alt: `${v.title || "Satokia Cargo operations video"} preview thumbnail`,
     }));
     return [...photos, ...videos];
@@ -868,24 +886,38 @@
 
     if (!fabWrap) return;
 
-    // Avoid synchronous getBoundingClientRect() during scroll/clicks using IntersectionObserver on primary quote section
-    const mainQuoteSection = document.getElementById("quote-section");
-    let heroCardInView = false;
+    // Avoid overlapping forms/footer buttons using IntersectionObserver on quote form & footer
+    const mainQuoteSection = document.getElementById("quote-section") || document.getElementById("servicePageQuoteForm");
+    const footerEl = document.getElementById("footer");
+    let quoteInView = false;
+    let footerInView = false;
 
     function updateNarrowViewportTuck() {
-      const shouldTuck = window.innerWidth >= 1280 && window.innerWidth < 1340 && heroCardInView;
-      fabWrap.classList.toggle("is-tucked", shouldTuck);
+      const desktopRail = window.innerWidth >= 1280;
+      const narrowCollision = desktopRail && window.innerWidth < 1380 && quoteInView;
+      const footerCollision = desktopRail && footerInView;
+      fabWrap.classList.toggle("is-tucked", narrowCollision || footerCollision);
     }
 
-    if (mainQuoteSection && "IntersectionObserver" in window) {
-      const quoteObs = new IntersectionObserver(
-        (entries) => {
-          heroCardInView = Boolean(entries[0]?.isIntersecting);
-          updateNarrowViewportTuck();
-        },
-        { threshold: 0.25 }
-      );
-      quoteObs.observe(mainQuoteSection);
+    if ("IntersectionObserver" in window) {
+      if (mainQuoteSection) {
+        new IntersectionObserver(
+          (entries) => {
+            quoteInView = Boolean(entries[0]?.isIntersecting);
+            updateNarrowViewportTuck();
+          },
+          { threshold: 0.25 }
+        ).observe(mainQuoteSection);
+      }
+      if (footerEl) {
+        new IntersectionObserver(
+          (entries) => {
+            footerInView = Boolean(entries[0]?.isIntersecting);
+            updateNarrowViewportTuck();
+          },
+          { threshold: 0.12 }
+        ).observe(footerEl);
+      }
     }
 
     window.addEventListener("resize", updateNarrowViewportTuck, { passive: true });
@@ -930,8 +962,10 @@
 
     function loadVideoItem(item) {
       if (!player || !item) return;
-      const src = typeof item === "string" ? item : item.src;
-      const poster = typeof item === "object" && item.poster ? item.poster : "assets/images/poster-naval-loading.webp";
+      const rawSrc = typeof item === "string" ? item : item.src;
+      const src = withBase(rawSrc);
+      const rawPoster = typeof item === "object" && item.poster ? item.poster : "assets/images/poster-naval-loading.webp";
+      const poster = withBase(rawPoster);
       if (!src) return;
       player.muted = true;
       updateMuteButton();
@@ -939,9 +973,17 @@
       player.src = src;
       if (titleEl) titleEl.textContent = (typeof item === "object" && item.title) || "Satokia Cargo Operations Video";
       if (subEl) subEl.textContent = (typeof item === "object" && item.sub) || "Safe packing, loading, and transit standards.";
+      const watchLink = document.getElementById("videoWatchPageLink");
+      if (watchLink && typeof item === "object" && item.watchPath) {
+        watchLink.href = withBase(item.watchPath);
+        watchLink.hidden = false;
+      } else if (watchLink) {
+        watchLink.hidden = true;
+      }
       if (playlistEl) {
         playlistEl.querySelectorAll("[data-video-src]").forEach((btn) => {
-          btn.classList.toggle("is-active", btn.getAttribute("data-video-src") === src);
+          const bSrc = btn.getAttribute("data-video-src") || "";
+          btn.classList.toggle("is-active", bSrc === rawSrc || withBase(bSrc) === src);
         });
       }
       window.SatokiaTrack?.("video_play", { video_id: (typeof item === "object" && item.id) || "video", video_title: (typeof item === "object" && item.title) || "Video" });
@@ -960,8 +1002,10 @@
 
     window.SatokiaOpenVideo = function (targetSrc) {
       const match =
-        videoList.find((v) => (typeof v === "string" ? v : v.src) === targetSrc) ||
-        videoList[0];
+        videoList.find((v) => {
+          const s = typeof v === "string" ? v : v.src;
+          return s === targetSrc || withBase(s) === targetSrc;
+        }) || videoList[0];
       if (match) openVideoModal(match);
     };
 
@@ -1111,7 +1155,7 @@
           const sm = item.smSrc || item.src;
           const isVideo = item.mediaType === "video";
           const actionBtn = isVideo
-            ? `<button type="button" class="btn btn--orange" data-full-video-src="${item.videoSrc}" style="align-self:flex-start; padding:0.5rem 1rem; font-size:0.82rem;">Play Operations Video</button>`
+            ? `<div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;"><button type="button" class="btn btn--orange" data-full-video-src="${item.videoSrc}" style="padding:0.5rem 0.92rem; font-size:0.82rem;">Play Clip</button>${item.watchPath ? `<a href="${item.watchPath}" class="btn btn--green" style="padding:0.5rem 0.92rem; font-size:0.82rem;">Watch Page &rarr;</a>` : ""}</div>`
             : `<button type="button" class="btn btn--green" data-full-gallery-idx="${idx}" style="align-self:flex-start; padding:0.5rem 1rem; font-size:0.82rem;">View Full Photo</button>`;
           return `
           <article class="service-detail-card">

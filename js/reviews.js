@@ -233,10 +233,17 @@
     triggerAll();
   }
 
+  const basePrefix = typeof window.SATOKIA_BASE_PREFIX === "string" ? window.SATOKIA_BASE_PREFIX : "";
+
+  function resolveReviewImg(path) {
+    if (!path || /^(https?:|\/|\.\.\/)/.test(path)) return path;
+    return `${basePrefix}${path}`;
+  }
+
   function buildReviewCardHtml(r) {
     const initials = getInitials(r.customerName);
     const avatar = r.authorizedImage
-      ? `<img class="review-card__avatar-img" src="${escapeHtml(r.authorizedImage)}" alt="${escapeHtml(r.customerName)}" width="44" height="44" loading="lazy" />`
+      ? `<img class="review-card__avatar-img" src="${escapeHtml(resolveReviewImg(r.authorizedImage))}" alt="${escapeHtml(r.customerName)}" width="44" height="44" loading="lazy" />`
       : `<span class="review-card__avatar" aria-hidden="true">${escapeHtml(initials)}</span>`;
     const starsHtml = window.renderSatokiaStars ? window.renderSatokiaStars(r.rating || 5, 5) : "";
     const quoteIcon = window.SATOKIA_ICONS?.["quote-mark"] || "";
@@ -509,7 +516,12 @@
     }
     let data = { summary: { verified: false, averageRating: null }, categories: [], locations: [], reviews: [] };
     try {
-      const prefix = /\/(?:services|blog)\//.test(window.location.pathname) ? "../" : "./";
+      const prefix =
+        typeof window.SATOKIA_BASE_PREFIX === "string"
+          ? window.SATOKIA_BASE_PREFIX
+          : /\/(?:services|blog)\//.test(window.location.pathname)
+          ? "../"
+          : "./";
       const res = await fetch(`${prefix}reviews.json`, { cache: "no-cache" });
       if (res.ok) {
         data = await res.json();
